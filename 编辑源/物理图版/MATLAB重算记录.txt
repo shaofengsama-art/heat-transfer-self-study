@@ -1,0 +1,58 @@
+2026-12-25 本机 MATLAB 空目录重复计算。三份 m 文件及输出的 19 份 JSON、4 份 CSV 逐字节相同。
+
+	Sponsored License -- for use in support of a program or activity sponsored by MathWorks.
+	Not for government, commercial or other non-sponsored organizational use.
+
+26.2.0.3386108 (R2026b)
+Wall: 400.00000 W, 114.28571 W with insulation.
+Plate: seconds, core, skin, volume mean, fraction of initial excess removed
+   20.0000   99.9801   83.2302   96.5848    0.0427
+   80.0000   96.0513   71.4713   88.1276    0.1484
+  200.0000   81.8021   60.3618   74.4883    0.3189
+
+400 vs 200 intervals at 3 times, core max 2.81e-05 K; heat-balance residual 2.14e-11
+Fins: base only 20.0000 W, ten fins 107.0712 W, tip 64.3248 degC.
+Rod: left 36.000 W, right 84.000 W, generated 48.000 W.
+Square sheet, FDM 29.964601 C, series 29.963420 C, max grid diff 0.00142612 K
+Annular fin: exact 13.5332405 W, grid 128 13.5332804 W, tip 72.1818565 C
+Wire: r_eq = 9.843107 mm. All cases passed.
+Plate f2 = 0.3320573362, h(x) = 14.287055 10.102473 7.143527 W/(m2 K)
+Rows = 5, speed = 6.000000 6.000000 7.242641 m/s, h = 82.31792 86.32682 104.81209
+Condensate bottom 35.1122056 um, 41.230107 W, 1.096351 g/min, Re 6.41456
+Spectrum 2897.771955 um K; 300 K, band 147.96505709 W/m2, fraction 0.322153171
+Screen: q0 3084.68368394, q(0.1) 154.23418420 W/m2, Ts 433.45466001 K. Fsquare 0.1998248957. Reradiator 339.30919017 K.
+HX case 1: kA=2.50 kW/K, Th,out 73.96047322, Tc,out 72.07905355 degC, Q 52.07905355 kW, LMTD 20.83162142 K, eps 0.65098817.
+HX case 2: kA=2.50 kW/K, Th,out 66.68819606, Tc,out 86.62360787 degC, Q 66.62360787 kW, LMTD 26.64944315 K, eps 0.83279510.
+HX case 3: kA=2.00 kW/K, Th,out 69.01598694, Tc,out 81.96802612 degC, Q 61.96802612 kW, LMTD 30.98401306 K, eps 0.77460033.
+HX case 4: kA=2.00 kW/K, Th,out 74.66098849, Tc,out 70.67802302 degC, Q 50.67802302 kW, LMTD 25.33901151 K, eps 0.63347529.
+Film: NA=0.0201051543 mol/m2/s, middle yA=0.20627461 JA=0.015957971 advA=0.004147183, NB=0.0000000000.
+Board 110/110. mean rises: 9.500000 8.541667 8.302083 8.242187 8.227214 8.223470 . peak rises: 23.401316 24.025839 24.224015 24.277294 24.290876 24.294288  K.
+Board 010/111. mean rises: 12.245317 11.556483 11.317547 11.233639 11.204255 11.193908 . peak rises: 16.699948 16.278296 16.088828 16.008423 15.977357 15.965837  K.
+
+
+214c3c88dc053ffe8a367a86810afd88c0fe127f03aa4ea7e6ba281d3ad8263c  heatLab.m
+0463e55ff24118e22a4878fa9bda203e5286a0068e674fceb67f4615735a3c0f  transportLab.m
+ae85cc56278b380d44fb3d77df2744f7ae9e3d1d62417b1186b76d5f046cf4c0  equipmentLab.m
+6f38586fe8f75177e5c726361f3193e1c891946664028c074cc0142abb6ebc88  工况/annular.json
+ed0f0b3877a4b9d5a649b497a581e40f2edcc175dab57d097f035415a9d000f8  工况/bath.json
+13faa8d7210b7017bac09c8839d443894f3ca2a296396b84b59daf8112bdb9da  工况/condense.json
+da4011935381216be9f79a5be8c65e66948774431d3ce52adcff193616403f41  工况/cooling.csv
+891377f4f306d5eb05d67bb1654badbeb45eb1070895836acbb3cb2acd7aaa3b  工况/cup.json
+65638df96085c67898219c45b3df7353ee6c876e9c4943327a7a825bb90c4d39  工况/diffusion.json
+37e04cdd1bf3410ed72c78e12904512337d84651a4b8c80b83067813bd2396bf  工况/exchanger.json
+256a34e64fc92a45cc4878634408ffb8b627ee72c13f93ede0c762761775a114  工况/fin.json
+1c1ca346ae097abcec3d488c83ae57a36d9c10d3ff0d47d4d4f0cfef65b2f5dd  工况/layout.json
+1b89a190e1ee5a4197b0f27ad289963484dff8b92a7b6582d553b7d2636648a5  工况/oven.json
+c6b81e853fceb0e1f65632e3cf3c7f556734370c0c8bb6ee6d679953b927e568  工况/rod.json
+3b4e345488e2542539102a72a404b9e73e61641df703674890c4369f57e9c835  工况/shield.json
+700d07f85acb0dc09375c993cca0fd71505185befc968ac05e8d65142bf58bbb  工况/spectrometer.json
+db586e051f431b2730982ee9c6ff95cf189522d2b818988e8646ee753a5245a5  工况/square.json
+b1554febd659e961b6d81416db93c8ee4ae5845d7c2c2de312700f0f389c36cc  工况/touch.json
+13eb21edcc91ce5f1f7d05198b0632a638b7c63e89c0304686199050f88df6a3  工况/tubebank.json
+fa23493d551c8b6893cca3b8d8859c6025879e8c0c6dccf9efd77b75ab2ecd0a  工况/vacuum.json
+de185e45f46267589c99eba334f53f5648f68bfadc5d4a4c65422b44bec34648  工况/wall.json
+a47a75a20af131846e0ddeeaafae0160e92378fb3bb844f7f3620d7a388c2fd1  工况/windplate.json
+52de1c00fed4fcea89bb32052584be6b607d870ea65898db7f88fc02906948e9  工况/wire.json
+8cfb768cf9e4c542692e0271ca059775cd4bb1042a211740140d871ba8d9b53b  工况/平板相似解.csv
+bf72935f52020f9875ada84ec30cf1b0bb39469d5a728bf31d17649acd72e9fe  工况/散热设计复核.csv
+c218fee28e5f14254b154f8829e1a56a1f84249c9a9e343704feff6026629dff  工况/黑体累计份额.csv

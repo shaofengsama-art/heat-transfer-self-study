@@ -1,0 +1,15 @@
+<div class="evolve web" id="evolution" role="region" aria-label="显式和全隐式导热对比">
+<h4>显式与全隐式的稳定性</h4>
+<p>把细杆首尾相接，外表面绝热，无热源。沿环每隔 1 cm 取一点，共 12 点。热扩散率为 10⁻⁵ m²/s。</p>
+<div class="toolLine" role="group" aria-label="初温"><button data-init="wave">交替 51、49 °C</button><button data-init="spot">单点升温</button></div>
+<div class="toolLine" role="group" aria-label="网格傅里叶数"><strong>F</strong><button data-f="0.25">0.25</button><button data-f="0.50">0.50</button><button data-f="0.60">0.60</button><span data-dt></span></div>
+<div class="eClock"><span>温度 / °C</span><strong data-clock></strong></div>
+<div class="eGraph"><div class="yTicks"><span data-high></span><span>50</span><span data-low></span></div><svg viewBox="0 0 600 224" preserveAspectRatio="none" role="img"></svg></div>
+<div class="xTicks"><span>0</span><span>3</span><span>6</span><span>9</span><span>0</span></div>
+<div class="eAxis">沿环的节点编号，左右两端同为 0 号点</div>
+<div class="eValues" aria-label="0 号点温度，摄氏度"><span>显式<strong data-value="explicit"></strong></span><span>全隐式<strong data-value="implicit"></strong></span><span>时间精确<strong data-value="exact"></strong></span></div>
+<input type="range" min="0" max="10" step="1" value="0" aria-label="时间步数">
+<div class="toolLine ePlay"><button data-a="play">播放</button><button data-a="prev">上一步</button><button data-a="next">下一步</button><button data-a="reset">重置</button><button data-a="end">到 60 s</button></div>
+<div class="eNote" data-note role="status"></div>
+<p>读数取 0 号点，单位 °C。浅色带固定为 49–51 °C，纵轴会扩展。时间精确值只排除时间离散误差。</p>
+</div>

@@ -1,0 +1,21 @@
+@media print{
+ a.topicTop{display:inline-block;padding-right:39pt;white-space:nowrap;color:#095752}
+ .topicBar{display:flex;align-items:baseline;justify-content:space-between;gap:10pt;border-top:1.8pt solid #095752;padding:9pt 0 11pt}
+ .topicBar .topicMain{font:600 21pt/1.32 "Songti SC",serif;color:#103f42;margin:0}
+ .topicBar h3{margin:0;line-height:1.42;font-size:14.1pt}
+ .topicBar .topicTop{font:12.25pt/1.45 Arial,TextHan,sans-serif}
+ .terms.zh .topicBody{display:grid;grid-template-columns:1fr 1fr;gap:18pt}
+ .termHead,.termRow{display:grid;align-items:center;line-height:1.28;font-size:12.25pt;white-space:nowrap;break-inside:avoid}
+ .termHead{background:#e8f0ea;height:25pt;margin-bottom:2pt;color:#0a4949;font-weight:600}
+ .termRow{height:26pt;border-bottom:.55pt solid #ccdbd5}
+ .termRow.firstLetter:not(:nth-child(2)){border-top:.95pt solid #6f9f94}
+ .termRow b{font:700 13.25pt/1.2 Arial,sans-serif;color:#93421e;padding-left:2.2pt}
+ .termNum{font-variant-numeric:tabular-nums;color:#354e53}
+ .termHead span:last-child{text-align:right;padding-right:3pt}
+ .termHead span:first-child{padding-left:17pt}
+ .zh .termHead{grid-template-columns:1fr 43pt 31pt}
+ .zh .termRow{grid-template-columns:17pt 1fr 43pt 31pt}
+ .en .termHead{grid-template-columns:1fr 137pt 49pt 32pt}
+ .en .termRow{grid-template-columns:17pt 1fr 137pt 49pt 32pt}
+ .en .termRow span[lang=en]{font-family:Arial,sans-serif;color:#154846}
+}

@@ -1,0 +1,288 @@
+0.1.1|国际单位制|International System of Units|guojidanweizhi|
+0.1.2|功率|Power|gonglv|
+0.1.3|温差|Temperature difference|wencha|
+0.2.1|偏导数|Partial derivative|piandaoshu|
+0.2.3|定积分|Definite integral|dingjifen|
+0.2.4|梯度|Gradient|tidu|
+0.2.5|散度|Divergence|sandu|
+0.3.1|控制体|Control volume|kongzhiti|
+0.3.2|显热|Sensible heat|xianre|
+0.3.2|热容|Heat capacity|rerong|
+0.3.3|焓|Enthalpy|han|
+0.4.2|质量流量|Mass flow rate|zhiliangliuliang|
+0.4.3|动力黏度|Dynamic viscosity|dongliniandu|
+0.5.1|自然对数|Natural logarithm|ziranduishu|
+0.5.2|一阶常微分方程|First-order ordinary differential equation|yijiechangweifenfangcheng|
+1.1.1|传热速率|Heat transfer rate|chuanresulv|
+1.1.1|热流密度|Heat flux|reliumidu|
+1.1.2|能量守恒|Conservation of energy|nengliangshouheng|
+1.1.3|稳态|Steady state|wentai|
+1.1.4|局部热平衡|Local thermal equilibrium|juburepingheng|
+1.2.1|热传导|Heat conduction|rechuandao|
+1.2.2|对流传热|Convective heat transfer|duiliuchuanre|
+1.2.2|牛顿冷却公式|Newton’s law of cooling|niudunlengquegongshi|
+1.2.3|热辐射|Thermal radiation|refushe|
+1.2.4|表面热平衡|Surface energy balance|biaomianrepingheng|
+1.3.1|平壁传热|Heat transfer through a plane wall|pingbichuanre|
+1.3.3|面积热阻|Area-specific thermal resistance|mianjirezu|
+1.3.4|热阻网络|Thermal resistance network|rezuwangluo|
+1.4.1|强化传热|Heat transfer enhancement|qianghuachuanre|
+1.5.2|参数辨识|Parameter identification|canshubianshi|
+1.6.2|绝热系统|Adiabatic system|juerexitong|
+1.7.1|有效数字|Significant figures|youxiaoshuzi|
+1.7.2|合成标准不确定度|Combined standard uncertainty|hechengbiaozhunbuquedingdu|
+2.1.1|导热系数|Thermal conductivity|daorexishu|
+2.1.2|温度场|Temperature field|wenduchang|
+2.1.2|等温面|Isothermal surface|dengwenmian|
+2.1.2|温度梯度|Temperature gradient|wendutidu|
+2.1.3|傅里叶导热定律|Fourier’s law of heat conduction|fuliyedaoredinglv|
+2.1.4|各向异性|Anisotropy|gexiangyixing|
+2.2.1|导热微分方程|Heat diffusion equation|daoreweifenfangcheng|
+2.2.2|热扩散率|Thermal diffusivity|rekuosanlv|
+2.2.4|初始条件|Initial condition|chushitiaojian|
+2.2.4|第一类边界条件|Dirichlet boundary condition|diyileibianjietiaojian|三类边界依次给
+2.2.4|第二类边界条件|Neumann boundary condition|dierleibianjietiaojian|三类边界依次给
+2.2.4|第三类边界条件|Robin boundary condition|disanleibianjietiaojian|三类边界依次给
+2.2.5|交界面连续条件|Interface continuity conditions|jiaojiemianlianxutiaojian|
+2.2.6|非傅里叶导热|Non-Fourier heat conduction|feifuliyedaore|
+2.3.1|一维稳态导热|Steady one-dimensional conduction|yiweiwentaidaore|
+2.3.3|多层平壁|Multilayer plane wall|duocengpingbi|
+2.3.4|接触热阻|Thermal contact resistance|jiechurezu|
+2.3.5|圆筒壁导热|Cylindrical wall conduction|yuantongbidaore|
+2.3.5|球壳导热|Spherical shell conduction|qiukedaore|
+2.3.7|临界热绝缘半径|Critical radius of insulation|linjierejueyuanbanjing|
+2.4.1|直肋|Straight fin|zhilei|
+2.4.2|绝热肋端|Adiabatic fin tip|juereleiduan|
+2.4.4|肋效率|Fin efficiency|leixiaolv|
+2.4.4|肋效能|Fin effectiveness|leixiaoneng|
+2.4.4|肋面总效率|Overall surface efficiency|leimianzongxiaolv|
+2.5.1|均匀内热源|Uniform volumetric heat generation|junyunneireyuan|
+2.5.2|最高温度位置|Location of maximum temperature|zuigaowenduweizhi|
+2.6.1|二维稳态导热|Steady two-dimensional conduction|erweiwentaidaore|
+2.6.4|傅里叶正弦级数|Fourier sine series|fuliyezhengxianjishu|
+2.6.5|导热形状因子|Conduction shape factor|daorexingzhuangyinzi|
+3.1.1|非稳态导热|Transient heat conduction|feiwentaidaore|
+3.1.2|毕渥数|Biot number|biwoshu|
+3.1.2|傅里叶数|Fourier number|fuliyeshu|
+3.1.3|正规状况|Regular thermal regime|zhengguizhuangkuang|
+3.2.1|集中参数法|Lumped capacitance method|jizhongcanshufa|
+3.2.2|时间常数|Time constant|shijianchangshu|
+3.2.4|传感器动态误差|Sensor response error|chuanganqidongtaiwucha|
+3.3.1|无量纲温度|Dimensionless temperature|wulianggangwendu|
+3.3.2|分离变量法|Separation of variables|fenlibianliangfa|
+2.6.2|特征值|Eigenvalue|tezhengzhi|
+3.3.4|首项近似|One-term approximation|shouxiangjinsi|
+3.3.6|体积平均温度|Volume-averaged temperature|tijipingjunwendu|
+3.3.7|非稳态导热线算图|Transient conduction charts|feiwentaidaorexiansuantu|
+3.4.1|半无限体|Semi-infinite solid|banwuxianti|
+3.4.1|热渗透深度|Thermal penetration depth|reshentoushendu|
+3.4.2|误差函数|Error function|wuchahanshu|
+3.4.7|热渗透率|Thermal effusivity|reshentoulv|
+3.5.1|乘积解法|Product solution|chengjijiefa|
+3.5.2|有限圆柱|Finite cylinder|youxianyuanzhu|
+4.1.1|空间离散|Spatial discretization|kongjianlisan|
+4.2.1|有限体积法|Finite volume method|youxiantijifa|
+4.2.2|有限差分法|Finite difference method|youxianchafenfa|
+4.2.5|极坐标网格|Polar grid|jizuobiaowangge|
+4.3.1|边界节点|Boundary node|bianjiejiedian|
+4.3.4|三对角方程组|Tridiagonal system|sanduijiaofangchengzu|
+4.3.5|雅可比迭代|Jacobi iteration|yakebidiedai|
+4.3.5|高斯–赛德尔迭代|Gauss–Seidel iteration|gaosisaideerdiedai|
+4.3.6|能量残差|Energy residual|nengliangcancha|
+4.4.2|显式格式|Explicit scheme|xianshigeshi|
+4.4.2|网格傅里叶数|Grid Fourier number|wanggefuliyeshu|
+4.4.3|全隐式格式|Fully implicit scheme|quanyinshigeshi|
+4.4.3|加权格式|Weighted time scheme|jiaquangeshi|
+4.5.1|稳定性|Stability|wendingxing|
+4.5.1|误差放大因子|Amplification factor|wuchafangdayinzi|误差放大因子
+4.5.3|时间离散误差|Time discretization error|shijianlisanwucha|
+4.5.4|收敛性|Convergence|shoulianxing|
+4.5.5|网格加密|Grid refinement|wanggejiami|
+4.6.2|环肋|Annular fin|huanlei|
+4.6.5|数字孪生|Digital twin|shuziluansheng|
+5.1.1|无滑移条件|No-slip condition|wuhuayitiaojian|
+5.1.2|表面传热系数|Heat transfer coefficient|biaomianchuanrexishu|
+5.1.3|混合平均温度|Bulk mean temperature|hunhepingjunwendu|
+5.2.1|随体导数|Material derivative|suitidaoshu|
+5.2.2|连续性方程|Continuity equation|lianxuxingfangcheng|
+5.2.3|动量方程|Momentum equation|dongliangfangcheng|
+5.2.4|能量方程|Energy equation|nengliangfangcheng|
+5.3.1|速度边界层|Velocity boundary layer|sudubianjieceng|
+5.3.1|热边界层|Thermal boundary layer|rebianjieceng|
+5.3.3|边界层分离|Boundary layer separation|bianjiecengfenli|
+5.3.3|转捩|Transition to turbulence|zhuanlie|
+5.3.4|雷诺数|Reynolds number|leinuoshu|
+5.3.4|普朗特数|Prandtl number|pulangteshu|
+5.4.1|流函数|Stream function|liuhanshu|
+5.4.2|布拉休斯方程|Blasius equation|bulaxiusifangcheng|
+5.4.3|努塞尔数|Nusselt number|nusaiershu|
+5.4.5|动量积分法|Momentum integral method|dongliangjifenfa|
+5.4.6|雷诺类比|Reynolds analogy|leinuoleibi|
+5.4.6|契尔顿–柯尔本类比|Chilton–Colburn analogy|qierdunkeerbenleibi|
+5.5.2|白金汉Π定理|Buckingham pi theorem|baijinhanpaidingli|
+5.5.3|格拉晓夫数|Grashof number|gelaxiaofushu|
+5.5.3|瑞利数|Rayleigh number|ruilishu|
+5.6.1|模型试验|Model testing|moxingshiyan|
+5.6.2|定性温度|Reference temperature|dingxingwendu|
+5.6.3|关联式拟合|Correlation fitting|guanlianshinihe|
+6.1.7|水力直径|Hydraulic diameter|shuilizhijing|水力直径
+6.1.2|热入口段|Thermal entrance region|rerukouduan|
+6.1.4|充分发展层流|Fully developed laminar flow|chongfenfazhancengliu|
+6.1.5|齐德–泰特式（层流）|Sieder–Tate correlation, laminar|qidetaiteshicengliu|
+6.1.6|迪图斯–贝尔特式|Dittus–Boelter correlation|ditusibeierteshi|
+6.1.6|格尼林斯基式|Gnielinski correlation|genilinsijishi|
+6.1.7|齐德–泰特式（湍流）|Sieder–Tate correlation, turbulent|qidetaiteshituanliu|
+6.2.1|横掠单管|Crossflow over a cylinder|henglvedanguan|
+6.2.2|最小流通截面|Minimum free-flow area|zuixiaoliutongjiemian|
+6.2.3|横掠管束|Crossflow over a tube bank|henglveguanshu|
+6.3.1|射流冲击|Jet impingement|sheliuchongji|
+6.4.1|自然对流|Natural convection|ziranduiliu|
+6.4.3|水平板自然对流|Natural convection from a horizontal plate|shuipingbanziranduiliu|
+6.4.5|有限空间对流|Convection in enclosures|youxiankongjianduiliu|
+6.4.6|混合对流|Mixed convection|hunheduiliu|
+6.5.1|克努森数|Knudsen number|kenusenshu|
+6.5.2|水力功率|Hydraulic power|shuiligonglv|
+6.5.4|纳米流体|Nanofluid|namiliuti|
+6.6.2|场协同|Field synergy|changxietong|
+6.6.3|达西阻力系数|Darcy friction factor|daxizulixishu|
+7.1.1|相变潜热|Latent heat|xiangbianqianre|
+7.1.1|饱和温度|Saturation temperature|baohewendu|
+7.1.1|露点|Dew point|ludian|
+7.1.2|接触角|Contact angle|jiechujiao|
+7.1.3|珠状凝结|Dropwise condensation|zhuzhuangningjie|
+7.1.3|膜状凝结|Film condensation|mozhuangningjie|
+7.2.1|液膜厚度|Condensate film thickness|yemohoudu|
+7.2.4|液膜雷诺数|Film Reynolds number|yemoleinuoshu|
+7.2.5|水平管外凝结|Condensation on a horizontal tube|shuipingguanwainingjie|
+7.3.1|不凝性气体|Noncondensable gas|buningxingqiti|
+7.3.2|凝液淹没|Condensate inundation|ningyeyanmo|
+7.4.1|液体过冷度|Liquid subcooling|yetiguolengdu|
+7.4.2|沸腾曲线|Boiling curve|feitengquxian|
+7.4.2|核态沸腾|Nucleate boiling|hetaifeiteng|核态沸腾
+7.4.2|过渡沸腾|Transition boiling|guodufeiteng|
+7.4.4|成核过热度|Nucleation superheat|chengheguoredu|
+7.5.1|大容器沸腾|Pool boiling|darongqifeiteng|
+7.5.2|罗森诺关联式|Rohsenow correlation|luosennuoguanlianshi|
+7.5.3|库珀关联式|Cooper correlation|kupoguanlianshi|
+7.5.4|临界热流密度|Critical heat flux|linjiereliumidu|
+7.5.5|膜态沸腾|Film boiling|motaifeiteng|
+7.6.3|质量含汽率|Vapor quality|zhilianghanqilv|
+7.6.3|蒸干|Dryout|zhenggan|
+7.6.4|降膜蒸发|Falling film evaporation|jiangmozhengfa|
+7.7.1|热管|Heat pipe|reguan|
+7.7.2|毛细压差|Capillary pressure difference|maoxiyacha|
+7.7.4|毛细极限|Capillary limit|maoxijixian|
+7.8.1|斯特藩条件|Stefan condition|sitefantiaojian|斯特藩条件
+7.8.2|准稳态近似|Quasi-steady approximation|zhunwentaijinsi|
+7.8.3|斯特藩问题|Stefan problem|sitefanwenti|
+7.8.5|相变储热|Latent heat storage|xiangbianchure|
+8.1.2|投入辐射|Irradiation|tourufushe|
+8.1.2|吸收比|Absorptivity|xishoubi|
+8.1.2|反射比|Reflectivity|fanshebi|
+8.1.2|透射比|Transmissivity|toushebi|
+8.1.3|有效辐射|Radiosity|youxiaofushe|
+8.1.4|漫反射|Diffuse reflection|manfanshe|
+8.1.5|黑体|Blackbody|heiti|
+8.2.1|光谱辐射力|Spectral emissive power|guangpufusheli|
+8.2.1|普朗克定律|Planck’s law|pulangkedinglv|
+8.2.2|维恩位移定律|Wien’s displacement law|weienweiyidinglv|
+8.2.3|斯忒藩–玻耳兹曼定律|Stefan–Boltzmann law|sitefanboerzimandinglv|
+8.2.4|黑体辐射函数|Blackbody radiation function|heitifushehanshu|
+8.2.5|立体角|Solid angle|litijiao|
+8.2.6|兰贝特余弦定律|Lambert’s cosine law|lanbeiteyuxiandinglv|
+8.3.1|发射率|Emissivity|fashelv|
+8.3.1|光谱发射率|Spectral emissivity|guangpufashelv|
+8.3.4|红外测温|Infrared thermometry|hongwaicewen|
+8.4.1|气体辐射|Gas radiation|qitifushe|
+8.4.2|比尔定律|Beer’s law|bierdinglv|
+8.4.2|光学厚度|Optical thickness|guangxuehoudu|
+8.4.3|平均射线程长|Mean beam length|pingjunshexianchengchang|
+8.4.4|谱带重叠|Band overlap|pudaichongdie|
+8.5.1|基尔霍夫定律|Kirchhoff’s law of radiation|jierhuofudinglv|
+8.5.3|灰体|Gray body|huiti|
+8.5.3|选择性表面|Selective surface|xuanzexingbiaomian|
+8.6.1|太阳辐照度|Solar irradiance|taiyangfuzhaodu|
+8.6.3|天空有效温度|Effective sky temperature|tiankongyouxiaowendu|
+8.6.3|大气窗口|Atmospheric window|daqichuangkou|
+9.1.1|角系数|View factor|jiaoxishu|
+9.1.2|角系数互易性|View factor reciprocity|jiaoxishuhuyixing|
+9.1.2|角系数完整性|View factor summation rule|jiaoxishuwanzhengxing|
+9.1.3|交叉线法|Crossed-string method|jiaochaxianfa|
+9.1.5|角系数代数分析法|Algebraic view factor method|jiaoxishudaishufenxifa|
+9.1.6|自视角系数|Self-view factor|zishijiaoxishu|
+9.1.7|补面法|Auxiliary surface method|bumianfa|
+9.2.2|表面辐射热阻|Surface radiation resistance|biaomianfusherezu|
+9.2.2|空间辐射热阻|Space radiation resistance|kongjianfusherezu|
+9.2.4|大包壳近似|Large enclosure approximation|dabaokejinsi|
+9.3.1|辐射网络法|Radiation network method|fushewangluofa|
+9.3.2|重辐射面|Reradiating surface|chongfushemian|
+9.3.4|星形变换|Delta-to-star transformation|xingxingbianhuan|
+9.3.5|炉腔开口|Furnace opening|luqiangkaikou|
+9.4.1|参与性介质|Participating medium|canyuxingjiezhi|
+9.4.2|灰气层|Gray gas layer|huiqiceng|
+9.4.3|灰壁包壳|Gray-walled enclosure|huibibaoke|
+9.5.1|遮热屏|Radiation shield|zhereping|
+9.5.3|辐射制冷|Radiative cooling|fushezhileng|
+9.5.4|同心圆筒遮热屏|Concentric cylindrical shield|tongxinyuantongzhereping|
+9.6.2|热电偶辐射误差|Thermocouple radiation error|redianoufushewucha|
+9.6.3|辐射传热系数|Radiative heat transfer coefficient|fushechuanrexishu|
+9.6.4|带罩热电偶|Shielded thermocouple|daizhaoredianou|
+10.1.1|总传热系数|Overall heat transfer coefficient|zongchuanrexishu|
+10.1.1|总热导|Overall thermal conductance|zongredao|
+10.1.2|污垢热阻|Fouling resistance|wugourezu|
+10.1.4|肋管|Finned tube|leiguan|
+10.2.1|蓄热式换热器|Regenerator|xureshihuanreqi|
+10.2.1|间壁式换热器|Recuperator|jianbishihuanreqi|
+10.2.2|管壳式换热器|Shell-and-tube heat exchanger|guankeshihuanreqi|
+10.2.2|板式换热器|Plate heat exchanger|banshihuanreqi|
+10.2.3|紧凑度|Surface area density|jincoudu|
+10.2.4|折流板|Baffle|zheliuban|
+10.2.5|板翅式换热器|Plate-fin heat exchanger|banchishihuanreqi|
+10.3.1|顺流|Parallel flow|shunliu|
+10.3.1|逆流|Counterflow|niliu|
+10.3.1|端温差|Terminal temperature difference|duanwencha|
+10.3.2|对数平均温差|Log mean temperature difference|duishupingjunwencha|
+10.3.2|热容量流率|Heat capacity rate|rerongliangliulv|
+10.3.3|温差修正系数|LMTD correction factor|wenchaxiuzhengxishu|温差修正系数
+10.3.4|单壳程换热器|One-shell-pass heat exchanger|dankechenghuanreqi|
+10.3.5|叉流|Crossflow|chaliu|
+10.4.1|换热器校核|Heat exchanger rating|huanreqijiaohe|
+10.4.2|换热器效能|Heat exchanger effectiveness|huanreqixiaoneng|
+10.4.2|传热单元数|Number of transfer units|chuanredanyuanshu|
+10.4.4|等热容量流率|Equal heat capacity rates|dengrerongliangliulv|
+10.4.2|效能–传热单元数法|Effectiveness–NTU method|xiaonengchuanredanyuanshufa|
+10.4.7|传热面积反算|Heat transfer area sizing|chuanremianjifansuan|
+10.5.1|热负荷|Heat duty|refuhe|
+10.5.2|换热器设计|Heat exchanger design|huanreqisheji|
+10.5.3|出口温度迭代|Outlet temperature iteration|chukouwendudiedai|
+10.6.1|主导热阻|Dominant thermal resistance|zhudaorezu|
+10.6.2|威尔逊作图法|Wilson plot method|weierxunzuotufa|
+10.6.3|热桥|Thermal bridge|reqiao|
+10.6.4|等泵功比较|Equal pumping power comparison|dengbenggongbijiao|
+10.6.5|保温层厚度|Insulation thickness|baowencenghoudu|
+11.1.1|摩尔浓度|Molar concentration|moernongdu|
+11.1.2|扩散通量|Diffusive flux|kuosantongliang|
+11.1.3|斐克定律|Fick’s law of diffusion|feikedinglv|
+11.1.4|斯特藩流|Stefan flow|sitefanliu|
+11.1.5|克努森扩散|Knudsen diffusion|kenusenkuosan|
+11.2.1|表面传质系数|Mass transfer coefficient|biaomianchuanzhixishu|
+11.2.2|舍伍德数|Sherwood number|shewudeshu|
+11.2.2|施密特数|Schmidt number|shimiteshu|
+11.2.2|刘易斯关系|Lewis relation|liuyisiguanxi|
+11.2.3|湿球温度|Wet-bulb temperature|shiqiuwendu|
+11.3.1|反应级数|Reaction order|fanyingjishu|
+11.3.2|蒂勒模数|Thiele modulus|dileimoshu|
+11.3.3|外膜传质|External mass transfer|waimochuanzhi|
+12.1.1|火积耗散|Entransy dissipation|huojihaosan|火积耗散
+12.1.2|熵产|Entropy generation|shangchan|
+12.1.3|场协同角|Field synergy angle|changxietongjiao|
+12.2.1|热点温度|Hot spot temperature|redianwendu|
+12.2.3|网格收敛|Grid convergence|wanggeshoulian|
+12.2.4|拓扑优化|Topology optimization|tuopuyouhua|
+12.3.1|监督学习|Supervised learning|jianduxuexi|
+12.3.2|线性回归|Linear regression|xianxinghuigui|
+12.3.4|物理信息神经网络|Physics-informed neural network|wulixinxishenjingwangluo|
+12.4.1|有效导热系数|Effective thermal conductivity|youxiaodaorexishu|
+12.4.2|导热张量|Thermal conductivity tensor|daorezhangliang|
+12.4.3|变换热学|Transformation thermotics|bianhuanrexue|
+12.4.4|热斗篷|Thermal cloak|redoupeng|

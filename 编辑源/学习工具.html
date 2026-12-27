@@ -1,0 +1,37 @@
+<nav class="bookbar" aria-label="阅读导航">
+<button id="toggleIndex" aria-controls="outline">目录</button>
+<a href="#originals">查题</a><a href="#lab">实验</a><a class="wideTool" href="#stuck">查错</a><a class="wideTool" href="#test">自测</a><a class="wideTool" href="#ref">附录</a>
+<button id="showProgress" aria-haspopup="dialog" aria-controls="progress">进度与错题本</button>
+</nav>
+<div class="web" id="sideDock">
+<div id="outline" role="navigation" aria-label="章节与工具">
+<div class="finder"><div class="toolHead"><a href="#menu">全书目录</a><button id="hideIndex">收起</button></div>
+<input id="quickSearch" type="search" autocomplete="off" aria-label="快速查找知识点" placeholder="搜节号、术语或缩写"></div>
+<div id="quickMatches" role="status"></div>
+<div id="outlineBody"><div class="shortcuts">
+<a href="#diagnosis">课前自测</a><a href="#test">模拟卷</a><a href="#stuck">查错</a><a href="#ref">附录</a>
+<a href="#calc-time">非稳态</a><a href="#calc-band">波段</a><a href="#calc-screen">遮热屏</a><a href="#calc-hx">换热器</a>
+</div><div id="catalog"></div></div>
+</div></div>
+<dialog id="drawer" class="sheet web" aria-label="快捷目录"></dialog>
+<dialog id="progress" class="sheet web" aria-labelledby="deskTitle">
+<div class="toolHead"><strong id="deskTitle">进度与错题本</strong><button id="closeProgress" autofocus>关闭</button></div>
+<div id="desk">
+<div class="pct"><div id="percent"></div></div>
+<div id="totals"></div>
+<div class="toolLine"><button id="reviewWrong" class="primary">复刷错题</button>
+<button id="showChapters" aria-expanded="false" aria-controls="chapterTotals">各章进度</button></div>
+<div id="chapterTotals" hidden></div>
+<div class="toolLine backup"><button id="exportProgress">导出 JSON</button>
+<button id="importProgress">导入 JSON</button><input type="file" id="progressFile" accept=".json,application/json" hidden>
+<button id="undoProgress" hidden>撤销导入</button></div>
+<div id="saveState"></div><div id="notice" role="status"></div>
+<div id="applyBox" hidden><div id="applyText"></div><div class="toolLine">
+<button class="primary" id="confirmImport">确认替换</button><button id="cancelImport">取消</button></div></div>
+<div class="filters">
+<label>范围<select id="pickChapter"><option value="all">全书</option></select></label>
+<label>难度<select id="pickLevel"><option value="all">全部</option><option>L1</option><option>L2</option><option>L3</option><option>L4</option><option>L5</option></select></label>
+<label>自评<select id="pickState"><option value="all">全部</option><option value="wrong">错题</option><option value="done">已完成</option><option value="new">未做</option></select></label></div>
+<div class="toolHead sub"><strong id="matchTotal" role="status"></strong><button id="resetFilter">重置筛选</button></div>
+<div id="matchList"></div><button id="loadMore">再看一组</button></div>
+</dialog><div id="saveWarning" class="web" role="status" hidden></div>

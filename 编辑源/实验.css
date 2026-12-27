@@ -1,0 +1,221 @@
+/* 装置全图与窄屏测点图共用模型坐标和计算值。 */
+.labunit{margin:1.4em 0;line-height:1.61;scroll-margin-top:4em}
+.labpaper{background:white;border-block:2px solid var(--sea);break-inside:avoid}
+.labtop,.labbase{display:flex;align-items:center;gap:.9em;padding:.72em .8em .22em}
+.labtop span{font-size:inherit;color:var(--rust);font-weight:600}
+.labtop strong{font-size:1.12em;line-height:1.4;text-wrap:balance}
+.labtask,.labnote,.trylab{padding:.43em .92em .55em}
+.labbase,.labnote,.trylab,.changes,.clip,.labitem,.labvideo,.zoomnote,.labzoom button{font-size:inherit}
+.labbase{border-top:1px solid #cfdddb;padding:.55em .8em;justify-content:space-between;flex-wrap:wrap}
+.labunit .apparatus svg,.zoomcontent svg{width:100%;display:block;font-family:"PingFang SC",system-ui,sans-serif;line-height:1.2;font-variant-numeric:tabular-nums}
+.apparatus{background:#f3f7f6;cursor:zoom-in}
+.apparatus .slim,.apparatus .readouts{display:none}
+.changes{padding:.5em .82em;color:#153d43}
+.changes button{padding:.34em .68em}
+.changes button:last-child{border-color:transparent;background:transparent;text-decoration:underline}
+.changes .adj{display:block;line-height:1.52;font-weight:560;margin:.24em}
+.reason{padding:.67em .86em;line-height:1.64;background:#fbf2e6;color:#402d20}
+.reason strong{color:#873510}.trylab{padding:.64em .95em}
+.clip,.compare{padding:.5em .85em;border-bottom:1px solid #bcd0ca;margin:0}
+.clip video{width:100%;display:block;aspect-ratio:16/9;background:#142d36;margin:.6em 0}
+.clip small{margin:.6em 0}
+.cuebar{padding:.25em 0 .55em}.cuebar button{padding:4px .6em}
+.labindex h2{font-size:1.38em}
+.labitem{display:grid;grid-template-columns:4.7em 1fr;align-items:baseline;line-height:1.54;border-top:1px solid #d2dfdc;text-decoration:none;padding:.75em 0}
+.labitem small:last-child{grid-column:2}.labitem span{font-weight:630}.labitem:hover span{text-decoration:underline}
+.labvideo{line-height:1.55;text-decoration:none}
+.labpage .labunit{margin:1em auto 2.3em;background:white}
+.cinema{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;margin:.85em 0 1.25em}
+.labvideo img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain}
+.labvideo span{font-weight:630;display:block;margin-top:.45em}
+.enlarge{padding:3px 9px;margin:0}
+.labzoom{padding:0 10px;border:1px solid #598081;background:var(--paper);color:var(--ink);max-width:98vw;width:1100px;max-height:96vh}
+.labzoom::backdrop{background:rgba(12,36,40,.69)}
+.labzoom>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:9px;position:sticky;top:0;background:var(--paper);padding:7px 0}
+.zoomcontent{max-width:100%;overflow:auto}
+.zoomcontent svg{min-width:780px;max-height:none}
+.zoomcontent.graph svg{min-width:540px;max-width:890px;font-size:17px;margin:auto}
+.zoomnote{margin:.45em 0;color:#284448}
+.transcript{padding:.5em .7em;background:#edf5f2;font-weight:570;margin:.55em 0}
+.compare .tableframe{margin:.85em 0}
+@media screen and (max-width:795px){
+ .labunit{margin:1.12em -11px}
+ .labtop{flex-wrap:wrap;gap:.5em;padding:.66em .72em .22em}
+ .labtop strong{font-size:19px}.labtop span{font-size:inherit}
+ .labpage .labunit{margin:1.25em 5px}
+ .labtask,.reason,.labnote,.labbase,.changes{padding:.55em .73em}
+ .labbase{gap:.6em}
+ .labindex{padding:1.1em 1em}
+ .labitem{grid-template-columns:4em 1fr}
+ .labunit .apparatus>svg{display:none}
+ .labunit .apparatus .slim{display:block}
+ .labunit .apparatus .slim svg{max-width:520px;margin:auto}
+ .labunit .apparatus .readouts{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em 1.5em;padding:.8em .35em;color:#183f41;font-size:inherit}
+ .readouts span{display:block;text-align:center;line-height:1.48}
+ .readouts strong{font-weight:650;font-size:19px;display:block}
+ #lab-layout .readouts span{color:#a53816}
+ #lab-layout:is([data-state="1"],[data-state="3"]) .readouts span{color:#08665f}
+ #lab-exchanger .reason strong{display:none}
+ .labzoom{font-size:inherit}.labzoom button{flex-shrink:0;padding:4px 7px}
+ .cinema{grid-template-columns:1fr}
+ .labvideo img{display:none}
+ .labvideo{display:flex;gap:.6em;align-items:center;justify-content:space-between;border-top:1px solid #cadbd6}
+ .labvideo span{margin:0}
+}
+@media print{
+ .labzoom,.enlarge,.cinema,dialog,.labindex,.compare,.trylab,.web,.slim,.readouts{display:none!important}
+ .labunit{margin:10pt 0;line-height:1.52}
+ .labtop{padding:6pt 7pt 2pt}.labtop strong{font-size:13.3pt}
+ .labtop span,.labtask,.reason,.labbase,.labnote{font-size:12.25pt}
+ .labtask{padding:3pt 7pt 5pt}
+ .labunit .apparatus>svg{max-height:none;max-width:none;width:100%}
+ .reason{padding:5pt 7pt}.labbase{padding:4pt 7pt}
+ .labnote{padding:4pt 7pt}
+ #lab-exchanger{margin:5pt 0;line-height:1.42}
+ #lab-exchanger .labbase,#lab-exchanger .labnote{padding-block:2pt}
+ #lab-exchanger .labtop,#lab-exchanger .labtask,#lab-exchanger .reason{padding-block:3pt}
+}
+.clip video.portrait{aspect-ratio:1000/1450;max-width:clamp(310px,51vh,500px);margin:.7em auto}
+@media screen and (max-width:540px){
+ .labunit .clip{padding:.4em 0 .8em}
+ .clip :is(summary,small,.cuebar,.transcript){margin-inline:9px}
+ .clip>a{margin-left:9px}.clip .cuebar button{margin:3px 2px;padding:6px 8px}
+ .labunit .clip video{width:100%;max-width:min(100%,max(310px,54vh))}
+}
+@media screen and (min-width:796px){
+ .labvideo{display:grid;align-items:center;grid-template-columns:102px auto;gap:0 10px;border-bottom:1px solid var(--line);padding-bottom:11px}
+ .labvideo img{grid-row:span 2;align-self:center}
+ .labvideo span{margin:0}
+}
+.filmFrame{margin:.55em auto}
+.playbar{display:grid;grid-template-columns:auto minmax(42px,1fr) auto auto;align-items:center;gap:10px;color:var(--ink);font-size:inherit}
+.playbar.noFull{grid-template-columns:auto minmax(42px,1fr) auto}
+.playbar[hidden],.playbar button[hidden]{display:none}
+.playbar button{padding:6px 12px;line-height:1.45;margin:0;font-weight:560}
+.playbar input[type=range]{appearance:auto;min-width:0;border:0;margin:0;padding:0;height:38px;accent-color:var(--sea);cursor:pointer}
+.playbar .clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+.filmFrame video{cursor:pointer}
+.filmFrame:fullscreen{background:#102b31;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.filmFrame:fullscreen video{flex:1;min-height:0;object-fit:contain;max-width:none!important;width:100%;height:100%;margin:0}
+.filmFrame:fullscreen .playbar{width:100%;padding:9px max(8px,3vw);background:var(--paper)}
+@media screen and (max-width:540px){
+ .playbar{font-size:inherit;margin-inline:6px;gap:7px}
+ .playbar button{padding:8px 10px}
+}
+@media screen and (max-width:348px){
+ .playbar{margin-inline:3px;gap:5px}.playbar button{padding:8px}
+}
+
+/* 按需展开的截面读数和材料交换。印刷页沿用装置、端点和 A/B 的表格。 */
+.explore{padding:.56em .85em;background:#fff;color:#163b42;border-block:1px solid #a8c8c1;font-size:18px}
+.explore summary{font-weight:620}
+.sampleLine .station,.swapResult,.swapActions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.33em .7em}
+.station{margin:.75em 0 .15em}
+#hx-distance{width:100%;margin:0;accent-color:#08665f;appearance:auto;border:none;padding:0;display:block;height:40px}
+.thermopair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:.2em;font-variant-numeric:tabular-nums;margin:.2em 0}
+.thermopair strong,.boardCells span{display:block;white-space:nowrap}
+.thermopair div:nth-child(1),.choiceA{color:#a53816}
+.thermopair div:nth-child(2){color:#155e92}
+.thermopair div:nth-child(3),.choiceB{color:#08665f}
+.boardIntro,.boardNote{margin:.7em 0}
+.swapHint{margin:.55em 0;font-weight:600}
+.boardPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em 1em}
+.boardCells,.boardMax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:5px solid #155e92;gap:3px}
+.boardLabel{margin-bottom:.3em}
+.boardCells button,.boardMax>span{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.5;border:1px solid #819897;margin:0;padding:5px 0;min-height:74px;border-radius:3px;font-variant-numeric:tabular-nums}
+.boardCells .goodK{background:#86401c;color:white;border-color:#673013}
+.boardCells .poorK{background:#f2f1e7;color:#143138}
+.boardCells button[aria-pressed=true]{box-shadow:inset 0 0 0 3px white,inset 0 0 0 6px #082c31}
+.boardCells button:focus-visible{outline:3px solid #025cae;outline-offset:1px}
+.boardMax>span{font-size:1.08em;color:#143138}
+.boardMax .hotCell{border:3px solid #142e36;font-weight:650;background:#f8f3de}
+.swapResult{margin:.95em 0 .55em;justify-content:start;gap:.32em .9em;font-variant-numeric:tabular-nums}
+.swapResult span{white-space:nowrap}
+.swapActions{justify-content:start;gap:.4em}
+.swapActions button{margin:0}
+.swapActions button[disabled]{color:#516368;border-color:#b8c9c7;background:#f7f9f8;cursor:default}
+.swapActions span{margin-left:auto}
+.boardNote{font-size:inherit}
+@media screen and (max-width:735px){
+ .boardPair{grid-template-columns:1fr}
+ .explore{padding:.58em .7em;font-size:inherit}
+ .boardMax>span{min-height:48px}
+ .swapResult>div{width:100%}
+}
+@media screen and (max-width:360px){
+ .explore{padding:.55em .6em}
+ .thermopair{font-size:inherit;gap:0}
+ .boardCells span,.swapActions{font-size:inherit}
+ .swapActions button{padding:.32em .55em}
+}
+
+.sensorNote{font-size:inherit;margin:.55em 0 .1em}
+
+/* 正文和实验合用三级标题，独立实验室仍有实验编号与图名。 */
+article .labpaper .labtop h3[id]{margin:0;line-height:1.45;text-wrap:pretty}
+.boardNote>span{display:block;text-wrap:balance}
+.labtask,.labnote,.trylab,.reason,.sensorNote,.boardIntro{ text-wrap:pretty }
+@media screen{
+ article .labunit{margin-block:1em}
+ article .scene+.labunit{margin-top:.7em}
+ article .labtop{padding:.65em .75em .18em}
+ article .labtask{padding:.35em .8em .48em}
+ .labunit .changes .adj{font-weight:600;display:inline-block;margin-right:.5em}
+ .labtop span{white-space:nowrap}
+ .labtop,.labbase{row-gap:.3em}
+ .labunit .labpaper .labbase{padding-block:.45em}
+}
+@media print{
+ article .labpaper .labtop h3[id]{font-size:13.9pt}
+ .labpaper .labbase{padding-block:3pt}
+ .labunit .labpaper{break-inside:avoid-page}
+}
+
+@media print{
+ #lab-layout{margin-block:4pt;line-height:1.42}
+ #lab-layout :is(.labtask,.labbase,.reason,.labnote,.labtop){padding-block:2.4pt}
+ #lab-layout .reason{line-height:1.45}
+}
+@media screen and (max-width:540px){
+ /* 把第一组工况与数值留在同一视口。图形、排字和按钮尺寸不缩放。 */
+ article:has(>.scene+.labunit)>h2{margin-bottom:.3em}
+ article:has(>.scene+.labunit)>.scene{margin:.37em 0 .48em}
+ article>.scene+.labunit{margin-top:.42em}
+ article>.scene+.labunit .labtop{padding-block:.47em .08em}
+ article>.scene+.labunit .labtask{padding-block:.17em .35em}
+ article>.scene+.labunit .apparatus .readouts{padding-block:.47em .55em}
+}
+
+/* 横屏短片与图解使用同一宽度，留出清晰的轴名与字幕。 */
+@media screen and (min-width:830px){
+ .clip .filmFrame{margin-inline:-.82em}
+}
+
+.labvideo img{height:auto;aspect-ratio:16/9}
+
+/* 进度与音量分开。窄屏换行后，所有控件仍用正文字号。 */
+@media screen{
+ .filmFrame{container-type:inline-size}
+ .playbar{grid-template-columns:auto minmax(56px,1fr) auto auto auto}
+ .playbar.noFull{grid-template-columns:auto minmax(56px,1fr) auto auto}
+ .playbar .volume{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(64px,1fr);align-items:center;gap:.7em;padding-inline:.4em}
+ .playbar .volume[hidden]{display:none}
+ .playbar button,.playbar input[type=range]{min-height:44px}
+ .playbar button:focus-visible,.playbar input:focus-visible{outline:3px solid #913c13;outline-offset:2px}
+ @container (max-width:575px){
+  .playbar,.playbar.noFull{grid-template-columns:auto minmax(0,1fr) auto;gap:7px}
+  .playbar>.toggle,.playbar>.talk,.playbar>.full{grid-row:2;padding-inline:.35em;white-space:nowrap}
+  .playbar>.toggle{grid-column:1}
+  .playbar>.talk{grid-column:2}
+  .playbar.noFull>.talk{grid-column:2/4}
+  .playbar>.full{grid-column:3}
+  .playbar>.volume{grid-row:3}
+  .playbar>input[type=range]{grid-row:1;grid-column:1/3}
+  .playbar>.clock{grid-row:1;grid-column:3}
+ }
+ @supports not (container-type:inline-size){
+  .playbar,.playbar.noFull{display:flex;flex-wrap:wrap;gap:7px}
+  .playbar>input[type=range]{flex:1 1 100px}
+  .playbar>.volume{flex-basis:100%}
+ }
+}

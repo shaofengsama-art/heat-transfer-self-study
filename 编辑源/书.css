@@ -1,0 +1,540 @@
+/* 传热学 · 阅读版。电子和纸本各自排版，图内字号按 SVG 实际比例检查。 */
+*{box-sizing:border-box}
+:root{--ink:#182f38;--sea:#095752;--line:#b8d2cc;--rust:#983d16;--paper:#fffefa}
+body{margin:0;background:#f2f3ef;color:var(--ink);font:19px/1.8 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere;line-break:strict}
+main{max-width:858px;margin:auto}
+section,article,.labindex{padding:clamp(18px,5vw,48px);margin:18px 0;background:var(--paper);border-top:3px solid var(--sea)}
+h1,h2,h3,h4{margin:.65em 0 .45em;line-height:1.41;color:#103f42;text-wrap:balance}
+h1,h2{font-family:"Songti SC","Source Han Serif SC",serif;font-size:clamp(27px,4vw,36px)}
+h3{font-size:1.17em}h4{font-size:1.06em}
+header,.tag{color:var(--sea);font-size:inherit;font-weight:600}
+p{margin:.7em 0}
+a,summary{color:#075c54;text-underline-offset:4px;cursor:pointer}
+a{max-width:100%;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:3;background:#123e43;display:flex;justify-content:center;gap:clamp(13px,4vw,31px);padding:.47em 5px;font-size:inherit}
+nav a{color:white;text-decoration:none}nav a:hover{text-decoration:underline}
+[id]{scroll-margin-top:62px}
+summary{font-weight:620}
+details{padding:.33em 0}
+button,input{font:inherit;color:var(--sea)}
+button{padding:.25em .66em;border:1px solid;border-radius:5px;background:white;margin:3px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sea);color:white}
+input{width:100%;padding:.55em .8em;border:1px solid #749691;border-radius:5px}
+b,.ask{color:var(--rust)}
+sup,sub{font-size:.72em;line-height:0}
+small,figcaption,footer{display:block;color:#2b4850;font-size:inherit}
+svg{display:block;text-anchor:middle;font:17px system-ui,"PingFang SC",sans-serif}
+figure{margin:1.4em 0;break-inside:avoid}
+.visual{overflow:auto;scrollbar-color:#40736b #e9eee9}
+.visual svg{width:100%;max-width:552px;margin:0 auto;cursor:zoom-in}
+.figtitle{text-wrap:balance;color:#103f42;font-weight:650;line-height:1.45;margin:.45em 0 .55em}
+.figtitle span{color:var(--rust);white-space:nowrap}
+figcaption{margin:.6em 0 0;line-height:1.65}
+.ask{margin-bottom:.55em}
+.controls,.self{margin-top:.5em;font-size:inherit}
+.figfull{font-size:inherit;float:right;margin:0 0 .35em .6em;line-height:1.55}
+.figtools{display:none}
+.eq,aside,output:not(:empty){display:block;margin:1em 0}
+.eq{font:1.11em/1.64 "Times New Roman","Songti SC",serif;text-align:center;color:#103b43}
+aside{padding:.75em .9em;background:#fbf2e5;border-left:3px solid #ae511d}
+.check,output:not(:empty){padding:.25em .8em;border-left:3px solid #568b80}
+.q,footer{border-top:1px solid var(--line);padding:.8em 0;margin-top:.8em}
+.q strong{color:#823510}.q p{margin:.45em 0}.q details{font-size:1em}
+.cover{background:#103c40;color:#fbf9ed;padding:2.4em clamp(20px,5vw,50px)}
+.cover h1{font-size:3.15em;color:#fffcf2;letter-spacing:.13em;margin:.3em 0}
+.cover a{color:#f8fbf2}.cover header{color:#f3dab4}
+.cover h2{margin:.25em 0;font-size:1.35em}
+.coverlinks{display:flex;gap:.5em 1.4em;flex-wrap:wrap;margin-top:1.4em}
+.coverlinks a:first-child{font-weight:bold}
+.routes a{margin-right:12px}.routes{margin:1em 0}
+.row,.entry,.drow,.orig{padding:.6em 0;border-bottom:1px solid #d7e1dc}
+.row a,.entry a,#found a{display:block}
+.paths a,.row a,small a{display:inline}
+.paths .row a{display:inline-block;text-wrap:balance}
+.paths .row div{margin-top:.35em}
+li{margin:6px 0}
+.bridge div{color:var(--ink)}.bridge{break-inside:avoid}
+.space,.print{display:none}
+.blank{white-space:pre-line}
+article h3[id],.qtitle{margin:1.36em 0 .45em;color:#0e5354;break-after:avoid}
+article h3[id] span{font-family:"STIX Two Math","Times New Roman",serif;font-weight:bold;color:var(--rust)}
+article .scene{font-weight:580;color:#173e40;font-size:1.04em;margin:.8em 0}
+article .tag{letter-spacing:0}
+article:has(h3[id]) .tag{display:none}
+.subs{font-size:inherit;display:flex;flex-wrap:wrap;gap:.32em 1.55em;margin:.4em 0 0}
+.subs a{color:#24484a;text-decoration:none}.subs a:hover{text-decoration:underline}
+.tasks{padding-top:1em}
+.extend{margin:1em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.extend>summary{padding:.4em 0}
+.extend[open]>summary{border-bottom:1px solid var(--line)}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;white-space:nowrap;line-height:normal;letter-spacing:0}
+mtext{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-style:normal}
+math:not([display=block]){font-size:1.06em}
+.mathphrase{white-space:nowrap;overflow-wrap:normal;vertical-align:baseline}
+.mathunit{display:inline-block;white-space:nowrap;vertical-align:baseline;overflow-wrap:normal}
+.display{color:#0b3a41;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.64em 1.65em;margin:1.15em 0;font-size:1.19em;break-inside:avoid}
+.expression{max-width:100%;min-width:0;padding:7px 3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.tableframe{max-width:100%;margin:1.15em 0;break-inside:avoid;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:inherit;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:620;color:#164649;padding:0 0 .5em}
+td,th{text-align:left;vertical-align:top;line-height:1.55;padding:.5em .58em;border-bottom:1px solid #c9d9d3}
+th{background:#e5efec;color:#0b393d}tr:nth-child(even) td{background:#f5f7f3}
+.transposed{display:none}
+@media screen and (max-width:735px){
+ table{font-size:inherit}td,th{padding:.46em .4em}
+ .tableframe.stacked>table{display:none}.tableframe.stacked .transposed{display:block;font-size:inherit}
+ .transposed .tabname{font-weight:630;margin:.25em 0}
+ .transposed dl{border-top:2px solid var(--sea);margin:.55em 0 1.15em}
+ .transposed .dataLine{display:grid;grid-template-columns:minmax(0,43fr) minmax(min-content,57fr);gap:.7em;line-height:1.55;border-bottom:1px solid #d0ded8;padding:.32em 0}
+ .transposed .dataLine:first-child{font-weight:620;color:var(--sea)}
+ .transposed dt,.transposed dd{margin:0}
+ .transposed .dataLine.wide{display:block}.wide dt{font-weight:570}
+}
+@media screen and (max-width:540px){
+ body{font-size:18px;line-height:1.76}
+ main{width:100%}
+ article,section{padding:20px 17px 25px;margin:10px 0}
+ nav{gap:clamp(10px,4vw,20px);padding:10px 2px}
+ .cover{padding:1.65em 1em 1.8em}
+ .cover h1{font-size:2.35em}.cover h2{font-size:1.2em}
+ .coverlinks{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.6em 1.65em;font-size:inherit}
+ article h3[id]{font-size:1.14em;margin-top:1.2em}
+ article h2,section h2{font-size:25px}
+ article .scene{font-size:1.05em}
+ article h2{word-break:normal;text-wrap:balance}
+
+ aside{padding:.64em .75em}
+ .display{margin:.97em 0;font-size:1.11em;gap:.5em 1.2em}
+ figure{margin-inline:-11px}.figtitle,figure .ask,figcaption,.figtools,.controls,figure output{margin-inline:11px}.visual{margin:0}
+ .figtools{display:block;overflow:hidden}
+ .figtools button{float:none;margin:0;padding:4px .85em;background:transparent}
+ .tableframe{margin:.86em 0}
+ .q p{margin:.55em 0}
+}
+@media screen and (max-width:355px){
+ article>aside{margin-inline:-11px;padding-inline:10px}
+}
+@page :first { @bottom-center { content: none; } }
+@page{size:A4;margin:18mm 20mm 19mm 21mm;@bottom-center{content:"传 热 学   /   自 学 版      ·      " counter(page);font:12.25pt system-ui;color:#1a4446}}
+@media print{
+ *{print-color-adjust:exact}
+ body{font:12.25pt/1.63 "PingFang SC","Microsoft YaHei",sans-serif;background:white}
+ main{max-width:none}
+ nav,button,.web,.controls,input,.figtools,.transposed{display:none!important}
+ .print{display:block}
+ article,section{background:white;margin:0;padding:0;border:none;break-before:page}
+ .cover{height:252mm;padding:28mm 15mm;background:#103c40}
+ .cover h1{font-size:48pt;margin-top:36mm}.cover h2{font-size:23pt}
+ h1,h2{font-size:21pt}article.long h2{font-size:19pt}article.wide h2{font-size:18pt}
+ h3,article h3[id],.qtitle{font-size:14.1pt;margin:12pt 0 5pt}
+ h4{font-size:12.7pt}
+ header{border-top:1.7pt solid var(--sea);padding-top:6pt;margin:0 0 8pt}
+ header,.tag,small,figcaption,footer,.subs,.mini small,.orig,.bridge div{font-size:12.25pt}
+ .scene,article .scene{font-size:12.7pt;margin:6pt 0 8pt}
+ section[id^=ch] .row{break-inside:avoid}
+ .row,.orig,.drow{padding:5pt 0}
+ .subs{gap:2pt 1em;line-height:1.5;margin:3pt 0}
+ .subs a{display:inline-block}
+ .eq{font-size:13.4pt;margin:7pt 0}
+ p{orphans:2;widows:2;margin:6pt 0}
+ a{text-decoration:none}a:not([href^="http"]){color:inherit}
+ h2,h3,h4,header,.tag,article>.refs,article>.scene,p:has(+.display),p:has(+.tableframe){break-after:avoid}
+ .q,.check,.eq,aside,.row,footer,.orig,.drow,.entry{break-inside:avoid}
+ .q{padding:6pt 0;margin:4pt 0}
+ .qtitle{padding:4pt 0;border-bottom:1.5pt solid var(--sea)}
+ .qtitle+.q{border:0;padding-top:3pt}
+ .q p{margin:5pt 0}
+ .space{display:flex;flex-direction:column;height:24mm;margin-top:2mm}
+ .space>span{flex:1;border-bottom:.55pt solid #c5d8d5}
+ .q:has(.space){min-height:51mm}
+ #diagnosis .space{height:15.6mm}#diagnosis .q:has(.space){min-height:40mm}
+ section[id^=mock] .space{height:32mm}
+ section[id^=mock] .q:has(.space){min-height:64mm}
+ section[id^=c]:has(.set,.mini):not(#c0){break-before:auto;margin-top:17pt}
+ .printedMore.long{break-inside:auto}
+ section[id^=ch] .row{padding:4pt 0}
+ article[id="s7.1"]{break-before:auto;margin-top:18pt}
+ .toc{font-size:12.25pt;line-height:1.42}
+ .toc h3{font-size:13.25pt}
+ .entry{padding:4pt 32pt 4pt 0;font-variant-numeric:tabular-nums}
+ .entry a{display:block;text-wrap:balance}
+ .lablist .entry small,.labtop strong,.scene{text-wrap:balance}
+ .scene{break-inside:avoid}
+ article[id="s8.2"]{break-before:page;margin-top:0}
+ /* 章末将完整算例、对应图和数据表一起放在新页。 */
+ article h3:is([id="s0.1.3"],[id="s1.7.3"],[id="s2.6.3"],[id="s2.6.4"],[id="s2.6.5"],[id="s5.6.4"],[id="s6.6.5"],[id="s7.8.5"]){break-before:page}
+ article:is([id="s11.1"],[id="s12.1"]){break-before:auto;margin-top:18pt}
+ .paths,.paths~p{font-size:12.25pt;line-height:1.55}
+ .paths .row{padding:4pt 0}
+ .mini{font-size:12pt;line-height:1.56}.mini .q p{margin:4.2pt 0}
+ .mini .row{padding:5pt 0}
+ .display{margin:8pt 0;gap:6pt 18pt;font-size:14pt}
+ .expression,.tableframe{overflow:visible}
+ .expression{padding:2pt 0}.tableframe{margin:8pt 0}
+ table,caption{font-size:12.25pt}td,th{padding:3.6pt 5pt;line-height:1.48}
+ .tableframe:has(th:nth-child(6)) :is(td,th){padding:3.6pt 3pt}
+ aside{margin:7pt 0;padding:6pt 9pt}
+ .check{margin:6pt 0;padding:3pt 8pt}
+ footer{break-before:avoid;padding:6pt 0;margin:6pt 0}
+ .trainpage{display:inline-block;width:87pt}
+ .trainid{white-space:nowrap;display:inline-block}
+ .visual{overflow:visible}
+ .visual svg{max-height:102mm;max-width:152mm;width:100%;height:auto}
+ .figtitle{font-size:12.25pt;margin:0 0 4pt}
+ figure{margin:10pt 0}figcaption{line-height:1.48;margin-top:4pt}
+ .toMore{display:block;break-inside:avoid;font-weight:600;font-size:12.25pt;margin:6pt 0;color:var(--sea);padding-right:55pt}
+ .printedMore{break-inside:avoid;border-top:1.4pt solid var(--sea);margin-top:14pt}
+ .printedMore h4 a{display:inline-block;padding-right:47pt;font-weight:400;font-size:12.25pt;margin-left:8pt}
+ .lablist{display:block}.lablist h3{display:none}
+ .lablist .entry{display:grid;grid-template-columns:51% 1fr;gap:11pt;font-size:12.25pt;line-height:1.42;padding:6pt 0;border-top:1px solid #9ebbb7;border-bottom:0}
+ .lablist .entry a{margin-right:30pt;font-weight:600}.lablist small{font-size:12.25pt}
+ article:not([id$=".1"]){break-before:auto;margin-top:22pt}
+ .ogroup h3{break-after:avoid}
+}
+.figtools{font-size:inherit;margin:.1em 11px .25em}.figtools .figfull{margin-bottom:0}.figtools a{text-decoration:underline}
+@media screen and (max-width:735px){.tableframe.stacked .transposed table{display:table}}
+@media print{.visual svg{min-width:0!important;font-size:17px!important}}
+
+@media screen{
+ .display:has(.eqLines){row-gap:.83em}
+ .expression.eqLines{display:grid;justify-content:center;gap:.38em;flex-basis:100%;padding-inline:0}
+ .expression.eqLines math{justify-self:start}
+ .expression.eqLines math:last-child{justify-self:end}
+ .measureword{white-space:nowrap;overflow-wrap:normal;vertical-align:baseline}
+}
+@media print{.measureword{white-space:nowrap}}
+/* 物性核算点的量名与倍率同格，数据按列比较。 */
+.thermo{break-inside:avoid;line-height:1.4}
+.thermo td span{display:inline-block;white-space:nowrap;color:#24484a}
+.thermo tr>:not(:first-child){text-align:right;white-space:nowrap}
+@media screen and (max-width:540px){
+ .thermo tr>:first-child span{display:block}
+ .thermo :is(th,td){padding:7px 4px;vertical-align:middle}
+}
+@media screen and (max-width:355px){.thermo :is(th,td){padding-inline:2px}}
+@media print{.thermo :is(th,td){padding:3pt 6pt}}
+/* 章名只出现在章首和纸本页眉，先修入口跟在电子节末。 */
+@media screen{
+ article>header{display:none}
+ article>h2{margin:.12em 0 .55em}
+ article>.refs{margin-top:1.3em;padding:.55em 0;border-block:1px solid var(--line);text-wrap:pretty}
+ article>.scene{margin:.6em 0 .78em;line-height:1.65;text-wrap:pretty}
+ .tasks{padding-top:.55em}
+ .tasks h4{margin:.4em 0}
+ article p,aside,.q,figcaption,.check,.row{ text-wrap:pretty }
+ section[id^=ch] p{margin:.5em 0}
+}
+@media print{
+ .refs{margin-top:2pt}
+ .printedMore h4{margin-top:7pt}
+}
+/* 保留分子分母的基准字号。原生上下标仍按数学字级缩放。 */
+math:not([display=block]) mfrac{math-style:normal;math-depth:0}
+math mfrac>mn,math mfrac>mrow>mn {font-size:1em}
+
+/* .wordgroup 仅由电子版断行程序生成，分组不改字号。 */
+@media screen{
+ .wordgroup{white-space:nowrap;font-style:inherit}
+ :is(article,section) .reflowtitle,article .labpaper .labtop h3.reflowtitle[id]{text-wrap:balance}
+ .subs .reflowtitle{max-width:100%}
+}
+
+@media print{
+ /* 复习手册按章取用。保留复习条目和追问的字号与完整边界。 */
+ section[id^=c]:has(.mini):not(#c0){break-before:page;margin-top:0}
+ .mini{font-size:12.25pt;line-height:1.6}
+ .mini .row{padding:7.25pt 0;text-wrap:pretty}
+ .mini .q{border-top:1.5pt solid var(--sea);margin-top:13pt;padding-top:10pt}
+ .mini .q p{margin:5.6pt 0;text-wrap:pretty}
+}
+
+/* 查错入口直接链接所需的推导或算例。 */
+.fix{display:grid;grid-template-columns:17.7em 1fr;align-items:baseline;line-height:1.58;gap:.75em;border-bottom:1px solid var(--line);padding:.65em 0;break-inside:avoid;text-wrap:pretty}
+.fix>a{display:flex;align-items:baseline;justify-content:space-between;gap:.45em;text-decoration:none}
+.fix>a span{white-space:nowrap;color:var(--sea);font-variant-numeric:tabular-nums}
+.fix>a:hover{text-decoration:underline}
+@media screen and (max-width:735px){.fix{display:block}.fix>a{margin-bottom:.24em}}
+@media print{
+ .fix{font-size:12.25pt;grid-template-columns:13.9em 1fr;line-height:1.46;padding:3.45pt 38pt 3.45pt 0}
+ .fix>a{gap:4pt}
+ #stuck .fix:is(:nth-of-type(24),:nth-of-type(50)){break-before:page}
+ article[id="s11.3"] aside:has(+.display+p+figure[data-fig="reactionpair"]){break-before:page}
+ article[id="s8.1"] :is(figure[data-fig="reflection"],figure[data-fig="aperture"]){margin-block:6pt}
+}
+
+/* 小节标题和列表直接写学科名。辅助文字用正文大小，依靠留白、颜色和粗细分层。 */
+[hidden]{display:none!important}
+.refs{color:#24484e}
+section[id^="ch"] .row>a{font-weight:650}
+section[id^="ch"] .subs{gap:.33em 1.25em;line-height:1.55}
+.pkeys{font-variant-numeric:tabular-nums;line-height:1.48}
+.phead,.pkey{display:grid;grid-template-columns:2.6em 1.14fr 3.6em 1fr 4.2em;gap:.5em;align-items:baseline;padding:.53em 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.phead{border-block:1.6px solid var(--sea)}
+.pkey>:is(:nth-child(3),a){white-space:nowrap}
+.pkey b,.phead b{color:var(--sea)}
+@media screen{
+ html{scroll-padding:0}
+ nav{font-size:18px;line-height:1.6}
+ nav a{padding:.15em 0}
+ nav a:focus-visible{outline:2px solid white;outline-offset:3px}
+ :focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+ .cover{padding:1.5em clamp(18px,5vw,48px) 1.6em;border:0;margin-bottom:0}
+ .cover h1{font-size:2.5em;letter-spacing:.09em;margin:.15em 0 .3em}
+ .coverlinks{font-size:inherit;margin:.8em 0 0;gap:.65em 1.5em;line-height:1.55}
+ .coverlinks a:first-child{color:#fae5c2}
+ #menu{margin-top:0;padding-top:1.1em;border-top:none}
+ #menu h2{margin:.04em 0 .5em}
+ #menu input{font:inherit;min-width:0;color:var(--ink);background:white;padding:.45em .62em}
+ input::placeholder{color:#3b5c5d;opacity:1}
+ #found:not(:empty){background:#eff6f2;border-left:3px solid var(--sea);padding:.38em .64em}
+ #found a,.courseItems a,#oqMatches a{display:block;line-height:1.55;padding:.42em 0;text-decoration-thickness:1px}
+ .course,.roadmap{border-bottom:1px solid var(--line);padding:0}
+ .course{scroll-margin-top:4em}
+ .course summary,.roadmap summary{padding:.82em 0;line-height:1.48}
+ .course summary{display:grid;grid-template-columns:3.6em 1fr 1em;column-gap:.52em;align-items:baseline}
+ .course summary::-webkit-details-marker{display:none}
+ .course summary::after{content:"＋";text-align:right;color:var(--sea);font-weight:400}
+ .course[open] summary::after{content:"−"}
+ .course summary>span:first-child{color:var(--rust);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .course summary>span:nth-child(2){color:var(--ink);text-wrap:pretty}
+ .courseItems{padding:0 0 .8em 4.12em}
+ .courseItems a:last-child{margin-top:.4em;font-weight:620}
+ .course[open]{border-color:var(--sea)}
+ .course[open] summary>span:nth-child(2){color:var(--sea)}
+ .roadmap{border-bottom:none}
+ .q .reveals{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:1.48em;margin-top:.46em}
+ .reveals details{max-width:100%;line-height:1.68;padding:.28em 0}
+ .reveals details[open]{flex-basis:100%}
+ .reveals details[open] summary{margin-bottom:.26em}
+ .tasks h4{color:var(--sea)}
+ .pkey{line-height:1.6}
+ select{font:inherit;color:var(--ink);max-width:100%;min-width:0;background:white;border:1px solid #749691;padding:.44em;border-radius:5px}
+ .oqBar,.oqChoice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6em}
+ .oqBar input{font:inherit;min-width:0;color:var(--ink);padding:.42em .6em}
+ .oqBar button{margin:0;padding:.28em .64em}
+ .oqChoice{grid-template-columns:7em 6em 1fr;margin:.72em 0}
+ .oqChoice select:disabled{background:#f4f4f1;color:#486667;opacity:1}
+ .oqCard{border-top:2px solid var(--sea);margin:1em 0 .3em;padding:.3em 0}
+ .oqCard h3{margin:.45em 0}
+ .oqCard p{margin:.56em 0;line-height:1.7}
+ .oqBase{display:flex;gap:1em;justify-content:space-between;color:#24484a}
+ #oqMatches,#oqStatus{line-height:1.58}
+ #oqMatches a{border-bottom:1px solid var(--line)}
+ .oqBar:focus-within,.oqChoice:focus-within{scroll-margin-block:5em}
+ #originals h2,#stuck h2{margin-top:.14em}
+ #test .web{display:flex;gap:.45em 1em;flex-wrap:wrap}
+ article .refs a{display:inline}
+ .labitem .wordgroup{white-space:normal}
+}
+@media screen and (max-width:735px){
+ nav{font-size:18px}
+ .phead{display:none}
+ .pkey{grid-template-columns:1.5em 1fr auto;gap:.18em .55em;line-height:1.5;padding:.78em 0}
+ .pkey span:nth-child(2){grid-column:2/3;font-weight:600}
+ .pkey span:nth-child(3){justify-self:end;color:#24484a}
+ .pkey span:nth-child(4){grid-column:2/3}
+ .pkey a{justify-self:end}
+ .oqChoice{grid-template-columns:1fr 1fr}
+ .oqChoice select:last-child{grid-column:1/-1}
+ .courseItems{padding-left:0}
+ .course summary{grid-template-columns:3.42em minmax(0,1fr) 1em;column-gap:.42em}
+}
+@media screen and (max-width:540px){
+ nav{gap:clamp(10px,3.6vw,18px);padding-block:.42em}
+ [id]{scroll-margin-top:60px}
+ .cover{padding:1em 17px 1.15em}
+ .cover h1{font-size:2.1em;margin:.06em 0 .28em}
+ .coverlinks{grid-template-columns:max-content max-content;gap:.53em 1.65em;margin:.65em 0 0}
+ .course summary{padding:.8em 0}
+ #menu{padding-top:1em}
+ #menu h2{font-size:1.45em}
+ article .refs{line-height:1.7}
+ .labtop span,.labbase,.labnote,.trylab,.labitem,.clip,.changes,.apparatus .readouts{font-size:inherit}
+ .thermo :is(td,th){padding-inline:.18em}
+}
+@media screen and (max-width:355px){
+ table.thermo{font-variant-numeric:normal;letter-spacing:-.015em}
+ .thermo :is(td,th){padding-inline:.12em}
+ .oqBar{grid-template-columns:minmax(0,1fr) auto;gap:.4em}
+ .oqBar input{padding-inline:.38em}
+ .oqBar button{padding-inline:.45em}
+}
+@media print{
+ .toc{columns:1}
+ .toc .entry{padding:4.8pt 34pt 4.8pt 8pt;line-height:1.48}
+ .toc .ctitle{margin:11pt 0 4.5pt;padding:5.2pt 34pt 5.2pt 0;font-size:14.25pt;border-bottom:1.25pt solid var(--sea);color:#104849}
+ .toc .ctitle a{display:block}
+ .toc .unit:first-child .ctitle{margin-top:1pt}
+ .toc .unit+.unit{margin-top:9pt}
+ .toc .entry a{text-wrap:pretty}
+ .toc .entry{border-color:#d3dfdb}
+ .toc+.entry{margin-top:6pt}
+ #lookup .entry{padding:6pt 36pt 6pt 0}
+ section[id^=ch] .subs{line-height:1.44;margin:2pt 0;gap:1pt 12pt}
+ section[id^=ch] .row{padding:4.8pt 0}
+ .refs{line-height:1.44;margin:4pt 0}
+ .phead,.pkey{line-height:1.43;grid-template-columns:2.32em 1.12fr 3.05em 1fr 3.95em;gap:.4em;padding:5.5pt 0}
+ .pkey span:nth-child(2),.pkey span:nth-child(4){text-wrap:pretty}
+ .lablist .entry{line-height:1.4;gap:10pt;padding:6.1pt 0;grid-template-columns:55% 1fr}
+ .lablist .entry a{margin-right:34pt;text-wrap:pretty}
+ .lablist .entry>span{text-wrap:pretty}
+ .opaper{break-before:page}
+ .opaper h2{margin-bottom:5pt}
+ .opaper p{line-height:1.45}
+ .ogroup{break-inside:avoid}
+ .ogroup h3{border-bottom:1pt solid var(--sea);padding-bottom:4pt;margin:10pt 0 5pt}
+ .opages{display:grid;grid-template-columns:repeat(4,1fr);gap:3.25pt 17pt;font-variant-numeric:tabular-nums;line-height:1.45}
+ .opages span{display:flex;gap:3pt;justify-content:space-between;align-items:baseline;color:#0b554f;border-bottom:.55pt solid var(--line);white-space:nowrap}
+ .opages b{color:var(--ink);font-weight:500}
+ #examples p{line-height:1.5}
+ #examples h3{margin:9pt 0 3pt}
+ #examples{break-before:page}
+ .printedMore h4 a{letter-spacing:0}
+}
+@media print{
+ .opaper h2{margin-block:10pt 5pt}
+ .opaper p{font-size:12.25pt;line-height:1.48}
+ .opaper .opages{row-gap:3.5pt;line-height:1.44}
+ #examples p{margin:6pt 0 7pt}
+ #stuck h2{margin-block:10pt 12pt}
+ #stuck .fix>a{font-weight:500}
+}
+@media print{
+ article[id="s6.2"] figure[data-fig="cylinderflow"]+p{break-before:page}
+ article[id="s8.1"] :is(figure[data-fig="reflection"],figure[data-fig="aperture"]){margin-block:3pt}
+ article[id="s8.1"] .printedMore.direct{margin-top:8pt}
+ article[id="s8.1"] .printedMore.direct h4{margin:5pt 0}
+ article[id="s8.1"] footer{margin-top:4pt;padding:3pt 0}
+}
+
+/* 回看保留知识点编号与定位，避免重复整串章名。让短句自然收尾。 */
+p:not(.scene),aside,.check,figcaption,.ask,output,.labtask,.labnote,.reason,.q,.q p{ text-wrap:pretty }
+.backref,.backlinks a{white-space:nowrap}
+.backlinks{display:flex;gap:.25em 1.35em;align-items:baseline;flex-wrap:wrap;margin-top:.55em}
+@media screen{
+ .labtask,.labnote,.ask,figcaption,.reason,output,.check{ text-wrap:balance }
+}
+
+.scene a[href^="#lab-"]{white-space:nowrap}
+@media screen and (max-width:735px){
+ article[id="s8.2"]>.tableframe .transposed dd{text-align:right;font-variant-numeric:tabular-nums}
+}
+/* WebKit 中保留量值内部的空格，不把紧随的句读挤到行框外。 */
+@media screen{
+ @supports (font: -apple-system-body){
+  .measureword,.mathphrase{white-space:pre}
+ }
+}
+
+/* 附录主要符号和计算表 */
+.apage{margin-block:1.6em}
+.lookup table{font-variant-numeric:tabular-nums}
+.sym tr>:last-child{white-space:nowrap}
+.lookup.numbers table tr>:not(:first-child){text-align:right}
+.lookup table :is(th,td){padding-inline:.38em}
+@media screen and (min-width:736px) {
+ .lookup.airy table :is(th,td),.lookup.special table :is(th,td){padding-inline:.18em}
+ .apage{scroll-margin-top:5em}
+}
+@media print{
+ .apage{margin:0}
+ .apage+.apage,.newPaper{break-before:page}
+ .apage h3{margin-block:0 8pt}
+ .apage .tableframe{margin:7pt 0 9pt}
+ .apage table :is(th,td){padding:3.1pt 4pt;line-height:1.4}
+ .apage table tr{break-inside:avoid}
+ .apage :is(.numbers,.airy,.special) table :is(th,td){padding:3pt 3.3pt;line-height:1.4}
+ .apage :is(.airy,.special) table :is(th,td){padding-inline:1.65pt}
+ .apage .sym table th{white-space:nowrap}
+ .apage .sym table :is(td,th){padding-block:4pt}
+ #ref-b2 table :is(th,td),#ref-b5 table :is(th,td){line-height:1.32;padding-block:2.2pt}
+}
+
+.choicecard{margin:2.4em 0 3.3em;scroll-margin-top:6em}
+.choicecard h3{font-size:1.5em;margin:.48em 0}
+.choicecard .retrieval{background:#edf5f1;padding:.8em 1em;margin-top:1.2em;border-left:4px solid #26675e}
+.choicecard .retrieval p{margin:.46em 0 0}
+.choicecard .route td:first-child a{font-weight:610;color:#145651}
+@media print{
+ .choicecard{margin:0;break-before:page}
+ .choicecard h3{font-size:19pt;margin:5pt 0}
+ .choicecard .retrieval{padding:7pt 10pt;margin-top:11pt}
+ .choicecard .route td,.choicecard .route th{padding:5pt;line-height:1.45}
+ .choicecard .route tr{break-inside:avoid}
+ .choicecard .route th:first-child{width:17%}
+ .choicecard .route th:last-child{width:24%}
+}
+
+#symbols3 .lookup:first-of-type table :is(th,td):first-child{white-space:nowrap;min-width:4.3em}
+.apLinks{display:flex;flex-wrap:wrap;gap:.6em 1.1em;margin:1em auto}
+.apLinks a{display:inline-block;line-height:1.65}
+@media print{.choicecard .route th:first-child{width:18%}.choicecard .route td{text-wrap:pretty}.apLinks{display:none}}
+
+/* 跟算例与判断题。解说只用位置和颜色区别，不压缩字号。 */
+.worked{border-left:3px solid #ab5728;background:#fcf4e7}
+.worked>div+div{margin-top:.36em}
+.worked strong,.why strong{color:#0c504f;font-weight:650}
+.worked strong{white-space:nowrap}
+.worked>div:first-child>b{white-space:nowrap}
+.predict{border-left:3px solid var(--sea);padding:.64em .85em;margin:1em 0;background:#edf6f2}
+.predict b{color:var(--sea)}
+.predict .picks{display:flex;gap:.4em;flex-wrap:wrap;margin-top:.36em}
+.predict button{margin:0;min-height:44px}
+.predict .why{margin-top:.36em}
+@media screen{
+ .predict:not(.chosen) .why{display:none}
+ .predict button:focus-visible{outline:3px solid #963d16;outline-offset:3px}
+}
+@media print{
+ .predict{margin:7pt 0;padding:5pt 8pt;break-inside:avoid}
+ .predict .why,.worked>div+div{margin-top:2.8pt}
+ .closeRead{background:#f3f5f5;padding:5pt 8pt;margin:8pt 0;border-top:0;border-left:1.6pt solid #739191;break-inside:avoid}
+ .closeRead h4,.closeRead>p{margin:0 0 4pt}
+ .closeRead>.display{margin:4pt 0}
+ .closeRead>:last-child{margin-bottom:0}
+ .display>.expression,.expression math{break-inside:avoid}
+}
+
+/* 静态 TrueType 供纸本使用。宋体标题保留，数学排版由原字体负责。 */
+@font-face{font-family:TextHan;src:local("STHeitiSC-Light");font-weight:100 499}
+@font-face{font-family:TextHan;src:local("STHeitiSC-Medium");font-weight:500 900}
+@media print{
+ body, mtext, svg, .labunit .apparatus svg{font-family:Arial,TextHan,"Heiti SC","PingFang SC",sans-serif}
+ .display mtext, math mtext{font-style:normal}
+}
+
+@media print{
+ .labunit .apparatus svg,.labunit .apparatus svg text,.visual svg text{font-family:Arial,TextHan,"Heiti SC",sans-serif!important}
+ #lookup.reviewmenu .entry{padding:3pt 30pt 3pt 0;line-height:1.48}
+ #lookup.reviewmenu .entry:nth-of-type(16),.reviewmenu .entry:nth-of-type(20){border-top:1.2pt solid var(--sea);margin-top:4pt;padding-top:6pt}
+ .mini .row{padding:9pt 0;line-height:1.65}
+ .recall,.endtip{background:#edf5f3;border-left:2pt solid var(--sea);margin-top:12pt;padding:8pt 11pt;line-height:1.59;break-inside:avoid}
+ .say{padding:14pt 0;border-top:1pt solid var(--line);break-inside:avoid;line-height:1.64}
+ .say p{margin:6pt 0 0}
+ .say strong,.studyday b{color:var(--sea)}
+ .orals h2,.revplan h2,.sheet h2{margin:8pt 0 9pt;font-size:19pt}
+ .sheet h3{font-size:13.5pt;margin:8pt 0 4pt}
+ .sheet table{font-size:12.25pt;line-height:1.43;margin:5pt 0 7pt}
+ .sheet td,.sheet th{padding:3.35pt 5pt;text-align:left;vertical-align:middle;border-bottom:.62pt solid #b3c7c3}
+ .sheet td:first-child{color:#114340}
+ .sheet p,.sheet .endtip{line-height:1.54;margin:6pt 0}
+ .sheet .endtip{padding:6pt 7pt;text-wrap:pretty}
+ .sheet table math{font-size:1.025em}
+ .sheet[id="formula2"] tr>:first-child{width:22%}
+ .sheet[id="formula3"] tr>:first-child{width:22%}
+ .sheet[id="formula4"] tr>:first-child{width:25%}
+ .studyday{border-bottom:.75pt solid #b0c8c4;padding:7pt 0;line-height:1.52;break-inside:avoid}
+ .studyday .numbers{margin-top:3pt}
+ .studyday .drill{display:inline-block;white-space:nowrap;padding-right:46pt;color:#873916;font-variant-numeric:tabular-nums}
+ #plan0 .studyday{padding:11pt 0}
+}
+@page { @bottom-center {font-family:Arial,TextHan,"Heiti SC",sans-serif} }
+
+@media print{
+ article h3:is([id="s5.6.4"],[id="s6.6.5"]){break-before:auto}
+ .choicecard:is(#choice0,#choice8,#choice12){break-before:auto;break-inside:avoid;margin-top:14pt}
+ article[id="s8.1"] h3[id="s8.1.5"]{break-before:page}
+ article[id="s8.6"] :is(.display,.predict,.tableframe)>*{break-inside:avoid}
+}
+
+.predict.rethink button[aria-pressed=true]{background:#873b18;color:white}

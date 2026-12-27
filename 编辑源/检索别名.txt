@@ -1,0 +1,92 @@
+0.1|SI|单位制
+0.4.3|Re|Reynolds|雷诺准则
+1.1.1|Q|热流量|功率
+1.2.2|牛顿冷却定律|牛顿冷却式|对流换热系数
+1.3.3|总传热热阻|传热系数|k|U
+2.1.1|热导率|λ
+2.1.3|傅里叶定律|Fourier|傅立叶定律|傅立叶导热定律
+2.2.2|导温系数|热扩散系数
+2.2.4|Dirichlet|Neumann|Robin|第一类边界条件|第二类边界条件|第三类边界条件
+2.3.7|临界保温半径|临界绝热半径
+2.4|翅片|肋片效率|翅片效率
+3.1|瞬态导热|不稳定导热
+3.1.2|Bi|Biot|Fo|毕奥数|毕渥准则|傅里叶准则
+3.2.1|Bi|Biot|集总参数法|集总热容法|零维导热|lumped capacitance
+3.3|海斯勒图|Heisler|导热线算图
+3.4.3|erf|erfc|余误差函数
+4.2|FVM|FDM|控制体积法
+4.4.2|显式差分|显格式
+4.4.3|隐式差分|隐格式
+5.1|努塞尔数|Nu|表面换热系数
+5.2.3|Navier Stokes|N-S方程
+5.3.4|Re|Pr|Prandtl|普朗特准则
+5.4.3|Nu|Nusselt|努谢尔特数
+5.4.6|St|Stanton|斯坦顿数
+5.5.2|白金汉|π定理|Π定理
+5.5.3|Gr|Ra|Ri|格拉晓夫数|瑞利数
+5.5|Pe|Peclet|佩克莱数
+6.1.4|Nu|3.66|4.36
+6.1.6|Dittus-Boelter|Gnielinski|DB公式
+6.4.1|Gr|Ra|Grashof|Rayleigh
+7.1|冷凝
+7.3.3|雅各布数|Jakob|Ja
+7.4.2|沸腾危机|沸腾曲线
+7.5.2|Rohsenow|罗森诺公式
+7.5.4|CHF|烧毁点
+8.2.1|Planck
+8.2.3|斯特藩玻尔兹曼定律|斯特藩玻耳兹曼定律|Stefan-Boltzmann
+8.5.1|Kirchhoff|基尔霍夫
+9.1|视角系数|形状系数|角度系数
+9.3.2|再辐射面
+10.3.2|LMTD|平均温差法|对数温差
+10.4.2|NTU|ε-NTU|有效度|效能法|传热单元数法
+11.1.3|Fick|费克定律|菲克定律
+11.2.2|Sh|Sc|Le|Sherwood|Schmidt|Lewis
+12.1|Entransy|㶲|熵产
+12.3.4|PINN
+12.4|热隐身
+0.1.1|dimension
+0.2.4|gradient
+0.2.4|normal
+0.3.1|control mass
+0.3.1|control volume
+0.4.1|gauge pressure
+0.4.1|absolute pressure
+0.4.3|Reynolds number
+1.2.1|heat conduction
+1.2.1|Fourier’s law
+1.2.1|thermal conductivity
+1.2.2|convection
+1.2.2|convective heat transfer
+1.2.2|Newton’s law of cooling
+1.2.3|thermal radiation
+1.2.3|emissive power
+1.2.3|blackbody
+1.2.3|emissivity
+1.4.1|heat transfer enhancement
+1.4.1|heat transfer reduction
+1.4.2|temperature control
+2.2.4|Dirichlet
+2.2.4|Neumann
+2.2.4|Robin
+2.3.3|iteration
+2.4.1|fin
+2.4.4|fin efficiency
+2.4.4|fin effectiveness
+3.2.1|lumped capacitance method
+3.4.1|semi-infinite solid
+4.1.1|discretization
+4.3.4|Thomas algorithm
+4.3.6|residual
+4.6.4|verification
+4.6.4|validation
+4.6.5|digital twin
+5.1.3|bulk mean temperature
+5.3.4|Prandtl number
+5.4.1|similarity solution
+6.1.5|Sieder–Tate|西德–泰特|齐德–泰特|Sieder Tate laminar
+6.1.7|Sieder–Tate|西德–泰特|齐德–泰特|Sieder Tate turbulent|湍流变物性
+6.2.1|Churchill–Bernstein
+7.5.2|Rohsenow
+12.1.1|entransy
+12.1.2|exergy
