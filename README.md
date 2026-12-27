@@ -1,14 +1,22 @@
 # 传热学自学版
 
-**墙两边有四个温度，算导热该用哪两个？** 从这个问题出发，先画热流方向，再选温差和热阻。你可以改一改室外风速，看看外墙变冷时，房间散失的热量为什么反而更多。
+**《传热学自学版》是一套面向工科学生的开源交互教材，配合陶文铨主编《传热学》第六版使用。** 全书涵盖第 0 至 12 章、74 节，将导热、对流、辐射与换热器设计中的物理过程、数学模型和工程计算结合起来，适用于课程自学、同步练习与考试复习。
 
-[在线学习](https://shaofengsama-art.github.io/heat-transfer-self-study/) · [下载完整离线包](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest/download/heat-transfer-offline.zip) · [下载 710 页 PDF](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest/download/heat-transfer-710p.pdf) · [三分钟宣传片](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest/download/heat-transfer-mobile.mp4)
+> **先看见热流，再动笔计算。**
 
-[![什么叫我用6.3astra拆解了传热学？？！](assets/cover.jpg)](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest)
+以傅里叶定律为例，平板两端的温度保持不变。将坐标轴反向，温度梯度和热流密度的分量同时变号，热量依然从高温端流向低温端。通过这一组对照，读者可以看清公式中负号的物理意义，再独立完成从选取坐标到检验结果的计算过程。
 
-## 选一个起点
+[在线学习](https://shaofengsama-art.github.io/heat-transfer-self-study/) · [下载完整离线包](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest/download/heat-transfer-offline.zip) · [下载 710 页 PDF](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest/download/heat-transfer-710p.pdf)
 
-| 你想做什么 | 可以从这里开始 |
+## 项目宣传片
+
+[![什么叫我用6.3astra拆解了传热学？？！](assets/cover.jpg)](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest/download/heat-transfer-mobile.mp4)
+
+**6 分 31 秒 · 1080p · 60 fps**　[高清版](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest/download/heat-transfer-1080p.mp4) · [分享版](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest/download/heat-transfer-mobile.mp4) · [中文字幕](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest/download/heat-transfer-zh.srt) · [关键帧总览](assets/preview.jpg)
+
+## 学习路径
+
+| 学习目标 | 课程入口与使用方法 |
 | --- | --- |
 | 补基础 | 做 [9 道课前自测](https://shaofengsama-art.github.io/heat-transfer-self-study/#diagnosis)，按结果回第 0 章补数学和物理。 |
 | 先试一课 | [平壁的四个温度](https://shaofengsama-art.github.io/heat-transfer-self-study/#s1.3) → [傅里叶定律](https://shaofengsama-art.github.io/heat-transfer-self-study/#s2.1.3) → 练习 2.1-1。 |
@@ -17,7 +25,7 @@
 | 跟课做题 | 在 [查题](https://shaofengsama-art.github.io/heat-transfer-self-study/#o1-9) 中输入原书题号。做自编题卡住时先展开“第一步”，做完再看“解答与错因”。 |
 | 期末或考研 | [考试复习手册](考试复习手册.pdf) 有 3 天和 30 天清单、4 张选式表和 49 道口述与追问。模拟卷在练习册末尾。 |
 
-## 怎样离线用
+## 离线学习与纸质阅读
 
 1. 下载上方离线包，**完整解压**后双击 `开始学习.html`。请保留旁边的“实验室”文件夹和 PDF，使用支持 MathML 与 JavaScript 的现代浏览器。
 2. 网页覆盖第 0–12 章、74 节，含 30 处“先猜一猜”、32 道四步跟算例和 509 道原创自评题（含 9 道自测）。进度保存在当前浏览器，换设备前在“进度与错题本”导出 JSON。在线与离线的记录需要手动导入。
@@ -27,7 +35,7 @@
 | --- | --- | --- | --- |
 | 413 页 | 130 页 | 129 页 | 38 页 |
 
-[详细阅读说明](阅读说明.md) · [宣传片画面总览](assets/preview.jpg) · [高清片、字幕与校验文件](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest)
+[详细阅读说明](阅读说明.md) · [全部下载与校验文件](https://github.com/shaofengsama-art/heat-transfer-self-study/releases/latest)
 
 ## 参与修订
 
