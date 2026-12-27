@@ -1,0 +1,2240 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>传热学 · 模拟实验</title><style>/* 传热学 · 阅读版。电子和纸本各自排版，图内字号按 SVG 实际比例检查。 */
+*{box-sizing:border-box}
+:root{--ink:#182f38;--sea:#095752;--line:#b8d2cc;--rust:#983d16;--paper:#fffefa}
+body{margin:0;background:#f2f3ef;color:var(--ink);font:19px/1.8 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere;line-break:strict}
+main{max-width:858px;margin:auto}
+section,article,.labindex{padding:clamp(18px,5vw,48px);margin:18px 0;background:var(--paper);border-top:3px solid var(--sea)}
+h1,h2,h3,h4{margin:.65em 0 .45em;line-height:1.41;color:#103f42;text-wrap:balance}
+h1,h2{font-family:"Songti SC","Source Han Serif SC",serif;font-size:clamp(27px,4vw,36px)}
+h3{font-size:1.17em}h4{font-size:1.06em}
+header,.tag{color:var(--sea);font-size:inherit;font-weight:600}
+p{margin:.7em 0}
+a,summary{color:#075c54;text-underline-offset:4px;cursor:pointer}
+a{max-width:100%;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:3;background:#123e43;display:flex;justify-content:center;gap:clamp(13px,4vw,31px);padding:.47em 5px;font-size:inherit}
+nav a{color:white;text-decoration:none}nav a:hover{text-decoration:underline}
+[id]{scroll-margin-top:62px}
+summary{font-weight:620}
+details{padding:.33em 0}
+button,input{font:inherit;color:var(--sea)}
+button{padding:.25em .66em;border:1px solid;border-radius:5px;background:white;margin:3px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sea);color:white}
+input{width:100%;padding:.55em .8em;border:1px solid #749691;border-radius:5px}
+b,.ask{color:var(--rust)}
+sup,sub{font-size:.72em;line-height:0}
+small,figcaption,footer{display:block;color:#2b4850;font-size:inherit}
+svg{display:block;text-anchor:middle;font:17px system-ui,"PingFang SC",sans-serif}
+figure{margin:1.4em 0;break-inside:avoid}
+.visual{overflow:auto;scrollbar-color:#40736b #e9eee9}
+.visual svg{width:100%;max-width:552px;margin:0 auto;cursor:zoom-in}
+.figtitle{text-wrap:balance;color:#103f42;font-weight:650;line-height:1.45;margin:.45em 0 .55em}
+.figtitle span{color:var(--rust);white-space:nowrap}
+figcaption{margin:.6em 0 0;line-height:1.65}
+.ask{margin-bottom:.55em}
+.controls,.self{margin-top:.5em;font-size:inherit}
+.figfull{font-size:inherit;float:right;margin:0 0 .35em .6em;line-height:1.55}
+.figtools{display:none}
+.eq,aside,output:not(:empty){display:block;margin:1em 0}
+.eq{font:1.11em/1.64 "Times New Roman","Songti SC",serif;text-align:center;color:#103b43}
+aside{padding:.75em .9em;background:#fbf2e5;border-left:3px solid #ae511d}
+.check,output:not(:empty){padding:.25em .8em;border-left:3px solid #568b80}
+.q,footer{border-top:1px solid var(--line);padding:.8em 0;margin-top:.8em}
+.q strong{color:#823510}.q p{margin:.45em 0}.q details{font-size:1em}
+.cover{background:#103c40;color:#fbf9ed;padding:2.4em clamp(20px,5vw,50px)}
+.cover h1{font-size:3.15em;color:#fffcf2;letter-spacing:.13em;margin:.3em 0}
+.cover a{color:#f8fbf2}.cover header{color:#f3dab4}
+.cover h2{margin:.25em 0;font-size:1.35em}
+.coverlinks{display:flex;gap:.5em 1.4em;flex-wrap:wrap;margin-top:1.4em}
+.coverlinks a:first-child{font-weight:bold}
+.routes a{margin-right:12px}.routes{margin:1em 0}
+.row,.entry,.drow,.orig{padding:.6em 0;border-bottom:1px solid #d7e1dc}
+.row a,.entry a,#found a{display:block}
+.paths a,.row a,small a{display:inline}
+.paths .row a{display:inline-block;text-wrap:balance}
+.paths .row div{margin-top:.35em}
+li{margin:6px 0}
+.bridge div{color:var(--ink)}.bridge{break-inside:avoid}
+.space,.print{display:none}
+.blank{white-space:pre-line}
+article h3[id],.qtitle{margin:1.36em 0 .45em;color:#0e5354;break-after:avoid}
+article h3[id] span{font-family:"STIX Two Math","Times New Roman",serif;font-weight:bold;color:var(--rust)}
+article .scene{font-weight:580;color:#173e40;font-size:1.04em;margin:.8em 0}
+article .tag{letter-spacing:0}
+article:has(h3[id]) .tag{display:none}
+.subs{font-size:inherit;display:flex;flex-wrap:wrap;gap:.32em 1.55em;margin:.4em 0 0}
+.subs a{color:#24484a;text-decoration:none}.subs a:hover{text-decoration:underline}
+.tasks{padding-top:1em}
+.extend{margin:1em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.extend>summary{padding:.4em 0}
+.extend[open]>summary{border-bottom:1px solid var(--line)}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","Noto Sans Math",math;white-space:nowrap;line-height:normal;letter-spacing:0}
+mtext{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-style:normal}
+math:not([display=block]){font-size:1.06em}
+.mathphrase{white-space:nowrap;overflow-wrap:normal;vertical-align:baseline}
+.mathunit{display:inline-block;white-space:nowrap;vertical-align:baseline;overflow-wrap:normal}
+.display{color:#0b3a41;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.64em 1.65em;margin:1.15em 0;font-size:1.19em;break-inside:avoid}
+.expression{max-width:100%;min-width:0;padding:7px 3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.tableframe{max-width:100%;margin:1.15em 0;break-inside:avoid;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:inherit;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:620;color:#164649;padding:0 0 .5em}
+td,th{text-align:left;vertical-align:top;line-height:1.55;padding:.5em .58em;border-bottom:1px solid #c9d9d3}
+th{background:#e5efec;color:#0b393d}tr:nth-child(even) td{background:#f5f7f3}
+.transposed{display:none}
+@media screen and (max-width:735px){
+ table{font-size:inherit}td,th{padding:.46em .4em}
+ .tableframe.stacked>table{display:none}.tableframe.stacked .transposed{display:block;font-size:inherit}
+ .transposed .tabname{font-weight:630;margin:.25em 0}
+ .transposed dl{border-top:2px solid var(--sea);margin:.55em 0 1.15em}
+ .transposed .dataLine{display:grid;grid-template-columns:minmax(0,43fr) minmax(min-content,57fr);gap:.7em;line-height:1.55;border-bottom:1px solid #d0ded8;padding:.32em 0}
+ .transposed .dataLine:first-child{font-weight:620;color:var(--sea)}
+ .transposed dt,.transposed dd{margin:0}
+ .transposed .dataLine.wide{display:block}.wide dt{font-weight:570}
+}
+@media screen and (max-width:540px){
+ body{font-size:18px;line-height:1.76}
+ main{width:100%}
+ article,section{padding:20px 17px 25px;margin:10px 0}
+ nav{gap:clamp(10px,4vw,20px);padding:10px 2px}
+ .cover{padding:1.65em 1em 1.8em}
+ .cover h1{font-size:2.35em}.cover h2{font-size:1.2em}
+ .coverlinks{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.6em 1.65em;font-size:inherit}
+ article h3[id]{font-size:1.14em;margin-top:1.2em}
+ article h2,section h2{font-size:25px}
+ article .scene{font-size:1.05em}
+ article h2{word-break:normal;text-wrap:balance}
+
+ aside{padding:.64em .75em}
+ .display{margin:.97em 0;font-size:1.11em;gap:.5em 1.2em}
+ figure{margin-inline:-11px}.figtitle,figure .ask,figcaption,.figtools,.controls,figure output{margin-inline:11px}.visual{margin:0}
+ .figtools{display:block;overflow:hidden}
+ .figtools button{float:none;margin:0;padding:4px .85em;background:transparent}
+ .tableframe{margin:.86em 0}
+ .q p{margin:.55em 0}
+}
+@media screen and (max-width:355px){
+ article>aside{margin-inline:-11px;padding-inline:10px}
+}
+@page :first { @bottom-center { content: none; } }
+@page{size:A4;margin:18mm 20mm 19mm 21mm;@bottom-center{content:"传 热 学   /   自 学 版      ·      " counter(page);font:12.25pt system-ui;color:#1a4446}}
+@media print{
+ *{print-color-adjust:exact}
+ body{font:12.25pt/1.63 "PingFang SC","Microsoft YaHei",sans-serif;background:white}
+ main{max-width:none}
+ nav,button,.web,.controls,input,.figtools,.transposed{display:none!important}
+ .print{display:block}
+ article,section{background:white;margin:0;padding:0;border:none;break-before:page}
+ .cover{height:252mm;padding:28mm 15mm;background:#103c40}
+ .cover h1{font-size:48pt;margin-top:36mm}.cover h2{font-size:23pt}
+ h1,h2{font-size:21pt}article.long h2{font-size:19pt}article.wide h2{font-size:18pt}
+ h3,article h3[id],.qtitle{font-size:14.1pt;margin:12pt 0 5pt}
+ h4{font-size:12.7pt}
+ header{border-top:1.7pt solid var(--sea);padding-top:6pt;margin:0 0 8pt}
+ header,.tag,small,figcaption,footer,.subs,.mini small,.orig,.bridge div{font-size:12.25pt}
+ .scene,article .scene{font-size:12.7pt;margin:6pt 0 8pt}
+ section[id^=ch] .row{break-inside:avoid}
+ .row,.orig,.drow{padding:5pt 0}
+ .subs{gap:2pt 1em;line-height:1.5;margin:3pt 0}
+ .subs a{display:inline-block}
+ .eq{font-size:13.4pt;margin:7pt 0}
+ p{orphans:2;widows:2;margin:6pt 0}
+ a{text-decoration:none}a:not([href^="http"]){color:inherit}
+ h2,h3,h4,header,.tag,article>.refs,article>.scene,p:has(+.display),p:has(+.tableframe){break-after:avoid}
+ .q,.check,.eq,aside,.row,footer,.orig,.drow,.entry{break-inside:avoid}
+ .q{padding:6pt 0;margin:4pt 0}
+ .qtitle{padding:4pt 0;border-bottom:1.5pt solid var(--sea)}
+ .qtitle+.q{border:0;padding-top:3pt}
+ .q p{margin:5pt 0}
+ .space{display:flex;flex-direction:column;height:24mm;margin-top:2mm}
+ .space>span{flex:1;border-bottom:.55pt solid #c5d8d5}
+ .q:has(.space){min-height:51mm}
+ #diagnosis .space{height:15.6mm}#diagnosis .q:has(.space){min-height:40mm}
+ section[id^=mock] .space{height:32mm}
+ section[id^=mock] .q:has(.space){min-height:64mm}
+ section[id^=c]:has(.set,.mini):not(#c0){break-before:auto;margin-top:17pt}
+ .printedMore.long{break-inside:auto}
+ section[id^=ch] .row{padding:4pt 0}
+ article[id="s7.1"]{break-before:auto;margin-top:18pt}
+ .toc{font-size:12.25pt;line-height:1.42}
+ .toc h3{font-size:13.25pt}
+ .entry{padding:4pt 32pt 4pt 0;font-variant-numeric:tabular-nums}
+ .entry a{display:block;text-wrap:balance}
+ .lablist .entry small,.labtop strong,.scene{text-wrap:balance}
+ .scene{break-inside:avoid}
+ article[id="s8.2"]{break-before:page;margin-top:0}
+ /* 章末将完整算例、对应图和数据表一起放在新页。 */
+ article h3:is([id="s0.1.3"],[id="s1.7.3"],[id="s2.6.3"],[id="s2.6.4"],[id="s2.6.5"],[id="s5.6.4"],[id="s6.6.5"],[id="s7.8.5"]){break-before:page}
+ article:is([id="s11.1"],[id="s12.1"]){break-before:auto;margin-top:18pt}
+ .paths,.paths~p{font-size:12.25pt;line-height:1.55}
+ .paths .row{padding:4pt 0}
+ .mini{font-size:12pt;line-height:1.56}.mini .q p{margin:4.2pt 0}
+ .mini .row{padding:5pt 0}
+ .display{margin:8pt 0;gap:6pt 18pt;font-size:14pt}
+ .expression,.tableframe{overflow:visible}
+ .expression{padding:2pt 0}.tableframe{margin:8pt 0}
+ table,caption{font-size:12.25pt}td,th{padding:3.6pt 5pt;line-height:1.48}
+ .tableframe:has(th:nth-child(6)) :is(td,th){padding:3.6pt 3pt}
+ aside{margin:7pt 0;padding:6pt 9pt}
+ .check{margin:6pt 0;padding:3pt 8pt}
+ footer{break-before:avoid;padding:6pt 0;margin:6pt 0}
+ .trainpage{display:inline-block;width:87pt}
+ .trainid{white-space:nowrap;display:inline-block}
+ .visual{overflow:visible}
+ .visual svg{max-height:102mm;max-width:152mm;width:100%;height:auto}
+ .figtitle{font-size:12.25pt;margin:0 0 4pt}
+ figure{margin:10pt 0}figcaption{line-height:1.48;margin-top:4pt}
+ .toMore{display:block;break-inside:avoid;font-weight:600;font-size:12.25pt;margin:6pt 0;color:var(--sea);padding-right:55pt}
+ .printedMore{break-inside:avoid;border-top:1.4pt solid var(--sea);margin-top:14pt}
+ .printedMore h4 a{display:inline-block;padding-right:47pt;font-weight:400;font-size:12.25pt;margin-left:8pt}
+ .lablist{display:block}.lablist h3{display:none}
+ .lablist .entry{display:grid;grid-template-columns:51% 1fr;gap:11pt;font-size:12.25pt;line-height:1.42;padding:6pt 0;border-top:1px solid #9ebbb7;border-bottom:0}
+ .lablist .entry a{margin-right:30pt;font-weight:600}.lablist small{font-size:12.25pt}
+ article:not([id$=".1"]){break-before:auto;margin-top:22pt}
+ .ogroup h3{break-after:avoid}
+}
+.figtools{font-size:inherit;margin:.1em 11px .25em}.figtools .figfull{margin-bottom:0}.figtools a{text-decoration:underline}
+@media screen and (max-width:735px){.tableframe.stacked .transposed table{display:table}}
+@media print{.visual svg{min-width:0!important;font-size:17px!important}}
+
+@media screen{
+ .display:has(.eqLines){row-gap:.83em}
+ .expression.eqLines{display:grid;justify-content:center;gap:.38em;flex-basis:100%;padding-inline:0}
+ .expression.eqLines math{justify-self:start}
+ .expression.eqLines math:last-child{justify-self:end}
+ .measureword{white-space:nowrap;overflow-wrap:normal;vertical-align:baseline}
+}
+@media print{.measureword{white-space:nowrap}}
+/* 物性核算点的量名与倍率同格，数据按列比较。 */
+.thermo{break-inside:avoid;line-height:1.4}
+.thermo td span{display:inline-block;white-space:nowrap;color:#24484a}
+.thermo tr>:not(:first-child){text-align:right;white-space:nowrap}
+@media screen and (max-width:540px){
+ .thermo tr>:first-child span{display:block}
+ .thermo :is(th,td){padding:7px 4px;vertical-align:middle}
+}
+@media screen and (max-width:355px){.thermo :is(th,td){padding-inline:2px}}
+@media print{.thermo :is(th,td){padding:3pt 6pt}}
+/* 章名只出现在章首和纸本页眉，先修入口跟在电子节末。 */
+@media screen{
+ article>header{display:none}
+ article>h2{margin:.12em 0 .55em}
+ article>.refs{margin-top:1.3em;padding:.55em 0;border-block:1px solid var(--line);text-wrap:pretty}
+ article>.scene{margin:.6em 0 .78em;line-height:1.65;text-wrap:pretty}
+ .tasks{padding-top:.55em}
+ .tasks h4{margin:.4em 0}
+ article p,aside,.q,figcaption,.check,.row{ text-wrap:pretty }
+ section[id^=ch] p{margin:.5em 0}
+}
+@media print{
+ .refs{margin-top:2pt}
+ .printedMore h4{margin-top:7pt}
+}
+/* 保留分子分母的基准字号。原生上下标仍按数学字级缩放。 */
+math:not([display=block]) mfrac{math-style:normal;math-depth:0}
+math mfrac>mn,math mfrac>mrow>mn {font-size:1em}
+
+/* .wordgroup 仅由电子版断行程序生成，分组不改字号。 */
+@media screen{
+ .wordgroup{white-space:nowrap;font-style:inherit}
+ :is(article,section) .reflowtitle,article .labpaper .labtop h3.reflowtitle[id]{text-wrap:balance}
+ .subs .reflowtitle{max-width:100%}
+}
+
+@media print{
+ /* 复习手册按章取用。保留复习条目和追问的字号与完整边界。 */
+ section[id^=c]:has(.mini):not(#c0){break-before:page;margin-top:0}
+ .mini{font-size:12.25pt;line-height:1.6}
+ .mini .row{padding:7.25pt 0;text-wrap:pretty}
+ .mini .q{border-top:1.5pt solid var(--sea);margin-top:13pt;padding-top:10pt}
+ .mini .q p{margin:5.6pt 0;text-wrap:pretty}
+}
+
+/* 查错入口直接链接所需的推导或算例。 */
+.fix{display:grid;grid-template-columns:17.7em 1fr;align-items:baseline;line-height:1.58;gap:.75em;border-bottom:1px solid var(--line);padding:.65em 0;break-inside:avoid;text-wrap:pretty}
+.fix>a{display:flex;align-items:baseline;justify-content:space-between;gap:.45em;text-decoration:none}
+.fix>a span{white-space:nowrap;color:var(--sea);font-variant-numeric:tabular-nums}
+.fix>a:hover{text-decoration:underline}
+@media screen and (max-width:735px){.fix{display:block}.fix>a{margin-bottom:.24em}}
+@media print{
+ .fix{font-size:12.25pt;grid-template-columns:13.9em 1fr;line-height:1.46;padding:3.45pt 38pt 3.45pt 0}
+ .fix>a{gap:4pt}
+ #stuck .fix:is(:nth-of-type(24),:nth-of-type(50)){break-before:page}
+ article[id="s11.3"] aside:has(+.display+p+figure[data-fig="reactionpair"]){break-before:page}
+ article[id="s8.1"] :is(figure[data-fig="reflection"],figure[data-fig="aperture"]){margin-block:6pt}
+}
+
+/* 小节标题和列表直接写学科名。辅助文字用正文大小，依靠留白、颜色和粗细分层。 */
+[hidden]{display:none!important}
+.refs{color:#24484e}
+section[id^="ch"] .row>a{font-weight:650}
+section[id^="ch"] .subs{gap:.33em 1.25em;line-height:1.55}
+.pkeys{font-variant-numeric:tabular-nums;line-height:1.48}
+.phead,.pkey{display:grid;grid-template-columns:2.6em 1.14fr 3.6em 1fr 4.2em;gap:.5em;align-items:baseline;padding:.53em 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.phead{border-block:1.6px solid var(--sea)}
+.pkey>:is(:nth-child(3),a){white-space:nowrap}
+.pkey b,.phead b{color:var(--sea)}
+@media screen{
+ html{scroll-padding:0}
+ nav{font-size:18px;line-height:1.6}
+ nav a{padding:.15em 0}
+ nav a:focus-visible{outline:2px solid white;outline-offset:3px}
+ :focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+ .cover{padding:1.5em clamp(18px,5vw,48px) 1.6em;border:0;margin-bottom:0}
+ .cover h1{font-size:2.5em;letter-spacing:.09em;margin:.15em 0 .3em}
+ .coverlinks{font-size:inherit;margin:.8em 0 0;gap:.65em 1.5em;line-height:1.55}
+ .coverlinks a:first-child{color:#fae5c2}
+ #menu{margin-top:0;padding-top:1.1em;border-top:none}
+ #menu h2{margin:.04em 0 .5em}
+ #menu input{font:inherit;min-width:0;color:var(--ink);background:white;padding:.45em .62em}
+ input::placeholder{color:#3b5c5d;opacity:1}
+ #found:not(:empty){background:#eff6f2;border-left:3px solid var(--sea);padding:.38em .64em}
+ #found a,.courseItems a,#oqMatches a{display:block;line-height:1.55;padding:.42em 0;text-decoration-thickness:1px}
+ .course,.roadmap{border-bottom:1px solid var(--line);padding:0}
+ .course{scroll-margin-top:4em}
+ .course summary,.roadmap summary{padding:.82em 0;line-height:1.48}
+ .course summary{display:grid;grid-template-columns:3.6em 1fr 1em;column-gap:.52em;align-items:baseline}
+ .course summary::-webkit-details-marker{display:none}
+ .course summary::after{content:"＋";text-align:right;color:var(--sea);font-weight:400}
+ .course[open] summary::after{content:"−"}
+ .course summary>span:first-child{color:var(--rust);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .course summary>span:nth-child(2){color:var(--ink);text-wrap:pretty}
+ .courseItems{padding:0 0 .8em 4.12em}
+ .courseItems a:last-child{margin-top:.4em;font-weight:620}
+ .course[open]{border-color:var(--sea)}
+ .course[open] summary>span:nth-child(2){color:var(--sea)}
+ .roadmap{border-bottom:none}
+ .q .reveals{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:1.48em;margin-top:.46em}
+ .reveals details{max-width:100%;line-height:1.68;padding:.28em 0}
+ .reveals details[open]{flex-basis:100%}
+ .reveals details[open] summary{margin-bottom:.26em}
+ .tasks h4{color:var(--sea)}
+ .pkey{line-height:1.6}
+ select{font:inherit;color:var(--ink);max-width:100%;min-width:0;background:white;border:1px solid #749691;padding:.44em;border-radius:5px}
+ .oqBar,.oqChoice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6em}
+ .oqBar input{font:inherit;min-width:0;color:var(--ink);padding:.42em .6em}
+ .oqBar button{margin:0;padding:.28em .64em}
+ .oqChoice{grid-template-columns:7em 6em 1fr;margin:.72em 0}
+ .oqChoice select:disabled{background:#f4f4f1;color:#486667;opacity:1}
+ .oqCard{border-top:2px solid var(--sea);margin:1em 0 .3em;padding:.3em 0}
+ .oqCard h3{margin:.45em 0}
+ .oqCard p{margin:.56em 0;line-height:1.7}
+ .oqBase{display:flex;gap:1em;justify-content:space-between;color:#24484a}
+ #oqMatches,#oqStatus{line-height:1.58}
+ #oqMatches a{border-bottom:1px solid var(--line)}
+ .oqBar:focus-within,.oqChoice:focus-within{scroll-margin-block:5em}
+ #originals h2,#stuck h2{margin-top:.14em}
+ #test .web{display:flex;gap:.45em 1em;flex-wrap:wrap}
+ article .refs a{display:inline}
+ .labitem .wordgroup{white-space:normal}
+}
+@media screen and (max-width:735px){
+ nav{font-size:18px}
+ .phead{display:none}
+ .pkey{grid-template-columns:1.5em 1fr auto;gap:.18em .55em;line-height:1.5;padding:.78em 0}
+ .pkey span:nth-child(2){grid-column:2/3;font-weight:600}
+ .pkey span:nth-child(3){justify-self:end;color:#24484a}
+ .pkey span:nth-child(4){grid-column:2/3}
+ .pkey a{justify-self:end}
+ .oqChoice{grid-template-columns:1fr 1fr}
+ .oqChoice select:last-child{grid-column:1/-1}
+ .courseItems{padding-left:0}
+ .course summary{grid-template-columns:3.42em minmax(0,1fr) 1em;column-gap:.42em}
+}
+@media screen and (max-width:540px){
+ nav{gap:clamp(10px,3.6vw,18px);padding-block:.42em}
+ [id]{scroll-margin-top:60px}
+ .cover{padding:1em 17px 1.15em}
+ .cover h1{font-size:2.1em;margin:.06em 0 .28em}
+ .coverlinks{grid-template-columns:max-content max-content;gap:.53em 1.65em;margin:.65em 0 0}
+ .course summary{padding:.8em 0}
+ #menu{padding-top:1em}
+ #menu h2{font-size:1.45em}
+ article .refs{line-height:1.7}
+ .labtop span,.labbase,.labnote,.trylab,.labitem,.clip,.changes,.apparatus .readouts{font-size:inherit}
+ .thermo :is(td,th){padding-inline:.18em}
+}
+@media screen and (max-width:355px){
+ table.thermo{font-variant-numeric:normal;letter-spacing:-.015em}
+ .thermo :is(td,th){padding-inline:.12em}
+ .oqBar{grid-template-columns:minmax(0,1fr) auto;gap:.4em}
+ .oqBar input{padding-inline:.38em}
+ .oqBar button{padding-inline:.45em}
+}
+@media print{
+ .toc{columns:1}
+ .toc .entry{padding:4.8pt 34pt 4.8pt 8pt;line-height:1.48}
+ .toc .ctitle{margin:11pt 0 4.5pt;padding:5.2pt 34pt 5.2pt 0;font-size:14.25pt;border-bottom:1.25pt solid var(--sea);color:#104849}
+ .toc .ctitle a{display:block}
+ .toc .unit:first-child .ctitle{margin-top:1pt}
+ .toc .unit+.unit{margin-top:9pt}
+ .toc .entry a{text-wrap:pretty}
+ .toc .entry{border-color:#d3dfdb}
+ .toc+.entry{margin-top:6pt}
+ #lookup .entry{padding:6pt 36pt 6pt 0}
+ section[id^=ch] .subs{line-height:1.44;margin:2pt 0;gap:1pt 12pt}
+ section[id^=ch] .row{padding:4.8pt 0}
+ .refs{line-height:1.44;margin:4pt 0}
+ .phead,.pkey{line-height:1.43;grid-template-columns:2.32em 1.12fr 3.05em 1fr 3.95em;gap:.4em;padding:5.5pt 0}
+ .pkey span:nth-child(2),.pkey span:nth-child(4){text-wrap:pretty}
+ .lablist .entry{line-height:1.4;gap:10pt;padding:6.1pt 0;grid-template-columns:55% 1fr}
+ .lablist .entry a{margin-right:34pt;text-wrap:pretty}
+ .lablist .entry>span{text-wrap:pretty}
+ .opaper{break-before:page}
+ .opaper h2{margin-bottom:5pt}
+ .opaper p{line-height:1.45}
+ .ogroup{break-inside:avoid}
+ .ogroup h3{border-bottom:1pt solid var(--sea);padding-bottom:4pt;margin:10pt 0 5pt}
+ .opages{display:grid;grid-template-columns:repeat(4,1fr);gap:3.25pt 17pt;font-variant-numeric:tabular-nums;line-height:1.45}
+ .opages span{display:flex;gap:3pt;justify-content:space-between;align-items:baseline;color:#0b554f;border-bottom:.55pt solid var(--line);white-space:nowrap}
+ .opages b{color:var(--ink);font-weight:500}
+ #examples p{line-height:1.5}
+ #examples h3{margin:9pt 0 3pt}
+ #examples{break-before:page}
+ .printedMore h4 a{letter-spacing:0}
+}
+@media print{
+ .opaper h2{margin-block:10pt 5pt}
+ .opaper p{font-size:12.25pt;line-height:1.48}
+ .opaper .opages{row-gap:3.5pt;line-height:1.44}
+ #examples p{margin:6pt 0 7pt}
+ #stuck h2{margin-block:10pt 12pt}
+ #stuck .fix>a{font-weight:500}
+}
+@media print{
+ article[id="s6.2"] figure[data-fig="cylinderflow"]+p{break-before:page}
+ article[id="s8.1"] :is(figure[data-fig="reflection"],figure[data-fig="aperture"]){margin-block:3pt}
+ article[id="s8.1"] .printedMore.direct{margin-top:8pt}
+ article[id="s8.1"] .printedMore.direct h4{margin:5pt 0}
+ article[id="s8.1"] footer{margin-top:4pt;padding:3pt 0}
+}
+
+/* 回看保留知识点编号与定位，避免重复整串章名。让短句自然收尾。 */
+p:not(.scene),aside,.check,figcaption,.ask,output,.labtask,.labnote,.reason,.q,.q p{ text-wrap:pretty }
+.backref,.backlinks a{white-space:nowrap}
+.backlinks{display:flex;gap:.25em 1.35em;align-items:baseline;flex-wrap:wrap;margin-top:.55em}
+@media screen{
+ .labtask,.labnote,.ask,figcaption,.reason,output,.check{ text-wrap:balance }
+}
+
+.scene a[href^="#lab-"]{white-space:nowrap}
+@media screen and (max-width:735px){
+ article[id="s8.2"]>.tableframe .transposed dd{text-align:right;font-variant-numeric:tabular-nums}
+}
+/* WebKit 中保留量值内部的空格，不把紧随的句读挤到行框外。 */
+@media screen{
+ @supports (font: -apple-system-body){
+  .measureword,.mathphrase{white-space:pre}
+ }
+}
+
+/* 附录主要符号和计算表 */
+.apage{margin-block:1.6em}
+.lookup table{font-variant-numeric:tabular-nums}
+.sym tr>:last-child{white-space:nowrap}
+.lookup.numbers table tr>:not(:first-child){text-align:right}
+.lookup table :is(th,td){padding-inline:.38em}
+@media screen and (min-width:736px) {
+ .lookup.airy table :is(th,td),.lookup.special table :is(th,td){padding-inline:.18em}
+ .apage{scroll-margin-top:5em}
+}
+@media print{
+ .apage{margin:0}
+ .apage+.apage,.newPaper{break-before:page}
+ .apage h3{margin-block:0 8pt}
+ .apage .tableframe{margin:7pt 0 9pt}
+ .apage table :is(th,td){padding:3.1pt 4pt;line-height:1.4}
+ .apage table tr{break-inside:avoid}
+ .apage :is(.numbers,.airy,.special) table :is(th,td){padding:3pt 3.3pt;line-height:1.4}
+ .apage :is(.airy,.special) table :is(th,td){padding-inline:1.65pt}
+ .apage .sym table th{white-space:nowrap}
+ .apage .sym table :is(td,th){padding-block:4pt}
+ #ref-b2 table :is(th,td),#ref-b5 table :is(th,td){line-height:1.32;padding-block:2.2pt}
+}
+
+.choicecard{margin:2.4em 0 3.3em;scroll-margin-top:6em}
+.choicecard h3{font-size:1.5em;margin:.48em 0}
+.choicecard .retrieval{background:#edf5f1;padding:.8em 1em;margin-top:1.2em;border-left:4px solid #26675e}
+.choicecard .retrieval p{margin:.46em 0 0}
+.choicecard .route td:first-child a{font-weight:610;color:#145651}
+@media print{
+ .choicecard{margin:0;break-before:page}
+ .choicecard h3{font-size:19pt;margin:5pt 0}
+ .choicecard .retrieval{padding:7pt 10pt;margin-top:11pt}
+ .choicecard .route td,.choicecard .route th{padding:5pt;line-height:1.45}
+ .choicecard .route tr{break-inside:avoid}
+ .choicecard .route th:first-child{width:17%}
+ .choicecard .route th:last-child{width:24%}
+}
+
+#symbols3 .lookup:first-of-type table :is(th,td):first-child{white-space:nowrap;min-width:4.3em}
+.apLinks{display:flex;flex-wrap:wrap;gap:.6em 1.1em;margin:1em auto}
+.apLinks a{display:inline-block;line-height:1.65}
+@media print{.choicecard .route th:first-child{width:18%}.choicecard .route td{text-wrap:pretty}.apLinks{display:none}}
+
+/* 跟算例与判断题。解说只用位置和颜色区别，不压缩字号。 */
+.worked{border-left:3px solid #ab5728;background:#fcf4e7}
+.worked>div+div{margin-top:.36em}
+.worked strong,.why strong{color:#0c504f;font-weight:650}
+.worked strong{white-space:nowrap}
+.worked>div:first-child>b{white-space:nowrap}
+.predict{border-left:3px solid var(--sea);padding:.64em .85em;margin:1em 0;background:#edf6f2}
+.predict b{color:var(--sea)}
+.predict .picks{display:flex;gap:.4em;flex-wrap:wrap;margin-top:.36em}
+.predict button{margin:0;min-height:44px}
+.predict .why{margin-top:.36em}
+@media screen{
+ .predict:not(.chosen) .why{display:none}
+ .predict button:focus-visible{outline:3px solid #963d16;outline-offset:3px}
+}
+@media print{
+ .predict{margin:7pt 0;padding:5pt 8pt;break-inside:avoid}
+ .predict .why,.worked>div+div{margin-top:2.8pt}
+ .closeRead{background:#f3f5f5;padding:5pt 8pt;margin:8pt 0;border-top:0;border-left:1.6pt solid #739191;break-inside:avoid}
+ .closeRead h4,.closeRead>p{margin:0 0 4pt}
+ .closeRead>.display{margin:4pt 0}
+ .closeRead>:last-child{margin-bottom:0}
+ .display>.expression,.expression math{break-inside:avoid}
+}
+
+/* 静态 TrueType 供纸本使用。宋体标题保留，数学排版由原字体负责。 */
+@font-face{font-family:TextHan;src:local("STHeitiSC-Light");font-weight:100 499}
+@font-face{font-family:TextHan;src:local("STHeitiSC-Medium");font-weight:500 900}
+@media print{
+ body, mtext, svg, .labunit .apparatus svg{font-family:Arial,TextHan,"Heiti SC","PingFang SC",sans-serif}
+ .display mtext, math mtext{font-style:normal}
+}
+
+@media print{
+ .labunit .apparatus svg,.labunit .apparatus svg text,.visual svg text{font-family:Arial,TextHan,"Heiti SC",sans-serif!important}
+ #lookup.reviewmenu .entry{padding:3pt 30pt 3pt 0;line-height:1.48}
+ #lookup.reviewmenu .entry:nth-of-type(16),.reviewmenu .entry:nth-of-type(20){border-top:1.2pt solid var(--sea);margin-top:4pt;padding-top:6pt}
+ .mini .row{padding:9pt 0;line-height:1.65}
+ .recall,.endtip{background:#edf5f3;border-left:2pt solid var(--sea);margin-top:12pt;padding:8pt 11pt;line-height:1.59;break-inside:avoid}
+ .say{padding:14pt 0;border-top:1pt solid var(--line);break-inside:avoid;line-height:1.64}
+ .say p{margin:6pt 0 0}
+ .say strong,.studyday b{color:var(--sea)}
+ .orals h2,.revplan h2,.sheet h2{margin:8pt 0 9pt;font-size:19pt}
+ .sheet h3{font-size:13.5pt;margin:8pt 0 4pt}
+ .sheet table{font-size:12.25pt;line-height:1.43;margin:5pt 0 7pt}
+ .sheet td,.sheet th{padding:3.35pt 5pt;text-align:left;vertical-align:middle;border-bottom:.62pt solid #b3c7c3}
+ .sheet td:first-child{color:#114340}
+ .sheet p,.sheet .endtip{line-height:1.54;margin:6pt 0}
+ .sheet .endtip{padding:6pt 7pt;text-wrap:pretty}
+ .sheet table math{font-size:1.025em}
+ .sheet[id="formula2"] tr>:first-child{width:22%}
+ .sheet[id="formula3"] tr>:first-child{width:22%}
+ .sheet[id="formula4"] tr>:first-child{width:25%}
+ .studyday{border-bottom:.75pt solid #b0c8c4;padding:7pt 0;line-height:1.52;break-inside:avoid}
+ .studyday .numbers{margin-top:3pt}
+ .studyday .drill{display:inline-block;white-space:nowrap;padding-right:46pt;color:#873916;font-variant-numeric:tabular-nums}
+ #plan0 .studyday{padding:11pt 0}
+}
+@page { @bottom-center {font-family:Arial,TextHan,"Heiti SC",sans-serif} }
+
+@media print{
+ article h3:is([id="s5.6.4"],[id="s6.6.5"]){break-before:auto}
+ .choicecard:is(#choice0,#choice8,#choice12){break-before:auto;break-inside:avoid;margin-top:14pt}
+ article[id="s8.1"] h3[id="s8.1.5"]{break-before:page}
+ article[id="s8.6"] :is(.display,.predict,.tableframe)>*{break-inside:avoid}
+}
+
+.predict.rethink button[aria-pressed=true]{background:#873b18;color:white}
+/* 装置全图与窄屏测点图共用模型坐标和计算值。 */
+.labunit{margin:1.4em 0;line-height:1.61;scroll-margin-top:4em}
+.labpaper{background:white;border-block:2px solid var(--sea);break-inside:avoid}
+.labtop,.labbase{display:flex;align-items:center;gap:.9em;padding:.72em .8em .22em}
+.labtop span{font-size:inherit;color:var(--rust);font-weight:600}
+.labtop strong{font-size:1.12em;line-height:1.4;text-wrap:balance}
+.labtask,.labnote,.trylab{padding:.43em .92em .55em}
+.labbase,.labnote,.trylab,.changes,.clip,.labitem,.labvideo,.zoomnote,.labzoom button{font-size:inherit}
+.labbase{border-top:1px solid #cfdddb;padding:.55em .8em;justify-content:space-between;flex-wrap:wrap}
+.labunit .apparatus svg,.zoomcontent svg{width:100%;display:block;font-family:"PingFang SC",system-ui,sans-serif;line-height:1.2;font-variant-numeric:tabular-nums}
+.apparatus{background:#f3f7f6;cursor:zoom-in}
+.apparatus .slim,.apparatus .readouts{display:none}
+.changes{padding:.5em .82em;color:#153d43}
+.changes button{padding:.34em .68em}
+.changes button:last-child{border-color:transparent;background:transparent;text-decoration:underline}
+.changes .adj{display:block;line-height:1.52;font-weight:560;margin:.24em}
+.reason{padding:.67em .86em;line-height:1.64;background:#fbf2e6;color:#402d20}
+.reason strong{color:#873510}.trylab{padding:.64em .95em}
+.clip,.compare{padding:.5em .85em;border-bottom:1px solid #bcd0ca;margin:0}
+.clip video{width:100%;display:block;aspect-ratio:16/9;background:#142d36;margin:.6em 0}
+.clip small{margin:.6em 0}
+.cuebar{padding:.25em 0 .55em}.cuebar button{padding:4px .6em}
+.labindex h2{font-size:1.38em}
+.labitem{display:grid;grid-template-columns:4.7em 1fr;align-items:baseline;line-height:1.54;border-top:1px solid #d2dfdc;text-decoration:none;padding:.75em 0}
+.labitem small:last-child{grid-column:2}.labitem span{font-weight:630}.labitem:hover span{text-decoration:underline}
+.labvideo{line-height:1.55;text-decoration:none}
+.labpage .labunit{margin:1em auto 2.3em;background:white}
+.cinema{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;margin:.85em 0 1.25em}
+.labvideo img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain}
+.labvideo span{font-weight:630;display:block;margin-top:.45em}
+.enlarge{padding:3px 9px;margin:0}
+.labzoom{padding:0 10px;border:1px solid #598081;background:var(--paper);color:var(--ink);max-width:98vw;width:1100px;max-height:96vh}
+.labzoom::backdrop{background:rgba(12,36,40,.69)}
+.labzoom>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:9px;position:sticky;top:0;background:var(--paper);padding:7px 0}
+.zoomcontent{max-width:100%;overflow:auto}
+.zoomcontent svg{min-width:780px;max-height:none}
+.zoomcontent.graph svg{min-width:540px;max-width:890px;font-size:17px;margin:auto}
+.zoomnote{margin:.45em 0;color:#284448}
+.transcript{padding:.5em .7em;background:#edf5f2;font-weight:570;margin:.55em 0}
+.compare .tableframe{margin:.85em 0}
+@media screen and (max-width:795px){
+ .labunit{margin:1.12em -11px}
+ .labtop{flex-wrap:wrap;gap:.5em;padding:.66em .72em .22em}
+ .labtop strong{font-size:19px}.labtop span{font-size:inherit}
+ .labpage .labunit{margin:1.25em 5px}
+ .labtask,.reason,.labnote,.labbase,.changes{padding:.55em .73em}
+ .labbase{gap:.6em}
+ .labindex{padding:1.1em 1em}
+ .labitem{grid-template-columns:4em 1fr}
+ .labunit .apparatus>svg{display:none}
+ .labunit .apparatus .slim{display:block}
+ .labunit .apparatus .slim svg{max-width:520px;margin:auto}
+ .labunit .apparatus .readouts{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em 1.5em;padding:.8em .35em;color:#183f41;font-size:inherit}
+ .readouts span{display:block;text-align:center;line-height:1.48}
+ .readouts strong{font-weight:650;font-size:19px;display:block}
+ #lab-layout .readouts span{color:#a53816}
+ #lab-layout:is([data-state="1"],[data-state="3"]) .readouts span{color:#08665f}
+ #lab-exchanger .reason strong{display:none}
+ .labzoom{font-size:inherit}.labzoom button{flex-shrink:0;padding:4px 7px}
+ .cinema{grid-template-columns:1fr}
+ .labvideo img{display:none}
+ .labvideo{display:flex;gap:.6em;align-items:center;justify-content:space-between;border-top:1px solid #cadbd6}
+ .labvideo span{margin:0}
+}
+@media print{
+ .labzoom,.enlarge,.cinema,dialog,.labindex,.compare,.trylab,.web,.slim,.readouts{display:none!important}
+ .labunit{margin:10pt 0;line-height:1.52}
+ .labtop{padding:6pt 7pt 2pt}.labtop strong{font-size:13.3pt}
+ .labtop span,.labtask,.reason,.labbase,.labnote{font-size:12.25pt}
+ .labtask{padding:3pt 7pt 5pt}
+ .labunit .apparatus>svg{max-height:none;max-width:none;width:100%}
+ .reason{padding:5pt 7pt}.labbase{padding:4pt 7pt}
+ .labnote{padding:4pt 7pt}
+ #lab-exchanger{margin:5pt 0;line-height:1.42}
+ #lab-exchanger .labbase,#lab-exchanger .labnote{padding-block:2pt}
+ #lab-exchanger .labtop,#lab-exchanger .labtask,#lab-exchanger .reason{padding-block:3pt}
+}
+.clip video.portrait{aspect-ratio:1000/1450;max-width:clamp(310px,51vh,500px);margin:.7em auto}
+@media screen and (max-width:540px){
+ .labunit .clip{padding:.4em 0 .8em}
+ .clip :is(summary,small,.cuebar,.transcript){margin-inline:9px}
+ .clip>a{margin-left:9px}.clip .cuebar button{margin:3px 2px;padding:6px 8px}
+ .labunit .clip video{width:100%;max-width:min(100%,max(310px,54vh))}
+}
+@media screen and (min-width:796px){
+ .labvideo{display:grid;align-items:center;grid-template-columns:102px auto;gap:0 10px;border-bottom:1px solid var(--line);padding-bottom:11px}
+ .labvideo img{grid-row:span 2;align-self:center}
+ .labvideo span{margin:0}
+}
+.filmFrame{margin:.55em auto}
+.playbar{display:grid;grid-template-columns:auto minmax(42px,1fr) auto auto;align-items:center;gap:10px;color:var(--ink);font-size:inherit}
+.playbar.noFull{grid-template-columns:auto minmax(42px,1fr) auto}
+.playbar[hidden],.playbar button[hidden]{display:none}
+.playbar button{padding:6px 12px;line-height:1.45;margin:0;font-weight:560}
+.playbar input[type=range]{appearance:auto;min-width:0;border:0;margin:0;padding:0;height:38px;accent-color:var(--sea);cursor:pointer}
+.playbar .clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+.filmFrame video{cursor:pointer}
+.filmFrame:fullscreen{background:#102b31;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.filmFrame:fullscreen video{flex:1;min-height:0;object-fit:contain;max-width:none!important;width:100%;height:100%;margin:0}
+.filmFrame:fullscreen .playbar{width:100%;padding:9px max(8px,3vw);background:var(--paper)}
+@media screen and (max-width:540px){
+ .playbar{font-size:inherit;margin-inline:6px;gap:7px}
+ .playbar button{padding:8px 10px}
+}
+@media screen and (max-width:348px){
+ .playbar{margin-inline:3px;gap:5px}.playbar button{padding:8px}
+}
+
+/* 按需展开的截面读数和材料交换。印刷页沿用装置、端点和 A/B 的表格。 */
+.explore{padding:.56em .85em;background:#fff;color:#163b42;border-block:1px solid #a8c8c1;font-size:18px}
+.explore summary{font-weight:620}
+.sampleLine .station,.swapResult,.swapActions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.33em .7em}
+.station{margin:.75em 0 .15em}
+#hx-distance{width:100%;margin:0;accent-color:#08665f;appearance:auto;border:none;padding:0;display:block;height:40px}
+.thermopair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:.2em;font-variant-numeric:tabular-nums;margin:.2em 0}
+.thermopair strong,.boardCells span{display:block;white-space:nowrap}
+.thermopair div:nth-child(1),.choiceA{color:#a53816}
+.thermopair div:nth-child(2){color:#155e92}
+.thermopair div:nth-child(3),.choiceB{color:#08665f}
+.boardIntro,.boardNote{margin:.7em 0}
+.swapHint{margin:.55em 0;font-weight:600}
+.boardPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em 1em}
+.boardCells,.boardMax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:5px solid #155e92;gap:3px}
+.boardLabel{margin-bottom:.3em}
+.boardCells button,.boardMax>span{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.5;border:1px solid #819897;margin:0;padding:5px 0;min-height:74px;border-radius:3px;font-variant-numeric:tabular-nums}
+.boardCells .goodK{background:#86401c;color:white;border-color:#673013}
+.boardCells .poorK{background:#f2f1e7;color:#143138}
+.boardCells button[aria-pressed=true]{box-shadow:inset 0 0 0 3px white,inset 0 0 0 6px #082c31}
+.boardCells button:focus-visible{outline:3px solid #025cae;outline-offset:1px}
+.boardMax>span{font-size:1.08em;color:#143138}
+.boardMax .hotCell{border:3px solid #142e36;font-weight:650;background:#f8f3de}
+.swapResult{margin:.95em 0 .55em;justify-content:start;gap:.32em .9em;font-variant-numeric:tabular-nums}
+.swapResult span{white-space:nowrap}
+.swapActions{justify-content:start;gap:.4em}
+.swapActions button{margin:0}
+.swapActions button[disabled]{color:#516368;border-color:#b8c9c7;background:#f7f9f8;cursor:default}
+.swapActions span{margin-left:auto}
+.boardNote{font-size:inherit}
+@media screen and (max-width:735px){
+ .boardPair{grid-template-columns:1fr}
+ .explore{padding:.58em .7em;font-size:inherit}
+ .boardMax>span{min-height:48px}
+ .swapResult>div{width:100%}
+}
+@media screen and (max-width:360px){
+ .explore{padding:.55em .6em}
+ .thermopair{font-size:inherit;gap:0}
+ .boardCells span,.swapActions{font-size:inherit}
+ .swapActions button{padding:.32em .55em}
+}
+
+.sensorNote{font-size:inherit;margin:.55em 0 .1em}
+
+/* 正文和实验合用三级标题，独立实验室仍有实验编号与图名。 */
+article .labpaper .labtop h3[id]{margin:0;line-height:1.45;text-wrap:pretty}
+.boardNote>span{display:block;text-wrap:balance}
+.labtask,.labnote,.trylab,.reason,.sensorNote,.boardIntro{ text-wrap:pretty }
+@media screen{
+ article .labunit{margin-block:1em}
+ article .scene+.labunit{margin-top:.7em}
+ article .labtop{padding:.65em .75em .18em}
+ article .labtask{padding:.35em .8em .48em}
+ .labunit .changes .adj{font-weight:600;display:inline-block;margin-right:.5em}
+ .labtop span{white-space:nowrap}
+ .labtop,.labbase{row-gap:.3em}
+ .labunit .labpaper .labbase{padding-block:.45em}
+}
+@media print{
+ article .labpaper .labtop h3[id]{font-size:13.9pt}
+ .labpaper .labbase{padding-block:3pt}
+ .labunit .labpaper{break-inside:avoid-page}
+}
+
+@media print{
+ #lab-layout{margin-block:4pt;line-height:1.42}
+ #lab-layout :is(.labtask,.labbase,.reason,.labnote,.labtop){padding-block:2.4pt}
+ #lab-layout .reason{line-height:1.45}
+}
+@media screen and (max-width:540px){
+ /* 把第一组工况与数值留在同一视口。图形、排字和按钮尺寸不缩放。 */
+ article:has(>.scene+.labunit)>h2{margin-bottom:.3em}
+ article:has(>.scene+.labunit)>.scene{margin:.37em 0 .48em}
+ article>.scene+.labunit{margin-top:.42em}
+ article>.scene+.labunit .labtop{padding-block:.47em .08em}
+ article>.scene+.labunit .labtask{padding-block:.17em .35em}
+ article>.scene+.labunit .apparatus .readouts{padding-block:.47em .55em}
+}
+
+/* 横屏短片与图解使用同一宽度，留出清晰的轴名与字幕。 */
+@media screen and (min-width:830px){
+ .clip .filmFrame{margin-inline:-.82em}
+}
+
+.labvideo img{height:auto;aspect-ratio:16/9}
+
+/* 进度与音量分开。窄屏换行后，所有控件仍用正文字号。 */
+@media screen{
+ .filmFrame{container-type:inline-size}
+ .playbar{grid-template-columns:auto minmax(56px,1fr) auto auto auto}
+ .playbar.noFull{grid-template-columns:auto minmax(56px,1fr) auto auto}
+ .playbar .volume{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(64px,1fr);align-items:center;gap:.7em;padding-inline:.4em}
+ .playbar .volume[hidden]{display:none}
+ .playbar button,.playbar input[type=range]{min-height:44px}
+ .playbar button:focus-visible,.playbar input:focus-visible{outline:3px solid #913c13;outline-offset:2px}
+ @container (max-width:575px){
+  .playbar,.playbar.noFull{grid-template-columns:auto minmax(0,1fr) auto;gap:7px}
+  .playbar>.toggle,.playbar>.talk,.playbar>.full{grid-row:2;padding-inline:.35em;white-space:nowrap}
+  .playbar>.toggle{grid-column:1}
+  .playbar>.talk{grid-column:2}
+  .playbar.noFull>.talk{grid-column:2/4}
+  .playbar>.full{grid-column:3}
+  .playbar>.volume{grid-row:3}
+  .playbar>input[type=range]{grid-row:1;grid-column:1/3}
+  .playbar>.clock{grid-row:1;grid-column:3}
+ }
+ @supports not (container-type:inline-size){
+  .playbar,.playbar.noFull{display:flex;flex-wrap:wrap;gap:7px}
+  .playbar>input[type=range]{flex:1 1 100px}
+  .playbar>.volume{flex-basis:100%}
+ }
+}
+</style><body class="labpage"><nav><a href="#lab">实验目录</a><a href="../开始学习.html#menu">教材目录</a><a href="../主教材.pdf">纸本 PDF</a></nav><main><div class="labindex" id="lab"><h2>第 0 至 12 章 · 传热学模拟实验</h2><p>点装置切换工况。短片默认静音，点「开启讲解」听普通话解说。</p><div class="cinema"><a class="labvideo" href="#play-wall"><img alt="" src="图/wall.webp" width="800" height="450"><span>平壁传热的四个测温点</span><small>▶ 73 秒　·　中文字幕</small></a><a class="labvideo" href="#play-fin"><img alt="" src="图/fin.webp" width="800" height="450"><span>直肋温度与基板散热功率</span><small>▶ 62 秒　·　中文字幕</small></a><a class="labvideo" href="#play-bath"><img alt="" src="图/bath.webp" width="800" height="450"><span>热板入水冷却</span><small>▶ 58 秒　·　中文字幕</small></a><a class="labvideo" href="#play-windplate"><img alt="" src="图/windplate.webp" width="800" height="450"><span>等温板上方的三个测点</span><small>▶ 42 秒　·　中文字幕</small></a><a class="labvideo" href="#play-tubebank"><img alt="" src="图/tubebank.webp" width="800" height="450"><span>管束的最小流通截面</span><small>▶ 40 秒　·　中文字幕</small></a><a class="labvideo" href="#play-condense"><img alt="" src="图/condense.webp" width="800" height="450"><span>竖壁膜状凝结</span><small>▶ 44 秒　·　中文字幕</small></a><a class="labvideo" href="#play-spectrometer"><img alt="" src="图/spectrometer.webp" width="800" height="450"><span>黑体光谱与波段积分</span><small>▶ 44 秒　·　中文字幕</small></a><a class="labvideo" href="#play-shield"><img alt="" src="图/shield.webp" width="800" height="450"><span>遮热屏的辐射隔热效果</span><small>▶ 44 秒　·　中文字幕</small></a><a class="labvideo" href="#play-exchanger"><img alt="" src="图/exchanger.webp" width="800" height="450"><span>套管换热器的顺流与逆流</span><small>▶ 56 秒　·　中文字幕</small></a><a class="labvideo" href="#play-diffusion"><img alt="" src="图/diffusion.webp" width="800" height="450"><span>蒸发管的扩散通量与总通量</span><small>▶ 51 秒　·　中文字幕</small></a><a class="labvideo" href="#play-layout"><img alt="" src="图/layout.webp" width="800" height="450"><span>散热板的材料布局与热点</span><small>▶ 53 秒　·　中文字幕</small></a></div><a class="labitem" href="#lab-oven"><small>§0.2.1</small> <span>温度的空间变化率与时间变化率</span><small>板在升温，沿深度方向温度却在降。</small></a><a class="labitem" href="#lab-cup"><small>§0.3.2</small> <span>电加热量热杯的能量平衡</span><small>平均漏热 <span class="measureword">15 W</span>，温升从 12 降到 <span class="measureword">10 K</span>。</small></a><a class="labitem" href="#lab-touch"><small>§1.1.1</small> <span>相同初温下的接触传热</span><small>同为 <span class="measureword">20 °C</span>，接触温度相差约 <span class="measureword">9 K</span>。</small></a><a class="labitem" href="#lab-vacuum"><small>§1.2.4</small> <span>对流与净辐射的并联换热</span><small>高真空下，净辐射仍带走 <span class="measureword">54.1 W</span>。</small></a><a class="labitem" href="#lab-wall"><small>§1.3.1</small> <span>平壁传热的四个测温点</span><small>从室内到室外，三段温降合计 <span class="measureword">20 K</span>。</small></a><a class="labitem" href="#lab-wire"><small>§2.3.7</small> <span>圆柱绝热层与临界半径</span><small>本例薄包层比裸线散热更多。</small></a><a class="labitem" href="#lab-fin"><small>§2.4.1</small> <span>直肋散热与基板总功率</span><small>肋端较冷，总散热功率仍上升。</small></a><a class="labitem" href="#lab-square"><small>§2.6.3</small> <span>正弦温度边界下的二维稳态导热</span><small>三边散热，板心约 <span class="measureword">29.96 °C</span>。</small></a><a class="labitem" href="#lab-bath"><small>§3.1.2</small> <span>平板的非稳态冷却</span><small><span class="measureword">20 s</span> 后表面降温，中心仍接近初温。</small></a><a class="labitem" href="#lab-rod"><small>§4.1.1</small> <span>均匀内热源与五节点温度场</span><small>中点从 50 升至 <span class="measureword">56 °C</span>，两端不变。</small></a><a class="labitem" href="#lab-annular"><small>§4.6.2</small> <span>环肋的径向温度场与散热</span><small>沿半径等距四段中，第一段温降最大。</small></a><a class="labitem" href="#lab-windplate"><small>§5.3.1</small> <span>等温平板的速度边界层与热边界层</span><small>本例层流中，C 点空气比 A 点慢、暖。</small></a><a class="labitem" href="#lab-tubebank"><small>§6.2.2</small> <span>横掠管束的最小流通截面与流速</span><small>紧凑叉排两条斜缝共宽 <span class="measureword">16.57 mm</span>。</small></a><a class="labitem" href="#lab-condense"><small>§7.2.1</small> <span>竖壁膜状凝结的膜厚与局部热流密度</span><small>沿壁向下，局部传热减弱，凝液增多。</small></a><a class="labitem" href="#lab-spectrometer"><small>§8.2.1</small> <span>黑体的光谱辐射力与波段积分</span><small><span class="measureword">300 K</span> 时，8–<span class="measureword">13 μm</span> 占 32.22%。</small></a><a class="labitem" href="#lab-shield"><small>§9.5.1</small> <span>遮热屏对平板间净辐射的影响</span><small>发射率 0.10 的单屏使净传热降到 5%。</small></a><a class="labitem" href="#lab-exchanger"><small>§10.3.1</small> <span>套管换热器的顺流与逆流</span><small>逆流两出口在不同端，冷出口可更热。</small></a><a class="labitem" href="#lab-diffusion"><small>§11.1.4</small> <span>恒液位蒸发管的浓度与通量</span><small>B 的扩散与整体搬运正好抵消。</small></a><a class="labitem" href="#lab-layout"><small>§12.2.1</small> <span>二维散热板的材料分布与热点</span><small>平均温度最低和峰值最低对应两种排法。</small></a></div><div class="labunit" id="lab-oven" data-lab="oven">
+<div class="labpaper" data-title="温度的空间变化率与时间变化率"><div class="labtop"><span>模拟实验 0.2</span><strong>温度的空间变化率与时间变化率</strong></div>
+<div class="labtask">从左加热厚板。深度从左面量起。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">表 0.2-A 中两点给出区间平均变化率。</div>
+<div class="labbase"><span>教学设定 · 差分计算 · 尺寸示意</span><a href="../开始学习.html#s0.2.1">§0.2.1　原理</a></div></div>
+<div class="web"><div class="trylab">第 2 分钟，前 <span class="measureword">1 cm</span> 平均梯度是多少？中间探头一分钟升了几度？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>时刻 / min</th><th>受热面 / °C</th><th>深 <span class="measureword">1 cm</span> / °C</th><th>深 <span class="measureword">2 cm</span> / °C</th></tr></thead><tbody><tr><td>0</td><td>71</td><td>55</td><td>46</td></tr><tr><td>1</td><td>80</td><td>65</td><td>55</td></tr><tr><td>2</td><td>88</td><td>75</td><td>64</td></tr></tbody></table></div><small>同一行横向求温度梯度，同一列纵向求时间变化率。表中为教学设定值。</small></details></div></div><div class="labunit" id="lab-cup" data-lab="cup">
+<div class="labpaper" data-title="电加热量热杯的能量平衡"><div class="labtop"><span>模拟实验 0.3</span><strong>电加热量热杯的能量平衡</strong></div>
+<div class="labtask">用 <span class="measureword">90 W</span> 加热 <span class="measureword">20 °C</span> 的水，比较两分钟后的水温。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">水 <span class="measureword">0.20 kg</span>，比热 <span class="measureword">4200 J/(kg·K)</span>，杯热容 <span class="measureword">60 J/K</span>。杯水同温，忽略蒸发、搅拌功及附件储热。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s0.3.2">§0.3.2　原理</a></div></div>
+<div class="web"><div class="trylab">只升温 <span class="measureword">8 K</span>，平均每秒漏热多少？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>漏热 / W</th><th>储能增量 / J</th><th>温升 / K</th><th>终温 / °C</th></tr></thead><tbody><tr><td>0</td><td>10800</td><td>12</td><td>32</td></tr><tr><td>15</td><td>9000</td><td>10</td><td>30</td></tr><tr><td>30</td><td>7200</td><td>8</td><td>28</td></tr></tbody></table></div><small>电源均输入 <span class="measureword">10800 J</span>。漏热越大，留在杯与水中的能量越少。</small></details></div></div><div class="labunit" id="lab-touch" data-lab="touch">
+<div class="labpaper" data-title="相同初温下的接触传热"><div class="labtop"><span>模拟实验 1.1</span><strong>相同初温下的接触传热</strong></div>
+<div class="labtask"><span class="measureword">33 °C</span> 的模拟皮肤分别接触同温金属和木料。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">按短时理想接触计算。热渗透率见 §3.4.7。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s1.1.1">§1.1.1　原理</a></div></div>
+<div class="web"><div class="trylab">若两块样品都升到 <span class="measureword">40 °C</span>，哪块使皮肤升温更多？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>样品初温 / °C</th><th>金属接触处 / °C</th><th>木料接触处 / °C</th></tr></thead><tbody><tr><td>15</td><td>16.02</td><td>28.50</td></tr><tr><td>20</td><td>20.74</td><td>29.75</td></tr><tr><td>33</td><td>33.00</td><td>33.00</td></tr><tr><td>40</td><td>39.60</td><td>34.75</td></tr></tbody></table></div><small>界面温度介于两侧初温之间。模拟皮肤初温均为 <span class="measureword">33 °C</span>，短时理想接触。</small></details></div></div><div class="labunit" id="lab-vacuum" data-lab="vacuum">
+<div class="labpaper" data-title="对流与净辐射的并联换热"><div class="labtop"><span>模拟实验 1.2</span><strong>对流与净辐射的并联换热</strong></div>
+<div class="labtask">板温 <span class="measureword">320 K</span>，周围表面 <span class="measureword">300 K</span>。比较抽气前后的电功率。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">单面 <span class="measureword">0.50 m²</span>，发射率 0.80。空气中 h = <span class="measureword">6 W/(m²·K)</span>。罩为示意，按大等温环境计算，忽略背面和支架漏热。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s1.2.4">§1.2.4　原理</a></div></div>
+<div class="web"><div class="trylab">若通入 <span class="measureword">330 K</span> 的热气，板还需要电源供热吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>气体工况</th><th>对流 / W</th><th>净辐射 / W</th><th>所需电功率 / W</th></tr></thead><tbody><tr><td>空气 <span class="measureword">300 K</span></td><td>60</td><td>54.11</td><td>114.11</td></tr><tr><td>高真空</td><td>0</td><td>54.11</td><td>54.11</td></tr><tr><td>空气 <span class="measureword">330 K</span></td><td>-30</td><td>54.11</td><td>24.11</td></tr></tbody></table></div><small>向外为正，负值表示气体在给板供热。电源只需补足净损失。</small></details></div></div><div class="labunit" id="lab-wall" data-lab="wall">
+<div class="labpaper" data-title="平壁传热的四个测温点"><div class="labtop"><span>模拟实验 1.3</span><strong>平壁传热的四个测温点</strong></div>
+<div class="labtask">室内 <span class="measureword">24 °C</span>，室外 <span class="measureword">4 °C</span>。两支探头测气温，两支贴墙。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">厚 <span class="measureword">0.20 m</span>，面积 <span class="measureword">8 m²</span>，λ = <span class="measureword">0.80 W/(m·K)</span>，h₁ = <span class="measureword">10 W/(m²·K)</span>。一维稳态，无源，略辐射。风杯只示风，h₂ 由题给。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s1.3.1">§1.3.1　原理</a></div></div>
+<div class="web"><div class="trylab">室外换热加强，外墙面温度会升还是降？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>室外 h₂</th><th>内壁 / °C</th><th>外壁 / °C</th><th>q / (W/m²)</th><th>整墙 / W</th></tr></thead><tbody><tr><td>10</td><td>19.56</td><td>8.44</td><td>44.44</td><td>355.56</td></tr><tr><td>20</td><td>19.00</td><td>6.50</td><td>50.00</td><td>400.00</td></tr><tr><td>40</td><td>18.67</td><td>5.33</td><td>53.33</td><td>426.67</td></tr></tbody></table></div><small>h₂ 的单位为 W/(m²·K)。两股空气保持 <span class="measureword">24 °C</span>、<span class="measureword">4 °C</span>。核对整墙功率是否为 q 的数值乘 8。</small></details><details class="web clip" id="play-wall"><summary>实验短片 · 73 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/wall-h.jpg" playsinline data-wide="平壁传热的四个测温点.mp4" data-phone="竖屏/平壁传热的四个测温点.mp4" data-poster="图/wall-v.jpg" src="平壁传热的四个测温点.mp4" aria-label="平壁传热的四个测温点，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">室内 <span class="measureword">24 °C</span>，室外 <span class="measureword">4 °C</span>。墙厚 <span class="measureword">20 cm</span>，导热系数 <span class="measureword">0.8 W/(m·K)</span>。按一维稳态计算，忽略辐射。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 实验装置</button><button type="button" data-seconds="4">0:04 室内侧</button><button type="button" data-seconds="10">0:10 测点巡视</button><button type="button" data-seconds="12">0:12 室外侧</button><button type="button" data-seconds="18">0:18 两侧对照</button><button type="button" data-seconds="20">0:20 三段温降</button><button type="button" data-seconds="25">0:25 两侧壁温</button><button type="button" data-seconds="32">0:32 一壁一气</button><button type="button" data-seconds="40">0:40 两侧气温</button><button type="button" data-seconds="48">0:48 室外换热</button><button type="button" data-seconds="52">0:52 新稳态</button><button type="button" data-seconds="59">0:59 独立练习</button><button type="button" data-seconds="65">1:05 核对结果</button></div><a href="平壁传热的四个测温点.mp4">横屏 MP4</a>　<a href="竖屏/平壁传热的四个测温点.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-wire" data-lab="wire">
+<div class="labpaper" data-title="圆柱绝热层与临界半径"><div class="labtop"><span>模拟实验 2.3</span><strong>圆柱绝热层与临界半径</strong></div>
+<div class="labtask">恒温芯线分别裸露、薄包、厚包，比较每米散热功率。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">芯线半径 <span class="measureword">2 mm</span>、表面 <span class="measureword">80 °C</span>。空气 <span class="measureword">20 °C</span>，h = <span class="measureword">15 W/(m²·K)</span>。包层 λ = <span class="measureword">0.060 W/(m·K)</span>。各线独立，忽略端部、接触热阻和辐射。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s2.3.7">§2.3.7　原理</a></div></div>
+<div class="web"><div class="trylab">多厚能回到裸线散热水平？<span class="measureword">7.843 mm</span> 是图外计算值。</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>包层厚度 / mm</th><th>外半径 / mm</th><th>散热 / (W/m)</th></tr></thead><tbody><tr><td>0</td><td>2</td><td>11.31</td></tr><tr><td>2</td><td>4</td><td>13.36</td></tr><tr><td>4</td><td>6</td><td>12.81</td></tr><tr><td>7.843</td><td>9.843</td><td>11.31</td></tr><tr><td>10</td><td>12</td><td>10.64</td></tr></tbody></table></div><small>厚 <span class="measureword">2 mm</span> 附近散热最大。厚约 <span class="measureword">7.843 mm</span> 才回到裸线水平。图中只有裸线、<span class="measureword">2 mm</span> 与 <span class="measureword">10 mm</span> 三根，其他行是计算对照。</small></details></div></div><div class="labunit" id="lab-fin" data-lab="fin">
+<div class="labpaper" data-title="直肋散热与基板总功率"><div class="labtop"><span>模拟实验 2.4</span><strong>直肋散热与基板总功率</strong></div>
+<div class="labtask">基板 <span class="measureword">75 °C</span>，空气 <span class="measureword">25 °C</span>。比较加肋前后的总散热功率。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">基板 200 × <span class="measureword">50 mm</span>，肋高、宽、厚各 50、50、<span class="measureword">2 mm</span>。λ = <span class="measureword">200 W/(m·K)</span>。一维稳态，肋端绝热。只计上表面，固定 h = <span class="measureword">40 W/(m²·K)</span>，忽略遮挡。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s2.4.1">§2.4.1　原理</a></div></div>
+<div class="web"><div class="trylab">肋片数减半，基板总功率也会减半吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>肋片数</th><th>裸底 / W</th><th>各肋合计 / W</th><th>总功率 / W</th></tr></thead><tbody><tr><td>0</td><td>20.00</td><td>0.00</td><td>20.00</td></tr><tr><td>1</td><td>19.80</td><td>8.91</td><td>28.71</td></tr><tr><td>5</td><td>19.00</td><td>44.54</td><td>63.54</td></tr><tr><td>10</td><td>18.00</td><td>89.07</td><td>107.07</td></tr></tbody></table></div><small>裸底面积随肋片数改变。每装一片肋，新增肋面散热，还要从裸板功率中减去肋根占地原本的散热。</small></details><details class="web clip" id="play-fin"><summary>实验短片 · 62 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/fin-h.jpg" playsinline data-wide="直肋温度与基板散热功率.mp4" data-phone="竖屏/直肋温度与基板散热功率.mp4" data-poster="图/fin-v.jpg" src="直肋温度与基板散热功率.mp4" aria-label="直肋散热与基板总功率，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">基板 <span class="measureword">75 °C</span>，空气 <span class="measureword">25 °C</span>，h = <span class="measureword">40 W/(m²·K)</span>，面积 <span class="measureword">0.01 m²</span>。裸板散热 <span class="measureword">20 W</span>。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 裸基板</button><button type="button" data-seconds="6">0:06 安装直肋</button><button type="button" data-seconds="8">0:08 沿肋传热</button><button type="button" data-seconds="14">0:14 肋片面积</button><button type="button" data-seconds="20">0:20 温度分布</button><button type="button" data-seconds="26">0:26 绝热端</button><button type="button" data-seconds="28">0:28 肋效率</button><button type="button" data-seconds="34">0:34 十片肋</button><button type="button" data-seconds="42">0:42 预测</button><button type="button" data-seconds="48">0:48 五片肋</button><button type="button" data-seconds="55">0:55 四种布置</button></div><a href="直肋温度与基板散热功率.mp4">横屏 MP4</a>　<a href="竖屏/直肋温度与基板散热功率.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-square" data-lab="square">
+<div class="labpaper" data-title="正弦温度边界下的二维稳态导热"><div class="labtop"><span>模拟实验 2.6</span><strong>正弦温度边界下的二维稳态导热</strong></div>
+<div class="labtask">三边 <span class="measureword">20 °C</span>。顶边从中点 <span class="measureword">70 °C</span> 向两角降至 <span class="measureword">20 °C</span>。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">边长 <span class="measureword">20 cm</span>，常 λ，各向同性，无内热源，前后绝热。顶边温升呈半个正弦波，取 100 × 100 正方形网格。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s2.6.3">§2.6.3　原理</a></div></div>
+<div class="web"><div class="trylab">只平均顶边和底边中点读数，会漏掉哪两条散热路径？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>距左边 / cm</th><th>距底边 / cm</th><th>网格值 / °C</th><th>解析值 / °C</th></tr></thead><tbody><tr><td>5</td><td>10</td><td>27.0460</td><td>27.0452</td></tr><tr><td>10</td><td>10</td><td>29.9646</td><td>29.9634</td></tr><tr><td>10</td><td>15</td><td>42.6358</td><td>42.6344</td></tr></tbody></table></div><small>坐标从左下角量。保持二维边界不变。此表多保留两位小数，以便区分有限网格结果和解析参照。</small></details></div></div><div class="labunit" id="lab-bath" data-lab="bath">
+<div class="labpaper" data-title="平板的非稳态冷却"><div class="labtop"><span>模拟实验 3.1</span><strong>平板的非稳态冷却</strong></div>
+<div class="labtask"><span class="measureword">100 °C</span> 板浸入 <span class="measureword">20 °C</span> 水中。两探头分别贴表面、从侧缘插到板心。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">板厚 <span class="measureword">40 mm</span>，两面冷却，侧边绝热。h = <span class="measureword">100 W/(m²·K)</span>，λ = <span class="measureword">2 W/(m·K)</span>，ρc = <span class="measureword">2 MJ/(m³·K)</span>。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s3.1.2">§3.1.2　原理</a></div></div>
+<div class="web"><div class="trylab"><span class="measureword">200 s</span> 后，两个读数都低于 <span class="measureword">70 °C</span> 吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>时刻 / s</th><th>表面 / °C</th><th>板心 / °C</th><th>平均 / °C</th></tr></thead><tbody><tr><td>0</td><td>100.00</td><td>100.00</td><td>100.00</td></tr><tr><td>20</td><td>83.23</td><td>99.98</td><td>96.58</td></tr><tr><td>80</td><td>71.47</td><td>96.05</td><td>88.13</td></tr><tr><td>200</td><td>60.36</td><td>81.80</td><td>74.49</td></tr><tr><td>400</td><td>47.85</td><td>62.71</td><td>57.63</td></tr></tbody></table></div><small>两大面同时受冷，板心是最后达到 <span class="measureword">70 °C</span> 的位置。最高温度和体积平均温度适用于不同问题。</small></details><details class="web clip" id="play-bath"><summary>实验短片 · 58 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/bath-h.jpg" playsinline data-wide="热板入水冷却.mp4" data-phone="竖屏/热板入水冷却.mp4" data-poster="图/bath-v.jpg" src="热板入水冷却.mp4" aria-label="平板的非稳态冷却，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">初温 <span class="measureword">100 °C</span>，厚 <span class="measureword">40 mm</span>。板心指厚度中面，水浴温度 <span class="measureword">20 °C</span>。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 两个测点</button><button type="button" data-seconds="4">0:04 浸入水浴</button><button type="button" data-seconds="9">0:09 冷却过程</button><button type="button" data-seconds="15">0:15 20 秒</button><button type="button" data-seconds="20">0:20 内部导热</button><button type="button" data-seconds="25">0:25 80 秒</button><button type="button" data-seconds="28">0:28 温度目标</button><button type="button" data-seconds="34">0:34 200 秒</button><button type="button" data-seconds="39">0:39 最高温度</button><button type="button" data-seconds="45">0:45 到达 <span class="measureword">70 °C</span></button><button type="button" data-seconds="49">0:49 余热计算</button><button type="button" data-seconds="53">0:53 400 秒</button></div><a href="热板入水冷却.mp4">横屏 MP4</a>　<a href="竖屏/热板入水冷却.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-rod" data-lab="rod">
+<div class="labpaper" data-title="均匀内热源与五节点温度场"><div class="labtop"><span>模拟实验 4.1</span><strong>均匀内热源与五节点温度场</strong></div>
+<div class="labtask">两端维持 <span class="measureword">80 °C</span>、<span class="measureword">20 °C</span>，侧面绝热。稳态后接通 <span class="measureword">48 W</span> 均匀内热源。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">长 <span class="measureword">12 cm</span>，截面 <span class="measureword">0.010 m²</span>，λ = <span class="measureword">12 W/(m·K)</span>，ρc = <span class="measureword">2.4 MJ/(m³·K)</span>。五节点显式步长 <span class="measureword">45 s</span>，新稳态另解代数方程。图中轴向拉长。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s4.1.1">§4.1.1　原理</a></div></div>
+<div class="web"><div class="trylab">从发热前到 <span class="measureword">90 s</span>，哪一刻各点温升首次出现差别？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>发热状态</th><th><span class="measureword">3 cm</span> / °C</th><th><span class="measureword">6 cm</span> / °C</th><th><span class="measureword">9 cm</span> / °C</th></tr></thead><tbody><tr><td>开启前</td><td>65</td><td>50</td><td>35</td></tr><tr><td><span class="measureword">45 s</span></td><td>65.75</td><td>50.75</td><td>35.75</td></tr><tr><td><span class="measureword">90 s</span></td><td>66.3125</td><td>51.5</td><td>36.3125</td></tr><tr><td>新稳态</td><td>69.5</td><td>56</td><td>39.5</td></tr></tbody></table></div><small>两端始终是 <span class="measureword">80 °C</span> 和 <span class="measureword">20 °C</span>。中间两行是五节点显式时间推进的教学近似。请比较三个内点的温升。</small></details></div></div><div class="labunit" id="lab-annular" data-lab="annular">
+<div class="labpaper" data-title="环肋的径向温度场与散热"><div class="labtop"><span>模拟实验 4.6</span><strong>环肋的径向温度场与散热</strong></div>
+<div class="labtask">热水管外装圆环铝肋。沿半径读五点温度，找温降最大的一段。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">常物性、轴对称，厚度方向近似等温。λ = <span class="measureword">200 W/(m·K)</span>，h = <span class="measureword">50 W/(m²·K)</span>。细圈示四段网格分界，加密后外缘约 <span class="measureword">72.18 °C</span>。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s4.6.2">§4.6.2　原理</a></div></div>
+<div class="web"><div class="trylab">外缘绝热，<span class="measureword">25 mm</span> 和 <span class="measureword">30 mm</span> 处一定等温吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>半径 / mm</th><th>距管壁 / mm</th><th>环肋温度 / °C</th></tr></thead><tbody><tr><td>10</td><td>0</td><td>80.00</td></tr><tr><td>15</td><td>5</td><td>76.02</td></tr><tr><td>20</td><td>10</td><td>73.77</td></tr><tr><td>25</td><td>15</td><td>72.62</td></tr><tr><td>30</td><td>20</td><td>72.28</td></tr></tbody></table></div><small>四段粗网格便于手算。128 段加密后外缘温度约为 <span class="measureword">72.18 °C</span>。比较每隔 <span class="measureword">5 mm</span> 的温降。</small></details></div></div><div class="labunit" id="lab-windplate" data-lab="windplate">
+<div class="labpaper" data-title="等温平板的速度边界层与热边界层"><div class="labtop"><span>模拟实验 5.3</span><strong>等温平板的速度边界层与热边界层</strong></div>
+<div class="labtask"><span class="measureword">10 °C</span> 空气以 <span class="measureword">4 m/s</span> 均匀流过 <span class="measureword">30 °C</span> 等温板。三点离板均为 <span class="measureword">1 mm</span>。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">光滑板单侧层流，零压梯度。物性按膜温 <span class="measureword">20 °C</span> 取，<span class="measureword">Pr = 0.703</span>。法向放大。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s5.3.1">§5.3.1　原理</a></div></div>
+<div class="web"><div class="trylab">从 A 移到 C，速度和温度怎样变？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>x / mm</th><th>u / (m/s)</th><th>T / °C</th><th>速度层 / mm</th><th>热层 / mm</th></tr></thead><tbody><tr><td>75</td><td>2.39</td><td>19.31</td><td>2.61</td><td>2.99</td></tr><tr><td>150</td><td>1.74</td><td>22.29</td><td>3.69</td><td>4.23</td></tr><tr><td>300</td><td>1.24</td><td>24.51</td><td>5.22</td><td>5.98</td></tr></tbody></table></div><small>速度、温度都读离壁 <span class="measureword">1 mm</span> 处。末两列分别按速度恢复 99% 和温差衰减 99% 定义。</small></details><details class="web clip" id="play-windplate"><summary>实验短片 · 42 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/windplate-h.jpg" playsinline data-wide="等温板上方的三个测点.mp4" data-phone="竖屏/等温板上方的三个测点.mp4" data-poster="图/windplate-v.jpg" src="等温板上方的三个测点.mp4" aria-label="等温平板的速度边界层与热边界层，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">来流 <span class="measureword">4 m/s</span>、<span class="measureword">10 °C</span>，板温 <span class="measureword">30 °C</span>，三点距板 <span class="measureword">1 mm</span>。法向距离放大，测点从前缘起计。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 风道装置</button><button type="button" data-seconds="5">0:<span class="measureword">05 A</span> 点</button><button type="button" data-seconds="10">0:10 B 点</button><button type="button" data-seconds="15">0:15 C 点</button><button type="button" data-seconds="20">0:20 速度剖面</button><button type="button" data-seconds="27">0:27 温度剖面</button><button type="button" data-seconds="34">0:34 边界层增长</button></div><a href="等温板上方的三个测点.mp4">横屏 MP4</a>　<a href="竖屏/等温板上方的三个测点.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-tubebank" data-lab="tubebank">
+<div class="labpaper" data-title="横掠管束的最小流通截面与流速"><div class="labtop"><span>模拟实验 6.2</span><strong>横掠管束的最小流通截面与流速</strong></div>
+<div class="labtask">空气以 <span class="measureword">3 m/s</span> 横掠五排管。沿管轴找最窄通道。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">外径 <span class="measureword">20 mm</span>，横距 <span class="measureword">40 mm</span>。定密度，无旁通。彩线量净宽，箭头示气流。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s6.2.2">§6.2.2　原理</a></div></div>
+<div class="web"><div class="trylab">从顺排改成叉排，两条斜缝的总宽会比直缝小吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>布置</th><th>纵距 / mm</th><th>通宽 / mm</th><th>流速 / (m/s)</th><th>Re</th></tr></thead><tbody><tr><td>顺排</td><td>30</td><td>20.00</td><td>6.00</td><td>7968</td></tr><tr><td>叉排</td><td>30</td><td>20.00</td><td>6.00</td><td>7968</td></tr><tr><td>叉排</td><td>20</td><td>16.57</td><td>7.24</td><td>9618</td></tr></tbody></table></div><small>通宽为每个横向节距中的最窄总宽。按 <span class="measureword">20 °C</span> 空气 ν = <span class="measureword">15.06×10⁻⁶ m²/s</span> 和外径计算 Re。</small></details><details class="web clip" id="play-tubebank"><summary>实验短片 · 40 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/tubebank-h.jpg" playsinline data-wide="管束的最小流通截面.mp4" data-phone="竖屏/管束的最小流通截面.mp4" data-poster="图/tubebank-v.jpg" src="管束的最小流通截面.mp4" aria-label="横掠管束的最小流通截面与流速，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">外径 <span class="measureword">20 mm</span>，横向节距 <span class="measureword">40 mm</span>。来流 <span class="measureword">3 m/s</span>，按等密度连续方程计算。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 横掠管束</button><button type="button" data-seconds="5">0:05 顺排</button><button type="button" data-seconds="11">0:11 宽叉排</button><button type="button" data-seconds="17">0:17 紧凑叉排</button><button type="button" data-seconds="23">0:23 最窄截面</button><button type="button" data-seconds="29">0:29 流量守恒</button><button type="button" data-seconds="34">0:34 误算检查</button></div><a href="管束的最小流通截面.mp4">横屏 MP4</a>　<a href="竖屏/管束的最小流通截面.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-condense" data-lab="condense">
+<div class="labpaper" data-title="竖壁膜状凝结的膜厚与局部热流密度"><div class="labtop"><span>模拟实验 7.2</span><strong>竖壁膜状凝结的膜厚与局部热流密度</strong></div>
+<div class="labtask"><span class="measureword">100 °C</span> 饱和水蒸气遇到 <span class="measureword">98 °C</span> 冷壁。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">板高 <span class="measureword">20 mm</span>，宽 <span class="measureword">40 mm</span>。纯蒸气，光滑层流，膜厚放大。物性见 §7.2.4。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s7.2.1">§7.2.1　原理</a></div></div>
+<div class="web"><div class="trylab">接水皿每分钟增重多少？底部热流密度能代表整板吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>距顶部 / mm</th><th>膜厚 / μm</th><th>局部 q / (kW/m²)</th><th>流过 / (g/min)</th></tr></thead><tbody><tr><td>2.5</td><td>20.88</td><td>65.01</td><td>0.230</td></tr><tr><td>10.0</td><td>29.53</td><td>45.97</td><td>0.652</td></tr><tr><td>20.0</td><td>35.11</td><td>38.65</td><td>1.096</td></tr></tbody></table></div><small>最后一列按 <span class="measureword">40 mm</span> 的整块宽度。下方收集皿累计接到的水来自整块壁面。</small></details><details class="web clip" id="play-condense"><summary>实验短片 · 44 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/condense-h.jpg" playsinline data-wide="竖壁膜状凝结.mp4" data-phone="竖屏/竖壁膜状凝结.mp4" data-poster="图/condense-v.jpg" src="竖壁膜状凝结.mp4" aria-label="竖壁膜状凝结的膜厚与局部热流密度，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">纯饱和水蒸气 <span class="measureword">100 °C</span>，冷壁 <span class="measureword">98 °C</span>。壁高 <span class="measureword">20 mm</span>、宽 <span class="measureword">40 mm</span>，液膜厚度放大。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 冷壁剖面</button><button type="button" data-seconds="5">0:<span class="measureword">05 A</span> 点</button><button type="button" data-seconds="10">0:10 B 点</button><button type="button" data-seconds="15">0:15 C 点</button><button type="button" data-seconds="20">0:20 当地热流密度</button><button type="button" data-seconds="27">0:27 累计流量</button><button type="button" data-seconds="34">0:34 接水皿</button><button type="button" data-seconds="39">0:39 能量核对</button></div><a href="竖壁膜状凝结.mp4">横屏 MP4</a>　<a href="竖屏/竖壁膜状凝结.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-spectrometer" data-lab="spectrometer">
+<div class="labpaper" data-title="黑体的光谱辐射力与波段积分"><div class="labtop"><span>模拟实验 8.2</span><strong>黑体的光谱辐射力与波段积分</strong></div>
+<div class="labtask">小孔近似黑体，阴影表示 8–<span class="measureword">13 μm</span> 波段。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">小孔向整个半球发射，光谱仪只接收其中一小部分。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s8.2.1">§8.2.1　原理</a></div></div>
+<div class="web"><div class="trylab">升到 <span class="measureword">600 K</span>，带内占比下降，带内功率也下降吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>温度 / K</th><th>峰位 / μm</th><th>全谱 / (W/m²)</th><th>带内 / (W/m²)</th><th>占比</th></tr></thead><tbody><tr><td>300</td><td>9.66</td><td>459.30</td><td>147.97</td><td>32.22%</td></tr><tr><td>450</td><td>6.44</td><td>2325.21</td><td>746.58</td><td>32.11%</td></tr><tr><td>600</td><td>4.83</td><td>7348.81</td><td>1766.86</td><td>24.04%</td></tr></tbody></table></div><small>带内指 8–<span class="measureword">13 μm</span>。每列看绝对值，最后一列是同一温度下的面积比。全谱积分包括图中 <span class="measureword">25 μm</span> 以外的长波尾部。</small></details><details class="web clip" id="play-spectrometer"><summary>实验短片 · 44 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/spectrometer-h.jpg" playsinline data-wide="黑体光谱与波段积分.mp4" data-phone="竖屏/黑体光谱与波段积分.mp4" data-poster="图/spectrometer-v.jpg" src="黑体光谱与波段积分.mp4" aria-label="黑体的光谱辐射力与波段积分，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">理想黑体孔口。比较 8 至 <span class="measureword">13 μm</span> 的半球发射功率密度。仪器只收集一小部分。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 小孔黑体</button><button type="button" data-seconds="5">0:05 <span class="measureword">300 K</span></button><button type="button" data-seconds="12">0:12 <span class="measureword">450 K</span></button><button type="button" data-seconds="19">0:19 <span class="measureword">600 K</span></button><button type="button" data-seconds="26">0:26 同尺比较</button><button type="button" data-seconds="32">0:32 份额比较</button><button type="button" data-seconds="38">0:38 接收功率</button></div><a href="黑体光谱与波段积分.mp4">横屏 MP4</a>　<a href="竖屏/黑体光谱与波段积分.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-shield" data-lab="shield">
+<div class="labpaper" data-title="遮热屏对平板间净辐射的影响"><div class="labtop"><span>模拟实验 9.5</span><strong>遮热屏对平板间净辐射的影响</strong></div>
+<div class="labtask">两块黑体平板恒温。比较真空中 <span class="measureword">0.25 m²</span> 区域插屏前后的净功率。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">按两大平板计算，图中拉开间隙。屏不透明、等温且无热源，忽略支撑导热。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s9.5.1">§9.5.1　原理</a></div></div>
+<div class="web"><div class="trylab">把两面的发射率同时减半，屏温也会减半吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>屏的发射率</th><th>屏温 / K</th><th>热流密度 / (W/m²)</th><th>功率 / W</th></tr></thead><tbody><tr><td>无屏</td><td>—</td><td>3084.68</td><td>771.17</td></tr><tr><td>1.00</td><td>433.45</td><td>1542.34</td><td>385.59</td></tr><tr><td>0.50</td><td>433.45</td><td>771.17</td><td>192.79</td></tr><tr><td>0.20</td><td>433.45</td><td>308.47</td><td>77.12</td></tr><tr><td>0.10</td><td>433.45</td><td>154.23</td><td>38.56</td></tr><tr><td>0.05</td><td>433.45</td><td>77.12</td><td>19.28</td></tr></tbody></table></div><small>屏温由两边热平衡决定。本例两面发射率始终相同。</small></details><details class="web clip" id="play-shield"><summary>实验短片 · 44 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/shield-h.jpg" playsinline data-wide="遮热屏的辐射隔热效果.mp4" data-phone="竖屏/遮热屏的辐射隔热效果.mp4" data-poster="图/shield-v.jpg" src="遮热屏的辐射隔热效果.mp4" aria-label="遮热屏对平板间净辐射的影响，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">取两大黑板中央四分之一平方米，边缘效应、支承导热和气体传热忽略。箭头指净辐射方向。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 真空间隙</button><button type="button" data-seconds="5">0:05 插屏过程</button><button type="button" data-seconds="8">0:08 等温薄屏</button><button type="button" data-seconds="12">0:12 屏温</button><button type="button" data-seconds="18">0:18 单位面积</button><button type="button" data-seconds="24">0:24 总功率</button><button type="button" data-seconds="30">0:30 改变表面</button><button type="button" data-seconds="36">0:36 反射与屏温</button></div><a href="遮热屏的辐射隔热效果.mp4">横屏 MP4</a>　<a href="竖屏/遮热屏的辐射隔热效果.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-exchanger" data-lab="exchanger">
+<div class="labpaper" data-title="套管换热器的顺流与逆流"><div class="labtop"><span>模拟实验 10.3</span><strong>套管换热器的顺流与逆流</strong></div>
+<div class="labtask">内管走热流体，环隙走冷流体。只改变冷侧流向。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">热、冷侧热容量流率分别为 2、<span class="measureword">1 kW/K</span>。稳态，常物性，无散热。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s10.3.1">§10.3.1　原理</a></div></div>
+<div class="web"><div class="trylab">沿热流体方向读两个出口。它们处在同一端吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>工况</th><th>热出口 / °C</th><th>冷出口 / °C</th><th>功率 / kW</th><th>平均温差 / K</th></tr></thead><tbody><tr><td>顺流</td><td>73.96</td><td>72.08</td><td>52.08</td><td>20.83</td></tr><tr><td>逆流</td><td>66.69</td><td>86.62</td><td>66.62</td><td>26.65</td></tr><tr><td>积垢逆流</td><td>69.02</td><td>81.97</td><td>61.97</td><td>30.98</td></tr><tr><td>积垢顺流</td><td>74.66</td><td>70.68</td><td>50.68</td><td>25.34</td></tr></tbody></table></div><small>洁净和积垢时的总热导分别为 2.5 和 <span class="measureword">2.0 kW/K</span>。两侧入口和热容量流率不变。</small></details><details class="web clip" id="play-exchanger"><summary>实验短片 · 56 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/exchanger-h.jpg" playsinline data-wide="套管换热器的顺流与逆流.mp4" data-phone="竖屏/套管换热器的顺流与逆流.mp4" data-poster="图/exchanger-v.jpg" src="套管换热器的顺流与逆流.mp4" aria-label="套管换热器的顺流与逆流，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">入口温度固定为 <span class="measureword">100 °C</span> 和 <span class="measureword">20 °C</span>，热、冷侧热容量流率分别为 2、<span class="measureword">1 kW/K</span>。总热导 <span class="measureword">2.5 kW/K</span>。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 剖开的流道</button><button type="button" data-seconds="6">0:06 顺流</button><button type="button" data-seconds="12">0:12 顺流温度</button><button type="button" data-seconds="20">0:20 逆流</button><button type="button" data-seconds="26">0:26 逆流温度</button><button type="button" data-seconds="34">0:34 半程截面</button><button type="button" data-seconds="40">0:40 同一台设备</button><button type="button" data-seconds="46">0:46 逆流积垢</button><button type="button" data-seconds="51">0:51 功率核对</button></div><a href="套管换热器的顺流与逆流.mp4">横屏 MP4</a>　<a href="竖屏/套管换热器的顺流与逆流.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-diffusion" data-lab="diffusion">
+<div class="labpaper" data-title="恒液位蒸发管的浓度与通量"><div class="labtop"><span>模拟实验 11.1</span><strong>恒液位蒸发管的浓度与通量</strong></div>
+<div class="labtask">气膜厚 <span class="measureword">10 mm</span>。A 蒸发，B 不穿过液面。沿高度读 A 的摩尔分数。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">二元示教气体，等温等压。总摩尔浓度 <span class="measureword">40 mol/m³</span>，扩散系数 <span class="measureword">2×10⁻⁵ m²/s</span>。向上为正。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s11.1.4">§11.1.4　原理</a></div></div>
+<div class="web"><div class="trylab">如果 B 总通量为零，B 还会扩散吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>高度 / mm</th><th>A 摩尔分数</th><th>A 扩散</th><th>A 搬运</th><th>A 合计</th></tr></thead><tbody><tr><td>0.0</td><td>0.30000</td><td>14.074</td><td>6.032</td><td>20.105</td></tr><tr><td>2.5</td><td>0.25461</td><td>14.986</td><td>5.119</td><td>20.105</td></tr><tr><td>5.0</td><td>0.20627</td><td>15.958</td><td>4.147</td><td>20.105</td></tr><tr><td>7.5</td><td>0.15481</td><td>16.993</td><td>3.112</td><td>20.105</td></tr><tr><td>10.0</td><td>0.10000</td><td>18.095</td><td>2.011</td><td>20.105</td></tr></tbody></table></div><small>后三列均为 mmol/(m²·s)。B 的扩散项与 A 等值反向，B 的总通量始终为零。</small></details><details class="web clip" id="play-diffusion"><summary>实验短片 · 51 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/diffusion-h.jpg" playsinline data-wide="蒸发管的扩散通量与总通量.mp4" data-phone="竖屏/蒸发管的扩散通量与总通量.mp4" data-poster="图/diffusion-v.jpg" src="蒸发管的扩散通量与总通量.mp4" aria-label="恒液位蒸发管的浓度与通量，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">由底座供热，从侧管补液。气膜厚 <span class="measureword">10 mm</span>，气膜顶端有载气横向扫过。二元气体教学参数，不指定实际物质。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 恒液位装置</button><button type="button" data-seconds="6">0:06 摩尔分数</button><button type="button" data-seconds="12">0:12 沿高度读数</button><button type="button" data-seconds="20">0:20 气膜中点</button><button type="button" data-seconds="27">0:27 B 的两股通量</button><button type="button" data-seconds="34">0:34 通量守恒</button><button type="button" data-seconds="42">0:42 改变边界</button></div><a href="蒸发管的扩散通量与总通量.mp4">横屏 MP4</a>　<a href="竖屏/蒸发管的扩散通量与总通量.mp4">竖屏 MP4</a></details></div></div><div class="labunit" id="lab-layout" data-lab="layout">
+<div class="labpaper" data-title="二维散热板的材料分布与热点"><div class="labtop"><span>模拟实验 12.2</span><strong>二维散热板的材料分布与热点</strong></div>
+<div class="labtask">蓝边 <span class="measureword">20 °C</span>，其余绝热。深色块导热更快。</div>
+<div class="apparatus"></div><div class="changes web"></div>
+<div class="reason" aria-live="polite"></div>
+<div class="labnote">块边长和板厚均为 <span class="measureword">10 mm</span>。深、浅块的 λ 为 10、<span class="measureword">1 W/(m·K)</span>。热源位置固定，块内均匀发热。色标表示温度，限温 <span class="measureword">40 °C</span>。</div>
+<div class="labbase"><span>MATLAB 计算 · 非实测 · 尺寸示意</span><a href="../开始学习.html#s12.2.1">§12.2.1　原理</a></div></div>
+<div class="web"><div class="trylab">把每块的网格改成 1 格，结论会变吗？</div><details class="compare"><summary>查看不同工况的读数表</summary><div class="tableframe"><table><thead><tr><th>上排 / 下排</th><th>平均 / °C</th><th>峰值 / °C</th><th>排热 / W</th></tr></thead><tbody><tr><td>111/100</td><td>30.01</td><td>47.90</td><td>1.00</td></tr><tr><td>111/010</td><td>31.40</td><td>46.14</td><td>1.00</td></tr><tr><td>111/001</td><td>31.53</td><td>38.73</td><td>1.00</td></tr><tr><td><strong style="color:#a53816">● A 110/110</strong></td><td>28.24</td><td>44.28</td><td>1.00</td></tr><tr><td>110/101</td><td>30.43</td><td>41.33</td><td>1.00</td></tr><tr><td>110/011</td><td>30.76</td><td>36.36</td><td>1.00</td></tr><tr><td>101/110</td><td>31.58</td><td>47.19</td><td>1.00</td></tr><tr><td>101/101</td><td>42.75</td><td>61.55</td><td>1.00</td></tr><tr><td>101/011</td><td>39.74</td><td>49.55</td><td>1.00</td></tr><tr><td>100/111</td><td>29.37</td><td>40.36</td><td>1.00</td></tr><tr><td>011/110</td><td>32.41</td><td>46.92</td><td>1.00</td></tr><tr><td>011/101</td><td>42.12</td><td>54.08</td><td>1.00</td></tr><tr><td>011/011</td><td>63.73</td><td>74.99</td><td>1.00</td></tr><tr><td><strong style="color:#08665f">■ B 010/111</strong></td><td>31.23</td><td>36.01</td><td>1.00</td></tr><tr><td>001/111</td><td>32.94</td><td>44.10</td><td>1.00</td></tr></tbody></table></div><small>每块划 8 × 8 个计算格。1 是高导热，0 是低导热，逐行从左往右读。峰值取计算格中心的最高温度。</small></details><details class="web clip" id="play-layout"><summary>实验短片 · 53 秒 · 可选讲解</summary><video controls muted preload="none" poster="图/layout-h.jpg" playsinline data-wide="散热板的材料布局与热点.mp4" data-phone="竖屏/散热板的材料布局与热点.mp4" data-poster="图/layout-v.jpg" src="散热板的材料布局与热点.mp4" aria-label="二维散热板的材料分布与热点，中文字幕，可选普通话讲解"></video><div class="transcript" aria-live="polite">左端恒为 <span class="measureword">20 °C</span>，其余面绝热。上中格 <span class="measureword">0.60 W</span>，右下格 <span class="measureword">0.40 W</span>。铜色表示高导热。每块边长与厚度均取 <span class="measureword">10 mm</span>。</div><small>点击片段，跳转后暂停。</small><div class="cuebar"><button type="button" data-seconds="0">0:00 两处热源</button><button type="button" data-seconds="6">0:06 方案 A</button><button type="button" data-seconds="12">0:<span class="measureword">12 A</span> 的温度场</button><button type="button" data-seconds="18">0:18 材料换位</button><button type="button" data-seconds="22">0:22 方案 B</button><button type="button" data-seconds="26">0:26 B 的温度场</button><button type="button" data-seconds="32">0:32 比较全部布局</button><button type="button" data-seconds="38">0:38 温度上限</button><button type="button" data-seconds="45">0:45 网格复核</button></div><a href="散热板的材料布局与热点.mp4">横屏 MP4</a>　<a href="竖屏/散热板的材料布局与热点.mp4">竖屏 MP4</a></details></div></div></main><script>
+window.fitQuantities=function(root){
+ const rx=new RegExp('(?<![0-9a-zA-Z])(?:Re[ₓₗ]?|Pr|Nu[ₓₗ]?|Fo|Bi|Pe|St|Gr|Ra|Sc|Le|Sh|NTU|Ri|Kn) *(?:=|≈|≤|≥|>|<) *[0-9]+(?:\\.[0-9]+)?(?:×10[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+|[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?(?![0-9a-zA-Z])|(?<![0-9A-Za-z.])(?:−|[+-])?\\d+(?:\\.\\d+)?(?:×10[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?[ \\xa0](?:W·μm⁴/m²|W·m²|[μm]?m·K|[mk]?Wh|J·K|J/\\(mol·K\\)|J/\\(m²·K·√s\\)|(?:mm|K)/√s|m²/m³|cm⁻¹|kg/\\(m·s\\)|kg/m|Pa/K|mol/m⁴|mmol|mg|(?:k?g|m?mol)/\\(m²·s\\)|(?:kg|g|J|C)/mol|K/kW|K/m|W·K/m³|kg/\\(m²·s\\)|A/m²|[μmkMG]?W/\\((?:m[²³]?·K[²³⁴]?|m²·μm|m²·sr)\\)|[kM]?J/\\((?:kg|m[²³])·K\\)|(?:kg|mol)/\\(m²·s\\)|[μmkMG]?W/(?:c?m[²³]?|K|s)|k?W·(?:min|h|K)|[kM]?J/(?:kg|m[²³]?|K|s)|J·s|K/(?:[cm]?m²?|W|s|min)|m²·K/W|m⁻[¹²]|s⁻¹|K⁻¹|μm·K|[μmck]?m[²³]?/(?:s[²³]?|min|h)|(?:kg|g|L|mol)/(?:m³|s|min|h)|[nμmck]?m[²³]?|[μkM]?Pa(?:·s|/m|·m)?|bar(?:·cm)?|°C|[μkM]?J|[μmkMG]?W|[nμm]?s|min|mol|kg|g|K|A|V|L|h|Hz|N/m³?|N·m|N|rad|sr)(?![a-zA-Z0-9¹²³⁴⁻/])','gu')
+ let it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),all=[],t
+ while(t=it.nextNode())if(!t.parentElement.closest('svg,math,.measureword'))all.push(t)
+ for(const node of all){
+  let s=node.data,frag=document.createDocumentFragment(),n=0
+  for(const m of s.matchAll(rx)){
+    frag.append(s.slice(n,m.index));let span=document.createElement('span')
+    span.className='measureword';span.textContent=m[0];frag.append(span)
+    n=m.index+m[0].length
+  }
+  if(n){frag.append(s.slice(n));node.replaceWith(frag)}
+ }
+}
+</script><script src="装置数据.js"></script><script>for(const k of Object.keys(apparatus[0]))apparatus[0][k]=""+apparatus[0][k];
+// 三维装置由 Blender 建模，温度、功率和剖面取自 heatLab.m、transportLab.m 和 equipmentLab.m 的离线结果。
+;(()=>{
+const [images,marks,cases]=apparatus
+const ink='#173942',red='#a53816',blue='#155e92',teal='#08665f',gray='#47636d',paper='#fff',rule='#c1d4d2'
+const f=(x,d=2)=>Number(x).toFixed(d),neat=(x,d=2)=>Number(f(x,d))+''
+const parts={
+ shield:[3,'屏两面的发射率',['无屏','1.00','0.50','0.10','0.05']],
+ exchanger:[1,'入口温度、流量不变',['顺流','逆流','积垢逆流','积垢顺流']],
+ diffusion:[2,'距液面高度',['0 mm','2.5 mm','5 mm','7.5 mm','10 mm']],
+ layout:[0,'排法与每块网格',['A · 8 × 8','B · 8 × 8','A · 1 格','B · 1 格']],
+ windplate:[1,'距板前缘',['A · 75 mm','B · 150 mm','C · 300 mm']],
+ tubebank:[2,'保持横距，选排法与纵距',['顺排 30 mm','叉排 30 mm','叉排 20 mm']],
+ condense:[2,'距壁顶',['A · 2.5 mm','B · 10 mm','C · 20 mm']],
+ spectrometer:[0,'黑体温度',['300 K','450 K','600 K']],
+ annular:[2,'测温半径 / mm',['10','15','20','25','30']],
+ touch:[1,'两块样品的初温',['15 °C','20 °C','33 °C','40 °C']],
+ oven:[1,'记录时刻',['0 min','1 min','2 min']],
+ cup:[1,'两分钟内平均向外散失的功率',['0 W','15 W','30 W']],
+ vacuum:[1,'罩内条件',['300 K 空气','高真空','330 K 空气']],
+ square:[1,'测温位置',['左移 5 cm','中心','上移 5 cm']],
+ bath:[1,'浸入时间',[0,20,80,200,400].map(x=>x+' s')],
+ wall:[1,'室外表面传热系数 h₂　W/(m²·K)',['10','20','40']],
+ wire:[1,'包层厚度',['裸线','2 mm','7.843 mm','10 mm']],
+ fin:[3,'肋片数',['裸板','1 片','5 片','10 片']],
+ rod:[3,'通电前后',['发热前','45 s','90 s','新稳态']]
+}
+
+function boardTint(v){
+ const pal=[[29,92,142],[56,150,175],[147,202,191],[243,218,142],[231,127,67],[158,45,22]]
+ let z=Math.max(0,Math.min((v-20)/5,5)),i=Math.min(4,Math.floor(z))
+ return 'rgb('+pal[i].map((a,j)=>Math.round(a*(1+i-z)+pal[i+1][j]*(z-i))).join(',')+')'
+}
+function tempBoard(z,coarse,x,y,w){
+ const v=coarse?z.base:z.temp,step=w/v[0].length
+ let svg='',hi=-1,hx=0,hy=0
+ for(let [j,row]of v.entries())for(let [i,t]of row.entries()){
+  const u=x+i*step,b=y+j*step
+  svg+='<rect x="'+u+'" y="'+b+'" width="'+(step+.48)+'" height="'+(step+.48)+'" fill="'+boardTint(t)+'"/>'
+  if(t>hi){hi=t;hx=u+step/2;hy=b+step/2}
+ }
+ for(let a of [1,2])svg+='<path d="M'+(x+a*w/3)+' '+y+'v'+2*w/3+'" stroke="white" stroke-width="2" stroke-dasharray="6 5"/>'
+ svg+='<path d="M'+x+' '+(y+w/3)+'h'+w+'" stroke="white" stroke-width="2" stroke-dasharray="6 5"/>'
+ svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+2*w/3+'" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M'+(x-6)+' '+y+'v'+2*w/3+'" stroke="'+blue+'" stroke-width="10"/>'
+ for(let c of ['white','#142733'])svg+='<circle cx="'+hx+'" cy="'+hy+'" r="'+w/36+'" stroke="'+c+'" stroke-width="'+(c==='white'?w/42:w/95)+'" fill="none"/>'
+ return svg
+}
+/* 移动端单独画测点，不缩小 800 单位的桌面标注。所有工况值都从同一模型读。 */
+function slimPanel(key,k,i,d,desc){
+ let pts=marks[k],height=450,ink0=ink,svg='',tags='',cards=[]
+ function line(x,y,u,v,c=ink,w=6){svg+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+ function arrow(x,y,u,v,c=red){line(x,y,u,v,c,8);let a=Math.atan2(v-y,u-x);for(let s of [-.5,.5])line(u,v,u-23*Math.cos(a+s),v-23*Math.sin(a+s),c,8)}
+ function pin(p,x,y,t,c=ink0,width=0){
+ let w=width||Math.max(74,t.length*45+24)
+ if(p){let [u,v]=typeof p==='string'?pts[p]:p
+ line(u,v,x,y,'white',12);line(u,v,x,y,c,5)
+ svg+='<circle cx="'+u+'" cy="'+v+'" r="12" fill="'+c+'" stroke="white" stroke-width="5"/>'}
+ tags+='<rect x="'+(x-w/2)+'" y="'+(y-34)+'" width="'+w+'" height="68" rx="11" fill="#fffefa" stroke="'+c+'" stroke-width="3"/><text x="'+x+'" y="'+(y+15)+'" font-size="47.2" fill="'+c+'" font-weight="640">'+t+'</text>'
+ }
+ function card(a,b,c=ink0){cards.push('<span>'+a+'<strong style="color:'+c+'">'+b+'</strong></span>')}
+ if(key==='shield'){
+  const n=[-1,0,1,3,4][i],q=i?d.q[n]:d.q0
+  pin('temp-1',119,360,'500 K',red,181);pin('temp1',660,373,'300 K',blue,181)
+  pin(null,402,65,i?'屏':'真空',teal)
+  if(i){arrow(196,190,345,208);arrow(450,215,545,226)}
+  else arrow(...pts['gap-1'],...pts.gap1)
+  card('工况',i?'发射率 '+f(d.em[n]):'无屏')
+  if(i)card('无屏净功率',f(d.area*d.q0)+' W',ink)
+  if(i)card('屏温',f(d.Ts[n],1)+' K',teal)
+  card('净热流密度',f(q)+' W/m²',red);card('净功率',f(q*d.area)+' W',red)
+ }else if(key==='exchanger'){
+  let r=d.run[i],p=r.sign>0,c=p?-1:1
+  arrow(...pts['h-1'],...pts.h1,red)
+  arrow(...pts['c'+c],...pts['turn'+c],blue);arrow(...pts['turn'+c],...pts['turn'+(-c)],blue);arrow(...pts['turn'+(-c)],...pts['c'+(-c)],blue)
+  const ci='冷入 20 °C',co='冷出 '+f(r.coldOut)+' °C'
+  pin(null,175,48,p?ci:co,blue,329);pin(null,625,48,p?co:ci,blue,329)
+  pin('h-1',169,365,'热入 100 °C',red,304);pin('h1',625,381,'热出 '+f(r.hotOut)+' °C',red,329)
+  height=848
+  const X=v=>121+614*v,Y=v=>738-2.77*(v-20)
+  const t=(x,y,s,col=ink)=>{svg+='<text x="'+x+'" y="'+y+'" font-size="47.2" font-weight="590" fill="'+col+'">'+s+'</text>'}
+  t(190,460,(p?'顺流':'逆流')+' 温度 / °C');t(454,460,'热 →',red);t(667,460,p?'冷 →':'冷 ←',blue)
+  for(let v of [20,60,100]){line(121,Y(v),735,Y(v),rule,3);t(58,Y(v)+13,v)}
+  for(let [arr,col]of [[r.hot,red],[r.cold,blue]])svg+='<path d="M'+d.s.map((v,j)=>X(v)+' '+Y(arr[j])).join('L')+'" stroke="'+col+'" stroke-width="7" fill="none" stroke-dasharray="'+(col===red?'':'15 11')+'"/>'
+  line(121,Y(100),121,Y(20),ink,3);line(121,Y(20),735,Y(20),ink,3)
+  t(121,816,'0%');t(416,816,'沿热侧累计面积');t(718,816,'100%')
+  card('传热功率',f(r.power)+' kW',teal);card('总热导',neat(r.UA)+' kW/K')
+ }else if(key==='diffusion'){
+  let n=i*25,p=[pts.p0[0],pts.p0[1]+(pts.p2[1]-pts.p0[1])*n/100]
+  arrow(...pts.in,...pts.out,blue);arrow(278,257,278,124,teal)
+  pin(p,640,p[1],'截面',ink)
+  pin(null,149,150,'A ↑',teal,118)
+  pin('supply',119,240,'补液',teal);pin('base',555,391,'供热',red)
+  card('高度',neat(n/10)+' mm');card('A 摩尔分数',f(d.y[n],5),teal)
+  card('A 总通量',f(d.N*1000,3)+' mmol/(m²·s)',teal)
+  card('B 扩散',f(d.JB[n]*1000,3).replace('-','−')+' mmol/(m²·s)',blue);card('B 整体搬运','+'+f(d.Badv[n]*1000,3)+' mmol/(m²·s)',red)
+ }else if(key==='layout'){
+  let z=d.design[(i%2?d.B:d.A)[0]-1],j=i>=2?0:3
+  pin('sink',123,51,'20 °C',blue,172)
+  pin(null,...pts.c1,'0.6 W',red,143);pin(null,...pts.c5,'0.4 W',red,143)
+  height=934
+  svg+=tempBoard(z,i>=2,103,461,564)
+  for(let j=0;j<=64;j++)svg+='<rect x="698" y="'+(476+j*5.2)+'" width="34" height="6" fill="'+boardTint(45-j*25/64)+'"/>'
+  svg+='<text x="719" y="458" font-size="47.2" fill="'+red+'">45</text><text x="719" y="863" font-size="47.2" fill="'+blue+'">20</text><text x="381" y="909" font-size="47.2" fill="'+ink+'">温度 / °C　黑圈为峰值</text>'
+  card(i%2?'■ B 平均':'● A 平均',f(z.mean[j])+' °C',i%2?teal:red);card(i%2?'■ B 峰值':'● A 峰值',f(z.peak[j])+' °C',i%2?teal:red)
+ }else if(key==='touch'){
+  pin('face0',148,391,'金属',blue);pin('face1',631,391,'木材',teal)
+  pin(null,400,49,'模拟皮肤 33 °C',ink,370)
+  card('金属接触处',f(d.interface[i][0])+' °C',blue);card('木材接触处',f(d.interface[i][1])+' °C',teal)
+ }else if(key==='bath'){
+  let t=[0,20,80,200,400][i],n=d.t.indexOf(t)
+  pin('center',140,396,'板心',red);pin('surface',659,82,'表面',blue);pin([307,184],156,66,'水温 20 °C',teal,265)
+  if(t>0){arrow(414,249,414,191);arrow(419,315,419,370)}
+  card('入水时间',t+' s');card('板心',f(d.core[n])+' °C',red);card('表面',f(d.skin[n])+' °C',blue)
+ }else if(key==='condense'){
+  let n=d.ix[i]-1
+  pin('metal',133,95,'冷壁',blue);pin('pan',673,380,'接水皿',teal)
+  for(let j=0;j<3;j++)pin('film'+j,537,[67,196,302][j],'ABC'[j],j===i?red:ink)
+  arrow(412,148,291,148,red);arrow(420,227,420,285,teal)
+  card('膜厚',f(d.delta[n]*1e6)+' μm',teal);card('热流密度',f(d.q[n]/1000)+' kW/m²',red);card('凝液',f(d.minute[n],3)+' g/min',blue)
+ }else if(key==='windplate'){
+  for(let j=0;j<3;j++)pin('p'+j,[309,458,675][j],61,'ABC'[j],j===i?red:ink)
+  pin('surface',394,385,'平板 30 °C',red,302);arrow(130,211,285,211,blue)
+  card('距前缘',neat(d.x[i]*1000)+' mm');card('速度',f(d.flow[i][20])+' m/s',blue);card('温度',f(d.airT[i][20])+' °C',red)
+ }else if(key==='spectrometer'){
+  pin('target',397,392,'小孔',red);pin('device',682,68,'光谱仪');pin('emitter',118,65,d.T[i]+' K',teal,198)
+  arrow(...pts.target,...pts.detector,red)
+  // 手机也给光谱曲线。阴影按 0.1 μm 采样点作图，读数来自谱积分。
+  height=964
+  const bottom=751,U=[35,250,1100][i],X=t=>137+24.7*t,Y=v=>bottom-181*v/U
+  const coords=d.lam.map((t,j)=>[t,d.emission[i][j]]).filter(([t])=>t<=25)
+  const trace=arr=>arr.map(([t,v])=>'L'+X(t)+' '+Y(v)).join('')
+  const text=(x,y,t,c=ink)=>{tags+='<text x="'+x+'" y="'+y+'" font-size="47.2" fill="'+c+'" font-weight="570">'+t+'</text>'}
+  svg+='<rect x="0" y="450" width="800" height="514" fill="white"/>'
+  text(400,515,'光谱辐射力 / [W/(m²·μm)]')
+  line(137,Y(U),X(25),Y(U),rule,3)
+  text(68,Y(U)+15,U)
+  svg+='<path d="M'+X(8)+' '+bottom+trace(coords.filter(([t])=>t>=8&&t<=13))+'L'+X(13)+' '+bottom+'Z" fill="#ffdea1"/>'
+  for(const w of [8,13])svg+='<path d="M'+X(w)+' '+bottom+'V'+Y(d.emission[i][w*10-1])+'" stroke="'+red+'" stroke-width="5" stroke-dasharray="9 5"/>'
+  line(137,Y(U),137,bottom,ink,4);line(137,bottom,X(25),bottom,ink,4)
+  svg+='<path d="M137 '+bottom+trace(coords)+'" fill="none" stroke="'+teal+'" stroke-width="7"/>'
+  svg+='<circle cx="'+X(d.peak[i])+'" cy="'+Y(d.plotPeak[i])+'" r="11" fill="'+teal+'" stroke="white" stroke-width="4"/>'
+  for(const t of [0,4,8,13,20,25])text(X(t),bottom+53,t,[8,13].includes(t)?red:ink)
+  text(427,868,'波长 / μm')
+  text(400,935,'纵轴刻度会变，请比较读数',teal)
+  card('谱峰',neat(d.peak[i])+' μm',teal);card('8–13 μm',f(d.band[i])+' W/m²',red);card('份额',f(d.bandFraction[i]*100)+'%')
+ }else if(key==='wall'){
+  let names=['室内','内壁','外壁','室外']
+  for(let [j,p] of ['air-1','wall-1','wall1','air1'].entries()){
+   pin(p,[92,297,501,701][j],59,names[j],j<2?red:blue)
+   card(names[j],neat(d.temps[i][j])+' °C',j<2?red:blue)
+  }arrow(309,305,461,311,red)
+  card('热流密度',neat(d.q[i])+' W/m²',teal);card('整墙功率',neat(d.power[i],1)+' W',red)
+ }else if(key==='fin'){
+  pin('base',117,391,'基板',red)
+  if(i){pin('tip',676,58,'肋端',teal);card('肋端温度',f(d.curve.at(-1),1)+' °C',teal)}
+  card('肋片数',d.count[i]);card('散热功率',f(d.power[i])+' W',red)
+ }else if(key==='wire'){
+  for(let [j,ix] of [0,2,5].entries()){
+   let name=['裸线','薄层','厚层'][j],col=i===[0,1,3][j]?red:ink
+   pin('mark'+j,[153,393,651][j],58,name,col)
+   card(name,f(d.q[ix])+' W/m',col)
+  }
+  if(i===2)card('图外对照 · 7.843 mm',f(d.q[4])+' W/m',red)
+ }else if(key==='cup'){
+  pin('water',159,54,'杯内水',teal);pin('meter',621,66,'电源 90 W',red,271)
+  card('漏热',d.loss[i]+' W');card('升温',d.rise[i]+' K',red);card('终温',d.final[i]+' °C',teal)
+ }else if(key==='vacuum'){
+  pin('plate',176,57,'热板',red);pin('motor',654,91,'气泵',blue)
+  card('对流',neat(d.conv[i],1)+' W',blue);card('净辐射',f(d.rad,1)+' W',red);card('补热',f(d.required[i],1)+' W')
+ }else if(key==='oven'){
+  for(let j=0;j<3;j++){let col=[red,teal,blue][j];pin('p'+j,[153,403,645][j],65,j+' cm',col,164);card('深度 '+j+' cm',d.T[i][j]+' °C',col)}
+  card('前 1 cm',String(d.grad[i][0]/100).replace('-','−')+' K/cm',blue)
+  card(i===2?'中点 · 前一分钟':'中点 · 后一分钟','+'+neat(d.rate[Math.min(i,1)][1]*60)+' K/min',red)
+ }else if(key==='square'){
+  let a=pts.lefttop,b=pts.rightbottom,xy=[a[0]+(b[0]-a[0])*d.cx[i],b[1]-(b[1]-a[1])*d.cy[i]]
+  // 按同一温度网格绘制移动端面板。
+  for(let j=0;j<50;j++){for(let l=0;l<50;l++){
+   let v=d.field[j][l],p=(v-20)/50
+   svg+='<rect x="'+(a[0]+(b[0]-a[0])*l/50)+'" y="'+(b[1]-(b[1]-a[1])*(j+1)/50)+'" width="6.2" height="6.3" fill="rgb('+Math.round(46+190*p)+','+Math.round(121+36*p)+','+Math.round(177-126*p)+')"/>'}}
+  pin('heater',175,57,'70 °C',red,157);pin(xy,672,178,'测点',teal);pin('bottom',638,395,'20 °C',blue,163)
+  card('横向位置',neat(20*d.cx[i])+' cm');card('距底边',neat(20*d.cy[i])+' cm');card('温度',f(d.T[i])+' °C',teal)
+ }else if(key==='annular'){
+  for(let j=0;j<5;j++)if(j!==i)svg+='<circle cx="'+pts['rad'+j][0]+'" cy="'+pts['rad'+j][1]+'" r="7" fill="'+ink+'"/>'
+  pin('shaft',158,64,'热水管',red);pin('rad'+i,680,390,'测点',teal);card('半径',neat(d.rmm[i])+' mm');card('肋温',f(d.T[i])+' °C',teal)
+ }else if(key==='rod'){
+  let t=i===3?d.T:d.steps[i]
+  for(let j=0;j<5;j++)pin('node'+j,[97,249,400,551,703][j],j%2===0?88:368,String(j),j===2?teal:ink)
+  card('左端',neat(t[0])+' °C',red);card('中点',neat(t[2])+' °C',teal);card('右端',neat(t[4])+' °C',blue)
+  if(i===0||i===3){card('左端送入',neat(i?d.leftIn:60)+' W',red);card('右端流出',neat(i?d.rightOut:60)+' W',blue)}
+ }else if(key==='tubebank'){
+  arrow(27,224,164,224,blue);arrow(637,224,761,224,blue)
+  for(let s of [-1,1]){if(i)line(...pts['diaga'+s],...pts['diagb'+s],red,9)}
+  line(...pts.cross1,...pts['cross-1'],teal,8)
+  line(115,304,115,357,teal,9);pin(null,115,403,'直缝',teal)
+  if(i){line(658,304,694,334,red,9);line(658,364,694,334,red,9);pin(null,679,406,'两斜缝',red)}
+  pin(null,400,38,['顺排','疏叉排','紧叉排'][i])
+  card('直缝','20 mm',teal);if(i)card('斜缝合宽',neat(d.slant[i]*2000)+' mm',red)
+  card('最窄处',f(d.maxU[i])+' m/s',red)
+ }
+ return '<div class="slim"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+desc+'" viewBox="0 0 800 '+height+'"><image href="'+images[k]+'" width="800" height="450"/>'+svg+tags+'</svg></div><div class="readouts">'+cards.join('')+'</div>'
+}
+
+function prepare(panel){
+ let key=panel.dataset.lab,[start,prompt,buttons]=parts[key],data=cases[key],holder=panel.querySelector('.apparatus'),response=panel.querySelector('.reason'),menu=panel.querySelector('.changes')
+ let bts=[]
+ function draw(i){
+ let k=key==='shield'&&!i?'noscreen':key==='layout'&&i%2?'layoutb':key==='fin'?['bare','onefin','five','fin'][i]:key==='tubebank'?['inlinebank','widebank','tubebank'][i]:key,points=marks[k],H=622,src='',top='',message='',desc=''
+ const add=(x)=>{src+=x},over=(x)=>{top+=x}
+ const rect=(x,y,w,h,bg,stroke='none',r=0,sw=1.5)=>add('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+bg+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>')
+ const txt=(x,y,text,size=27,color=ink,weight=560,anchor='middle')=>over('<text x="'+x+'" y="'+y+'" font-size="'+Math.max(20,size)+'" fill="'+color+'" font-weight="'+weight+'" style="text-anchor:'+anchor+'">'+text+'</text>')
+ const path=(d,col=ink,w=3,dash='')=>add('<path d="'+d+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>')
+ const line=(x,y,a,b,col,w,dash)=>path('M'+x+' '+y+'L'+a+' '+b,col,w,dash)
+ const dot=(x,y,c=ink,r=7,bg=paper)=>add('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+bg+'" stroke-width="3.5"/>')
+ const arrow=(x,y,a,b,c=red,w=5,h=15)=>{
+ let alpha=Math.atan2(b-y,a-x),u=Math.cos(alpha),v=Math.sin(alpha)
+ line(x,y,a-h*.63*u,b-h*.63*v,c,w)
+ add('<path d="M'+a+','+b+' l'+(-h*u+.60*h*v)+','+(-h*v-.60*h*u)+' l'+(-1.20*h*v)+','+(1.20*h*u)+' Z" fill="'+c+'"/>')}
+ const photo=(x=0,y=0,w=800)=>{add('<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+w*9/16+'" href="'+images[k]+'"/>')
+ points=Object.fromEntries(Object.entries(points).map(([k,[a,b]])=>[k,[x+a*w/800,y+b*w/800]]))}
+ const tag=(x,y,w,t,c=ink,s=27,fill=paper)=>{
+ rect(x-w/2,y-24,w,47,fill,c,8,2);txt(x,y+10,t,s,c,640)}
+ const lead=(from,via,c=ink,r=8)=>{
+ let [x,y]=typeof from==='string'?points[from]:from,d='M'+x+' '+y+via.map(p=>'L'+p.join(' ')).join('')
+ path(d,paper,7);path(d,c,3);dot(x,y,c,r)}
+ const split=y=>{rect(0,y,800,H-y,'#ffffff');line(20,y,780,y,rule,2)}
+ const measure=(x,y,amount,name,color)=>{txt(x,y,name,25,gray,530);txt(x,y+45,amount,35,color,680)}
+ if(key==='bath'){
+  H=638
+  const t=[0,20,80,200,400][i],j=data.t.indexOf(t),tc=data.core[j],ts=data.skin[j],tm=data.mean[j],temp=data.field[j]
+  photo(0,-3)
+  lead('center',[[267,363],[217,363]],red,9)
+  tag(136,363,248,'板心　'+f(tc)+' °C',red,26)
+  lead('surface',[[524,167],[573,108],[622,108]],blue)
+  tag(646,108,277,'上表面　'+f(ts)+' °C',blue,26)
+  lead([307,181],[[206,181],[154,158]],teal,7)
+  tag(118,145,202,'水温 20 °C',teal)
+  tag(114,40,200,'入水 '+t+' s',ink,29)
+  txt(581,40,'热板总厚 40 mm',27,ink,630)
+  if(t>0){arrow(410,251,410,190,red,6);arrow(416,314,416,373,red,6)}
+  split(443)
+  // 横板切片，沿厚度放大，零点在中面，温标固定，不随时刻重设。
+  txt(332,475,'板厚方向放大',24,ink,630)
+  const x0=187,y0=490,w=290,h=105
+  const ramp=[[25,100,156],[71,159,181],[236,208,130],[227,124,52],[165,41,21]]
+  function rgb(T){let u=Math.max(0,Math.min(4,(T-20)/20)),j=Math.min(3,Math.floor(u)),v=u-j;return 'rgb('+ramp[j].map((a,b)=>Math.round(a*(1-v)+ramp[j+1][b]*v)).join(',')+')'}
+  for(let n=0;n<81;n++){const v=temp[Math.abs(n-40)];rect(x0,y0+n*h/81,w,h/81+1,rgb(v))}
+  rect(x0,y0,w,h,'none',ink,0,2)
+  line(x0,y0+h/2,x0+w,y0+h/2,paper,2.3,'9 7')
+  ;[['上表面',0],['中面',.5],['下表面',1]].forEach(([label,pos])=>{
+   let y=y0+pos*h;txt(164,y+9,label,25,pos===.5?red:blue,620,'end');line(x0-15,y,x0,y,ink,2.5);dot(x0,y,pos===.5?red:blue,6)})
+  // 两个温标端点对应水温与初温。
+  for(let n=0;n<94;n++){rect(534+2.35*n,548,3.2,17,rgb(20+80*n/93))}
+  txt(644,477,'整板平均温度',25,gray)
+  txt(644,521,f(tm)+' °C',36,ink,680)
+  txt(534,600,'20',24,blue,600);txt(644,600,'温标 / °C',23,gray);txt(754,600,'100',24,red,600)
+  if(t>0)txt(331,626,'热从上下两面流出',23,ink)
+  else txt(331,626,'初始各处同温',23,ink)
+  desc='在 '+t+' 秒，板心 '+f(tc)+' 摄氏度，表面 '+f(ts)+' 摄氏度，体积平均 '+f(tm)+' 摄氏度。'
+  message=t===0?'起点两支探头都是 <strong>100.00 °C</strong>。水比板冷，直接与水接触的表面会先出现明显温降。':
+   '<strong>'+t+' s 后，板心比表面高 '+f(tc-ts)+' K。</strong> '+(i===1?'表面已降温 '+f(100-ts)+' K，中心只降了约 '+f(100-tc)+' K。对照下方剖面，上下两面已经比中间凉。':i===2?'表面先把热传给水，中心的热要经过固体才能到表面。':i===3?'若用表面温度判断中心是否已低于 70 °C，会提前结束冷却。':'两支探头都还高于 20 °C。再等足够久，温差才会趋近于零。')
+ }
+ else if(key==='wall'){
+  H=599;photo(0,31)
+  let t=data.temps[i],q=data.q[i],h=data.h[i],d=data.drops[i]
+  let locs=[['air-1','室内空气',100,red],['wall-1','内墙面',296,red],['wall1','外墙面',505,blue],['air1','室外空气',699,blue]]
+  locs.forEach(([mark,label,x,c],n)=>{
+   let [a,b]=points[mark];lead(mark,n===3?[[597,162],[x,108],[x,94]]:[[x,b-73],[x,89]],c)
+   rect(x-92,12,184,91,'#fff',c,8,2);txt(x,43,(n+1)+' '+label,26,c,600);txt(x,86,neat(t[n])+' °C',30,c,700)})
+  arrow(259,333,510,333,red,8,24)
+  tag(385,390,346,'热流密度　'+neat(q)+' W/m²',red,27)
+  lead('wind',[[704,251],[704,276]],gray,5);tag(697,295,152,'风速仪',gray,24)
+  split(473)
+  txt(22,512,'三段温降',27,ink,650,'start')
+  txt(778,512,'室外 h₂ = '+h+' W/(m²·K)',25,gray,550,'end')
+  ;['室内对流','穿墙导热','室外对流'].forEach((c,j)=>{
+   let x=[136,400,664][j];rect(x-126,531,252,50,['#fae4d2','#f2ece0','#e0eff8'][j],rule,4);txt(x,565,c+' '+neat(d[j])+' K',26,ink,600)})
+  desc='室内空气、内墙面、外墙面、室外空气依次为 '+t.map(z=>neat(z)).join('、')+' 摄氏度。'
+  message='<strong>整墙散热功率 '+neat(q*8)+' W。</strong> '+(i===1?'墙面探头读到 19 °C 和 6.5 °C。只算墙内导热，用两壁温差 12.5 K。跨过整条热路才用 20 K。':i===2?'对比 h₂ = 20，外墙面从 6.5 °C 降到 '+neat(t[2])+' °C。室外空气带热更快，外表面更接近 4 °C。':'外侧换热较弱，室外对流这一段要用更大的温差才能带走热量。')
+ }
+
+
+ else if(key==='wire'){
+  H=563;photo(11,4,778)
+  let radii=[2,4,12],indices=[0,2,5],groups=['裸线','薄层 2 mm','厚层 10 mm']
+  groups.forEach((t,j)=>{
+   let x=[141,400,659][j],col=[0,1,3][j]===i?red:ink
+   lead('top'+j,[[x,103],[x,77]],col,7);tag(x,47,229,t,col,28)
+   lead('core'+j,[[x,399]],red,6)})
+  rect(55,394,690,47,paper,rule,7)
+  if(i!==2)txt(400,427,'三根芯线半径都是 2 mm，表面都保持 80 °C',26,red,610)
+  split(453)
+  indices.forEach((j,l)=>{let x=[142,400,658][l]
+   measure(x,489,f(data.q[j])+' W/m','外半径 '+radii[l]+' mm',[0,1,3][l]===i?red:ink)})
+  let n=[0,2,4,5][i]
+  if(i===2){
+   rect(108,385,584,62,'#fff8e9',red,8,2)
+   txt(400,425,'图外对照　厚 7.843 mm 时约 11.31 W/m',25,red,630)
+  }
+  desc='三根芯线的单位长度散热量依次为 '+indices.map(j=>f(data.q[j])).join('、')+' 瓦每米。'
+  message='<strong>'+buttons[i]+'　'+f(data.q[n])+' W/m。</strong> '+[
+   '这是比较基准。只看包层导热，容易忘记外表面积也变了。',
+   '包层增加导热热阻，外表面积也变为原来的 2 倍。后者的作用更大，散热比裸线高约 18%。',
+   '这是图中薄层与厚层之间的另一种厚度。此时外半径约 9.843 mm，散热才回到裸线水平。',
+   '外半径 12 mm 已越过等散热点。和裸线相比，散热少了约 '+f(100*(1-data.q[5]/data.q[0]),1)+'%。'][i]
+ }
+ else if(key==='fin'){
+  H=600;photo()
+  let n=data.count[i],q=data.power[i],tip=data.curve.at(-1)
+  tag(130,44,222,n?n+' 片铝肋':'裸露基板',ink,30)
+  tag(425,44,237,'空气 25 °C',blue,27)
+  lead('base',[[131,359],[119,388]],red)
+  tag(148,410,222,'基板 75 °C',red,28)
+  if(n){
+   let [a,b]=points.tip,[u,v]=points.root,[x,y]=points.area
+   lead('tip',[[a,b-49],[671,87],[671,66]],teal)
+   tag(670,44,234,'肋端 '+f(tip,1)+' °C',teal,26)
+   arrow(u-22,v-16,u-22,b+12,red,6,19)
+   arrow(x+7,y,x+75,y-14,blue,5,14)
+   arrow(x+7,y+52,x+75,y+38,blue,5,14)
+   lead('root',[[u,v+27],[649,399]],red)
+   tag(649,414,190,'肋根 75 °C',red,26)
+   txt(408,418,'向上导热，侧面散热',24,ink,610)
+  }else{
+   for(let j=0;j<5;j++)arrow(160+j*114,214+j*19,160+j*114,124+j*19,red,5,17)
+   txt(530,415,'只计基板上表面',26,ink)
+  }
+  split(451)
+  let x=26,len=747,qRoot=q-data.side[i],baseLen=len*qRoot/data.power.at(-1),finLen=len*data.side[i]/data.power.at(-1)
+  txt(27,492,'总散热功率',27,ink,590,'start');txt(774,493,f(q)+' W',35,ink,710,'end')
+  rect(x,510,len,28,'#e8eeed',rule,3);rect(x,510,baseLen,28,red);rect(x+baseLen,510,finLen,28,teal)
+  txt(26,576,'裸露基板 '+f(qRoot)+' W',26,red,620,'start');txt(775,576,'全部肋片 '+f(data.side[i])+' W',26,teal,620,'end')
+  desc=n+' 片时，基板和肋片合计向空气散出 '+f(q)+' 瓦。'
+  message=n?'<strong>散热量是裸板的 '+f(q/20)+' 倍。</strong> 每片肋散热 8.91 W，扣除肋根占地原有的 0.20 W，净增 8.71 W。':'<strong>裸板散热 20.00 W。</strong> 加肋会扩大和空气接触的面积，也会盖住一小部分原来的基板。'
+ }
+ else if(key==='rod'){
+  H=600;photo(0,19)
+  let values=i===3?data.T:data.steps[i],labels=['内部不发热','发热后 45 s','发热后 90 s','持续发热至稳态']
+  tag(400,52,296,labels[i],ink,28)
+  const xs=[112,256,400,544,688]
+  for(let j=0;j<5;j++){
+   let x=xs[j],c=j===4?blue:j===0?red:j===2?teal:ink,[a,b]=points['node'+j]
+   lead('node'+j,[[a,309],[x,363],[x,389]],c)
+   rect(x-63,375,126,84,paper,c,7,2)
+   txt(x,405,'节点 '+j,24,c,570);txt(x,445,neat(values[j],2)+' °C',26,c,680)}
+  tag(106,86,188,'左端 80 °C',red,26);tag(695,86,187,'右端 20 °C',blue,26)
+  
+  const left=points.node0[0],right=points.node4[0]
+  line(left,151,right,151,ink,2.4)
+  for(let j=0;j<5;j++){let x=points['node'+j][0];line(x,144,x,160,ink,2.4);txt(x,131,j*3+(j===4?" cm":""),25,ink)}
+  split(472)
+  if(i===0||i===3){
+   measure(127,509,i?'36 W':'60 W','左端送入',red)
+   txt(261,553,'+',32,ink,640)
+   measure(396,509,i?'48 W':'0 W','棒内发热',teal)
+   txt(531,553,'=',32,ink,640)
+   measure(671,509,i?'84 W':'60 W','右端流出',blue)
+  }else{
+   txt(400,518,'热源开启后还在升温，不能套用稳态收支。',28,ink,620)
+   txt(400,565,'中点温升　'+f(values[2]-50)+' K',31,teal,660)
+  }
+  desc='五个测点依次为 '+values.map(z=>neat(z)).join('、')+' 摄氏度。'
+  message=['<strong>中点恰好 50 °C。</strong> 均匀、无源的一维稳态棒，等长的每一段都降温 15 K。',
+   '<strong>内点第一步都升了 0.75 K。</strong> 起初等间距温降相同，邻点净导热为零。新加的热先提高本格温度。',
+   '<strong>中点比发热前高 1.50 K。</strong> 靠两端的内点升得少一些，因为它们的外邻仍被固定在原温度。',
+   '<strong>中点从 50 °C 升至 56 °C。</strong>'][i]
+ }
+ else if(key==='oven'){
+  H=593;photo(0,0)
+  let v=data.T[i]
+  ;[0,1,2].forEach(n=>{
+   let x=199+202*n,c=[red,teal,blue][n]
+   lead('p'+n,[[x,167],[x,116]],c,9)
+   rect(x-90,27,180,92,paper,c,8,2)
+   txt(x,59,n===0?'受热面':'深 '+n+' cm',26,c,600)
+   txt(x,103,v[n]+' °C',34,c,690)
+  })
+  lead('heater',[[86,270],[75,220]],red,6);tag(80,192,144,'加热器',red)
+  tag(405,400,294,'第 '+i+' 分钟的读数',ink)
+  split(449)
+  let j=Math.min(i,1)
+  txt(202,487,'固定时刻，比较前 1 cm',25,ink,600)
+  txt(202,532,neat(data.grad[i][0]/100).replace('-','−')+' K/cm',33,red,710)
+  txt(202,572,'由表面向内量',24,gray)
+  line(398,468,398,579,rule,2)
+  txt(598,487,'固定深度 1 cm，隔 1 分钟',25,ink,600)
+  txt(598,532,'+'+neat(data.rate[j][1]*60)+' K/min',33,teal,710)
+  txt(598,572,'第 '+j+' 至 '+(j+1)+' 分钟',24,gray)
+  desc='第 '+i+' 分钟，深度从零到两厘米依次为 '+v.join('、')+' 摄氏度。'
+  message='<strong>向右读温度降低，原地等却升高。</strong> 同一时刻从 '+v[0]+' 到 '+v[1]+' °C，用距离作分母。中间探头从 '+data.T[j][1]+' 到 '+data.T[j+1][1]+' °C，用时间作分母。'
+ }
+ else if(key==='cup'){
+  H=602;photo(0,13)
+  let p=data.loss[i],T=data.final[i],Q=data.stored[i]
+  lead('sensor',[[135,193],[131,110]],teal)
+  tag(134,83,244,'末温 '+T+' °C',teal,30)
+  lead('heater',[[244,377],[221,400]],red)
+  tag(180,410,201,'电热管',red)
+  lead('water',[[185,143],[259,112],[310,96]],blue,6)
+  tag(358,75,180,'水 0.2 kg',blue)
+  tag(620,78,278,'加热 120 s',ink,30)
+  tag(620,169,227,'电源输入',ink,28)
+  lead([points.meter[0]+22,points.meter[1]-28],[[620,234],[620,189]],ink,5)
+  txt(points.meter[0],points.meter[1]+10,'90 W',28,ink,740)
+  if(p>0)arrow(148,266,42,266,red,5)
+  tag(96,321,171,'漏热 '+p+' W',red,24)
+  split(473)
+  measure(128,510,'10.8 kJ','输入电功',ink);txt(264,554,'−',35,ink)
+  measure(402,510,f(p*120/1000,1)+' kJ','向外散热',red);txt(540,554,'=',35,ink)
+  measure(672,510,f(Q/1000,1)+' kJ','杯水储能增量',teal)
+  desc='取平均漏热 '+p+' 瓦，两分钟后从 20 摄氏度升至 '+T+' 摄氏度。'
+  message='<strong>杯和水一起升温 '+data.rise[i]+' K。</strong> '+(p?'净输入功率 '+(90-p)+' W。两分钟共存 '+Q+' J，除以杯和水的总热容 900 J/K。':'绝热时，电源输入的 10800 J 都留下了。算温升时还得计入杯子本身的热容。')
+ }
+ else if(key==='vacuum'){
+  H=624;photo(0,24)
+  let T=data.Tair[i],qh=data.conv[i],q=data.required[i],rad=data.rad
+  tag(173,41,303,i===1?'高真空':'空气 '+T+' K',blue,29)
+  tag(580,41,379,'周围表面保持 300 K',ink,27)
+  lead('motor',[[659,169],[673,144]],gray,6)
+  tag(671,120,169,'真空泵',gray)
+  tag(285,229,160,'320 K',red,32)
+  tag(99,145,164,'净辐射',red,27)
+  let d='M204 194';for(let j=0;j<4;j++)d+='q-11 -18 -22 0 t-22 0'
+  path(d,red,4);arrow(31,194,10,194,red,4)
+  if(qh>0)arrow(201,283,49,283,blue,5)
+  if(qh<0)arrow(49,283,201,283,blue,5)
+  if(qh===0)line(49,283,198,283,gray,2,'4 8')
+  tag(105,332,188,qh===0?'对流忽略':'对流',blue,25)
+  tag(451,419,353,'恒温板　供电 '+f(q,1)+' W',ink,26)
+  split(481)
+  measure(135,526,neat(qh,1).replace('-','−')+' W','对流向外',blue);txt(266,572,'+',34)
+  measure(402,526,f(rad,1)+' W','净辐射向外',red);txt(538,572,'=',34)
+  measure(669,526,f(q,1)+' W','所需电功率',ink)
+  desc=(i===1?'高真空中':'空气 '+T+' 开尔文时')+'维持板面 320 K 需要 '+f(q,1)+' 瓦。'
+  message=['<strong>两条路同时带走热量。</strong> 空气和周围表面都比板冷，电源需补回两项散热。',
+  '<strong>抽气后还要补约 54.1 W。</strong> 气体导热和对流可忽略，板和周围表面仍能隔着真空交换辐射。',
+  '<strong>热空气向板送入 30 W。</strong> 净辐射仍向外带走约 54.1 W，电源补充差额 24.1 W。'][i]
+ }
+ else if(key==='square'){
+  H=632;photo(0,21)
+  let [x0,y0]=points.lefttop,[x1,y1]=points.rightbottom,w=x1-x0,h=y1-y0
+  const map=(a,b)=>[x0+w*a,y1-h*b]
+  const ramp=[[40,98,158],[53,151,183],[113,192,178],[254,222,141],[225,129,65],[174,57,22]]
+  function col(T){const s=Math.min(5,Math.max(0,(T-20)/10)),a=Math.min(4,Math.floor(s));return 'rgb('+ramp[a].map((p,j)=>Math.round(p+(s-a)*(ramp[a+1][j]-p))).join(',')+')'}
+  // 取 MATLAB 求解得到的 51 × 51 个采样节点，矩形色块按相邻四点均值上色。
+  for(let j=0;j<50;j++)for(let l=0;l<50;l++){
+   let v=(data.field[j][l]+data.field[j+1][l]+data.field[j][l+1]+data.field[j+1][l+1])/4
+   const [x,y]=map(l/50,(j+1)/50)
+   rect(x,y,w/50+.7,h/50+.7,col(v))
+  }
+  rect(x0,y0,w,h,'none',ink,0,2)
+  tag(400,38,321,'顶边中点 70 °C',red,28)
+  let lower=points.bottom
+  lead('bottom',[[400,430]],blue,6)
+  tag(400,444,254,'底边 20 °C',blue,26)
+  lead('cool',[[184,196],[135,172]],blue,6)
+  tag(118,154,202,'左边 20 °C',blue,26)
+  lead([550,218],[[635,186],[671,169]],blue,6)
+  tag(684,149,205,'右边 20 °C',blue,26)
+  // 等温线由解析式定位，和数值色图互检，温度升高时等温线收向顶边。
+  for(let v of [30,40,50,60]){
+   let d=''
+   for(let j=1;j<250;j++){let a=j/250,b=Math.asinh((v-20)*Math.sinh(Math.PI)/(50*Math.sin(Math.PI*a)))/Math.PI
+    if(b<=1)d+=(d?'L':'M')+map(a,b).join(' ')}
+   path(d,paper,1.95,'6 4')
+  }
+  let x=data.cx[i],y=data.cy[i],T=data.T[i],pt=map(x,y)
+  lead(pt,[[557,320],[647,320]],ink,10)
+  tag(681,321,194,f(T)+' °C',ink,30)
+  txt(111,275,'温度 / °C',26,ink,600)
+  for(let z=0;z<100;z++)rect(30+1.6*z,301,2.6,22,col(20+.5*z))
+  txt(33,358,'20',24,blue);txt(188,358,'70',24,red)
+  split(476)
+  txt(400,521,'测点距左边 '+neat(20*x)+' cm，距底边 '+neat(20*y)+' cm',28,ink,620)
+  txt(400,561,'虚线为 30、40、50、60 °C 等温线',26,gray)
+  txt(400,600,'由下往上，越来越靠近顶边加热区',25,gray)
+  desc='读得温度 '+f(T)+' 摄氏度。等温线向顶部中心聚拢。'
+  message=['<strong>左移 5 cm，温度降到 '+f(T)+' °C。</strong> 离左侧冷边更近，热更容易从侧面传出去。',
+   '<strong>中心只有 '+f(T)+' °C。</strong> 若忽略左右两边，按上下两点连直线会算出 45 °C，高估约 15 K。',
+   '<strong>从中心向上 5 cm，升到 '+f(T)+' °C。</strong> 离加热区更近，经过的等温线越密，局部温度变化越快。'][i]
+ }
+
+ else if(key==='touch'){
+  H=578;photo()
+  let cold=data.sample[i],v=data.interface[i],airLabel='两试块初温 33 °C'
+  for(let j of [0,1]){
+   let cx=[209,587][j],p=points['face'+j],c=j?teal:blue
+   lead('hot'+j,[[j?708:92,164],[j?708:92,114]],red,6)
+   tag(j?646:154,93,273,'模拟皮肤 33 °C',red,26)
+   lead('face'+j,[[cx,336],[cx,382]],c,8)
+   tag(cx,400,299,'接触处 '+f(v[j])+' °C',c,29)
+   if(cold!==33){let a=j?658:130,b=j?261:252;arrow(a,cold<33?b-35:b+35,a,cold<33?b+35:b-35,red,5)}
+  }
+  tag(391,37,280,'两种样品初温相同',ink,26)
+  split(447)
+  measure(200,486,cold+' °C','左侧金属初温',blue);measure(602,486,cold+' °C','右侧木料初温',teal)
+  desc='两样品都为 '+cold+' 摄氏度，金属接触处 '+f(v[0])+' 摄氏度，木材接触处 '+f(v[1])+' 摄氏度。'
+  message=i===2?'<strong>三种材料全都处在 33 °C。</strong> 没有温差，就没有净热流。导热能力强，不能凭空使物体降温。':
+  i===3?'<strong>热流方向反过来了。</strong> 两种样品都比模拟皮肤热，金属一侧接触温度更高。':'<strong>两处接触温度相差 '+f(v[1]-v[0])+' K。</strong> 金属更能把热从接触处带走，模拟皮肤接触金属的一面温度更低。'
+ }
+
+ else if(key==='annular'){
+  H=600;photo(0,0)
+  lead('shaft',[[215,111],[139,102]],red,8)
+  tag(145,80,241,'管壁 80 °C',red,27)
+  tag(649,63,242,'空气 20 °C',blue,28)
+  lead('outer',[[99,218],[99,269]],gray)
+  tag(108,293,196,'外缘绝热',gray,26)
+  lead('face',[[172,380],[164,389]],ink,6);tag(168,411,284,'环肋厚度 1 mm',ink,26)
+  arrow(501,207,612,185,red,6,16);txt(667,152,'径向导热',26,red,660)
+  arrow(248,232,248,155,blue,5);arrow(498,353,498,421,blue,5)
+  tag(402,415,157,'两面散热',blue,25)
+  for(let j=0;j<5;j++){let [x,y]=points['rad'+j];dot(x,y,j===i?red:ink,j===i?10:6)}
+  let [x,y]=points['rad'+i]
+  lead([x,y],[[633,y],[698,371]],red,10);tag(679,390,207,f(data.T[i])+' °C',red,30)
+  split(456)
+  txt(29,494,'从管轴量半径',26,ink,580,'start');txt(773,494,'半径 10 至 30 mm 分四段',25,gray,540,'end')
+  for(let j=0;j<5;j++){
+   let x=90+155*j
+   if(j===i)rect(x-69,508,138,83,'#fff2df',red,6)
+   txt(x,538,neat(data.rmm[j],0)+' mm',25,ink,550)
+   txt(x,577,f(data.T[j])+'°C',27,j===i?red:teal,660)
+  }
+  desc='四个等长区间。根部 80 摄氏度，当前半径 '+neat(data.rmm[i])+' 毫米处 '+f(data.T[i])+' 摄氏度。'
+  message='<strong>半径 '+neat(data.rmm[i])+' mm 处约 '+f(data.T[i])+' °C。</strong> '+['根部由管壁补热。这里的半径从管轴起量，肋长则从管外壁量起。','第一段降温最多。除了截面较小，这里还要送出维持整个外侧肋面散热的功率。','到半径 20 mm 处，肋片已走过一半长度，但温降远超过总温降的一半。','越靠近外缘，剩余的散热面积越小，沿半径还要传送的热也越少。','绝热外缘不从窄端面放热，最外环的上、下两面仍向空气放热。'][i]
+ }
+
+ else if(key==='windplate'){
+  H=718;photo(0,-10)
+  tag(129,47,226,'空气 10 °C',blue,28)
+  tag(228,139,149,'4 m/s',blue)
+  for(let p of [178,202])arrow(151,p,281,p+5,blue,5,17)
+  for(let j=0;j<3;j++){
+   let [x,y]=points['p'+j],px=[326,479,677][j],col=i==j?red:ink
+   lead([x,y],[[x-20,y-22],[x-20,117],[px,85]],col,i===j?10:6)
+   tag(px,62,j==0?135:155,'ABC'[j]+' '+[75,150,300][j]+' mm',col,24,i===j?'#ffefd8':paper)
+  }
+  lead('origin',[[161,332],[123,332]],ink,6);tag(97,350,167,'前缘 x = 0',ink,24)
+  lead('surface',[[351,322],[355,333]],red,6);tag(370,352,212,'等温板 30 °C',red,26)
+  tag(671,355,226,'探头高 1 mm',teal,25)
+  split(392)
+  const idx=20,u=data.flow[i][idx],temp=data.airT[i][idx]
+  for(let j=0;j<2;j++){
+   let x0=80+398*j,base=643,ww=264,bh=157,arr=j?data.airT[i]:data.flow[i],c=j?red:blue
+   let X=v=>x0+ww*(j?(v-10)/20:v/4),Y=v=>base-bh*v/7
+   txt(x0+156,427,(j?'温度 '+f(temp)+' °C':'速度 '+f(u)+' m/s'),29,c,650)
+   for(let y of [1,4,7]){
+    line(x0,Y(y),x0+ww,Y(y),y===1?teal:rule,y===1?2.5:1.4,y===1?'6 6':'')
+    txt(x0-21,Y(y)+7,y,21,ink)
+   }
+   line(x0,base-bh-4,x0,base,ink,2);line(x0,base,x0+ww+5,base,ink,2)
+   for(let x of j?[10,20,30]:[0,2,4])txt(X(x),base+27,x,23,ink)
+   path(arr.slice(0,141).map((v,n)=>(n?'L':'M')+X(v)+' '+Y(n*.05)).join(' '),c,4)
+   dot(X(arr[idx]),Y(1),c,8)
+   txt(x0+132,704,j?'空气温度 / °C':'水平速度 / (m/s)',23,ink)
+  }
+  txt(14,456,'距板 / mm',21,gray,530,'start');txt(413,456,'距板 / mm',21,gray,530,'start')
+  desc='前缘后 '+data.x[i]*1000+' 毫米处，离壁 1 毫米，速度 '+f(u)+' 米每秒、温度 '+f(temp)+' 摄氏度。'
+  message='<strong>'+['A','B','C'][i]+' 点 '+f(u)+' m/s，'+f(temp)+' °C。</strong> '+['最靠近前缘，受壁面减速和加热的影响较浅。','同样离板 1 mm，B 点空气比 A 点流得更慢，温度更高。','从 A 到 C，沿程距离增至四倍，速度层与热层的 99% 厚度均变为两倍。'][i]
+ }
+ else if(key==='tubebank'){
+  H=668;photo()
+  let col=i===2?blue:teal
+  tag(136,36,240,['顺排','叉排','叉排'][i]+' · 纵距 '+[30,30,20][i]+' mm',ink,23)
+  tag(662,36,242,'管外径 20 mm',ink,25)
+  tag(99,95,172,'来流 3 m/s',blue,25)
+  arrow(24,223,points.entry[0]-17,223,blue,5,18)
+  arrow(points.exit[0]+4,223,772,223,blue,5,18)
+  const size=(u,v,c,dash='')=>{let p=points[u],q=points[v];line(...p,...q,paper,10);line(...p,...q,c,5,dash);for(let a of [p,q])dot(...a,c,4)}
+  size('cross-1','cross1',teal)
+  if(i)for(let s of [-1,1])size('diaga'+s,'diagb'+s,red,'6 3')
+  tag(689,306,173,'沿管轴看',gray,23)
+  let dx=points.t00[0]-44, y0=points.t01[1], y1=points.t00[1]
+  for(let y of [y0,y1])line(dx,y,dx+44,y,gray,2,'3 4')
+  line(dx,y0,dx,y1,gray,2);for(let y of [y0,y1])line(dx-5,y,dx+5,y,gray,3)
+  txt(dx-12, y0-16,'40 mm',22,ink,630)
+
+  lead('rdiam1',[[656,107],[658,58]],ink,4)
+  line(117,336,173,336,teal,6);txt(143,376,'直缝',24,teal)
+  if(i){line(641,371,691,371,red,6,'6 4');txt(667,406,'两条斜缝',23,red)}
+  split(444)
+  const row=(y,lab,len,c,winner)=>{
+   txt(18,y,lab,24,c,580,'start')
+   if(len){
+    rect(208,y-22,len*10.3,27,c,'none',3)
+    txt(570,y,neat(len)+' mm',24,c,650,'start')
+    if(winner)txt(761,y,'最窄',22,ink,660)
+   }else txt(315,y,'顺排不比较斜缝',23,gray)
+  }
+  row(487,'直缝总宽',20,teal,i!=2)
+  row(542,'两斜缝合宽',i===0?0:2*data.slant[i]*1000,red,i===2)
+  rect(15,566,770,90,'#eef5f3','none',7)
+  txt(36,602,'每横向节距 40 mm',25,ink,560,'start')
+  txt(36,636,'取较小的通宽换算',24,gray,520,'start')
+  txt(774,621,'最窄处 '+neat(data.maxU[i])+' m/s',31,col,660,'end')
+  desc=['顺排','稀疏叉排','紧密叉排'][i]+'，每横向节距通宽 '+neat(data.free[i]*1000)+' 毫米，间隙速度 '+neat(data.maxU[i])+' 米每秒。'
+  message='<strong>横向一个节距的流量不变，3 × 40 ÷ '+neat(1000*data.free[i])+' ≈ '+f(data.maxU[i])+' m/s。</strong> '+['同列两管之间留 20 mm。','错开后斜缝合宽大于直缝，直缝仍控制流速。','两条斜缝共同过流，只量一条会把速度算成两倍。'][i]
+ }
+ else if(key==='condense'){
+  H=639;photo()
+  const j=data.ix[i]-1,p=points['film'+i],x=data.x[j]*1000
+  tag(635,43,299,'饱和蒸气 100 °C',red,27)
+  lead('metal',[[249,203],[159,178]],blue,6);tag(118,159,209,'冷壁 98 °C',blue,25)
+  tag(149,47,231,'水冷铜壁剖面',ink,25)
+  lead('inlet',[[101,244],[101,279]],teal,6);tag(104,301,189,'冷水入口',teal,23)
+  arrow(355,139,285,139,red,5,18);line(364,139,535,139,red,2,'5 5');txt(642,147,'热流向冷壁',24,red)
+  arrow(399,163,399,272,teal,5,15)
+  txt(520,224,'液膜向下流',25,teal)
+  for(let m=0;m<3;m++){
+   let [a,b]=points['film'+m],c=m==i?red:ink
+   line(...points['cold'+m],a,b,c,3)
+   dot(a,b,c,m==i?9:5);let u=463,v=[87,186,293][m]
+   line(a+7,b,u-19,v-7,c,2.2,'5 5')
+   txt(u,v,'ABC'[m],23,c,650)
+  }
+  tag(646,290,275,'距顶部 '+neat(x)+' mm',red,26)
+  lead('pan',[[575,366],[602,366]],teal,6);tag(675,371,171,'接水皿',teal,24)
+  split(447)
+  txt(35,486,'位置 '+('ABC'[i]),24,ink,540,'start')
+  txt(769,486,'同一时刻，沿竖壁向下比较',24,gray,520,'end')
+  measure(123,536,f(data.delta[j]*1e6)+' μm','膜厚',teal)
+  measure(393,536,f(data.q[j]/1e3),'局部热流密度',red)
+  measure(668,536,f(data.minute[j],3),'流过横线的凝液',blue)
+  txt(393,617,'kW/m²',23,red);txt(668,617,'g/min',23,blue)
+  desc='距顶 '+neat(x)+' 毫米处膜厚 '+f(data.delta[j]*1e6)+' 微米，局部热流密度 '+f(data.q[j]/1000)+' 千瓦每平方米。'
+  message='<strong>'+['上游刚开始铺膜，导热路程短。','从 A 到 B，膜厚增至约 1.41 倍。','接水皿每分钟收到约 1.096 g 凝液。'][i]+'</strong> '+['这里每平方米传热较多，但上方只有 2.5 mm 在给它供液。','局部热流密度减小，流过 B 的凝液也包含上游来液。','A 至 C 液膜增厚，局部热流密度由 '+f(data.q[24]/1000)+' 降到 '+f(data.q[199]/1000)+' kW/m²。整壁功率 '+f(data.release[199])+' W。'][i]
+ }
+ else if(key==='spectrometer'){
+  H=703;photo(12,-51,776)
+  lead('emitter',[[149,81],[137,58]],teal,7);tag(142,35,254,'黑体炉 '+data.T[i]+' K',teal,27)
+  lead('device',[[664,122],[676,66]],ink);tag(667,44,197,'光谱仪',ink,27)
+  arrow(...points.target,...points.detector,red,5,14)
+  lead('target',[[361,235],[402,255]],red,6);tag(403,272,189,'腔体小孔',red,25)
+  split(361)
+  const base=613,U=[35,250,1100][i],X=l=>83+17.8*l,Y=q=>base-178*q/U,col=teal
+  const pts=data.lam.map((l,j)=>[l,data.emission[i][j]]).filter(v=>v[0]<=25)
+  const pathpts=arr=>arr.map(([a,b])=>'L'+X(a)+' '+Y(b)).join('')
+  txt(28,402,'光谱辐射力 / [W/(m²·μm)]',24,ink,570,'start')
+  for(let y of [0,U]){
+   line(83,Y(y),528,Y(y),rule,1.8);txt(72,Y(y)+7,y,21,ink,530,'end')
+  }
+  add('<path d="M'+X(8)+' '+base+pathpts(pts.filter(q=>q[0]>=8&&q[0]<=13))+'L'+X(13)+' '+base+'Z" fill="#ffdfa3"/>')
+  for(let l of [8,13]){let n=l*10-1;line(X(l),base,X(l),Y(pts[n][1]),red,2.5,'5 4')}
+  path('M83 '+base+pathpts(pts),teal,4)
+  dot(X(data.peak[i]),Y(data.plotPeak[i]),teal,6)
+  for(let l of [0,4,8,13,20,25])txt(X(l),643,l,23,[8,13].includes(l)?red:ink,590)
+  line(83,Y(U),83,base,ink,2);line(83,base,528,base,ink,2)
+  txt(300,686,'波长 / μm',24)
+  txt(667,407,'谱峰位置',24,col);txt(667,449,neat(data.peak[i])+' μm',29,col,640)
+  rect(554,477,229,183,'#fff0d7','none',9)
+  txt(668,513,'8–13 μm',26,red);txt(668,560,f(data.band[i]),33,red,660)
+  txt(668,597,'W/m²',24,red);txt(668,637,'占 '+f(data.bandFraction[i]*100)+'%',26,ink)
+  txt(668,691,'纵轴随温度变，比较读数',21,gray,570)
+  desc=data.T[i]+' K 黑体，波长谱峰 '+f(data.peak[i])+' 微米，8 至 13 微米占 '+f(100*data.bandFraction[i])+'%。'
+  message='<strong>全谱 '+f(data.total[i])+' W/m²，阴影波段 '+f(data.band[i])+' W/m²。</strong> '+['谱峰在带内，全谱还包括图外的长波。','谱峰移到阴影左边，带内份额几乎不变。','带内辐射力是 300 K 时的约 12 倍，占比却从 32.22% 降至 24.04%。'][i]
+ }
+ else if(key==='shield'){
+  H=641;photo()
+  let n=[-1,0,1,3,4][i],q=i?data.q[n]:data.q0
+  lead('temp-1',[[90,197],[90,148]],red);tag(92,133,155,'500 K',red,29)
+  lead('temp1',[[679,245],[710,218]],blue);tag(704,202,155,'300 K',blue,29)
+  if(i){
+   tag(402,141,202,'屏 '+f(data.Ts[n],1)+' K',teal,26)
+   arrow(...points['gap-1'],349,208,red,6,18);arrow(449,219,...points.gap1,red,6,17)
+   tag(405,282,208,'两面 ε = '+f(data.em[n]),teal,25)
+  }else{
+   arrow(...points['gap-1'],...points.gap1,red,6,18);tag(388,134,174,'无屏真空',teal,26)
+  }
+  tag(418,388,251,'净辐射方向 →',red,26)
+  split(448)
+  for(let [j,amount,name,col] of [[0,data.q0,'无屏',ink],[1,q,i?'有屏':'当前',teal]]){
+   let y=515+j*69;txt(101,y+10,name,26,col,650,'end');rect(124,y-17,395,34,'#eef3f3',rule,4)
+   rect(124,y-17,395*amount/data.q0,34,col,'none',4)
+   txt(765,y+10,f(amount)+' W/m²',28,col,650,'end')
+  }
+  txt(400,482,'净热流密度',23,ink)
+  desc='两黑板间'+(i?'插入两面发射率为 '+f(data.em[n])+' 的屏':'无屏')+'，净热流密度 '+f(q)+' W/m²。'
+  message='<strong>净功率 '+f(q*data.area)+' W</strong>，'+(i?'为无屏时的 '+neat(100*q/data.q0)+'%。屏两侧的净功率相同。':'等于净热流密度乘 0.25 m²。')
+ }
+ else if(key==='exchanger'){
+  H=734
+  let r=data.run[i],p=r.sign>0,c=p?-1:1
+  photo(0,-12)
+  arrow(...points['h-1'],...points.h1,red,6,18)
+  arrow(...points['c'+c],...points['turn'+c],blue,5,15);arrow(...points['turn'+c],...points['turn'+(-c)],blue,5,15);arrow(...points['turn'+(-c)],...points['c'+(-c)],blue,5,15)
+  for(let s of [-1,1]){
+   let v=s===c?'冷入 20 °C':'冷出 '+f(r.coldOut)+' °C'
+   tag(points['c'+s][0],39,231,v,blue,25)
+   let x=s<0?147:654,y=s<0?358:372
+   lead('h'+s,[[s<0?57:744,y-17]],red,6)
+   tag(x,y,238,s<0?'热入 100 °C':'热出 '+f(r.hotOut)+' °C',red,25)
+  }
+  txt(400,50,(i>=2?'积垢':'洁净')+(p?'顺流':'逆流'),27,ink,660)
+  split(408)
+  txt(30,450,'温度 / °C',25,ink,620,'start');txt(395,450,'热侧实线 →',25,red,590);txt(655,450,p?'冷侧虚线 →':'冷侧虚线 ←',25,blue,590)
+  const X=x=>104+610*x,Y=v=>636-1.91*(v-20)
+  for(let j of [20,60,100]){line(X(0),Y(j),X(1),Y(j),rule,2,'6 6');txt(85,Y(j)+9,j,24,ink,550,'end')}
+  line(X(0),Y(100),X(0),Y(20),ink,2);line(X(0),Y(20),X(1),Y(20),ink,2)
+  for(let [arr,col,dash]of [[r.hot,red,''],[r.cold,blue,'13 8']]){
+   path('M'+arr.map((v,j)=>X(data.s[j])+' '+Y(v)).join('L'),col,4.8,dash)
+   for(let j of [0,100])dot(X(data.s[j]),Y(arr[j]),col,5.5)
+  }
+  for(let x of [0,.5,1])txt(X(x),676,x*100+'%',24)
+  txt(400,716,'沿热流体流向的累计面积比例',25)
+  desc=(p?'顺流':'逆流')+'，热入口在左，冷入口在'+(p?'左':'右')+'。热出口 '+f(r.hotOut)+' °C，冷出口 '+f(r.coldOut)+' °C。'
+  message='<strong>总热导 '+neat(r.UA)+' kW/K，传热 '+f(r.power)+' kW。</strong> '+(p?'右端温差仅 '+f(r.hotOut-r.coldOut)+' K。':'左端差 '+f(data.hotIn-r.coldOut)+' K，右端差 '+f(r.hotOut-data.coldIn)+' K。')
+ }
+ else if(key==='diffusion'){
+  H=682;photo()
+  let n=i*25,pt=[points.p0[0],points.p0[1]+(points.p2[1]-points.p0[1])*n/100]
+  arrow(...points.in,...points.out,blue,5,13);txt(661,47,'载气扫过管口',25,blue,580)
+  arrow(272,259,272,122,teal,6,16)
+  lead('supply',[[93,319],[93,288]],teal);tag(98,265,143,'补液',teal,25)
+  lead('base',[[454,389]],red);tag(500,389,145,'供热',red,25)
+  line(306,pt[1],408,pt[1],ink,3,'5 4');dot(...pt,ink,6.4)
+  tag(153,181,177,'A 向上 ↑',teal,25)
+  for(let j of [0,1,2]){
+   let p=points['rim'+j],y=p[1]+9
+   txt(518,y,['液面','中点','膜顶'][j],25,ink,560,'start')
+   txt(781,y,'A 占 '+f(data.y[50*j]*100)+'%',26,teal,640,'end')
+  }
+  tag(602,342,316,'距液面 '+neat(n/10)+' mm',ink,25)
+  split(445)
+  txt(400,483,'选定截面的 B 通量 / [mmol/(m²·s)]',25,ink,620)
+  let u=f(1000*data.Badv[n],3)
+  arrow(126,516,126,601,blue,6,15);arrow(395,601,395,516,red,6,15)
+  txt(233,548,'扩散',25,blue);txt(233,596,'−'+u,30,blue,630)
+  txt(491,548,'整体搬运',25,red);txt(491,596,'+'+u,30,red,630)
+  txt(680,548,'总通量',25,teal);txt(680,596,'0',30,teal,650)
+  txt(400,655,'A 的总通量始终为 '+f(data.N*1000,3)+' mmol/(m²·s)',25,teal,650)
+  desc='在 '+neat(n/10)+' mm 处，A 的摩尔分数 '+f(data.y[n],5)+'。B 的扩散和整体搬运等值反向。'
+  message='<strong>A 的摩尔分数 '+f(data.y[n],5)+'。</strong> B 在扩散，但两股通量相加为零。'
+ }
+ else if(key==='layout'){
+  H=763
+  const z=data.design[(i%2?data.B:data.A)[0]-1],j=i>=2?0:3
+  photo(69,-5,651)
+  lead('sink',[[100,136]],blue,7);tag(104,116,155,'20 °C',blue,26)
+  tag(...points.c1,123,'0.6 W',red,24)
+  tag(...points.c5,123,'0.4 W',red,24)
+  tag(653,46,193, '方案 '+(i%2?'B':'A'),i%2?teal:red)
+  if(i%2)rect(584,39,14,14,teal);else dot(584,46,red,9)
+  txt(679,324,i>=2?'每块 1 格':'每块 8 × 8 格',23)
+  split(365)
+  for(let [x,e,n]of [[57,data.design[data.A[0]-1],'A'],[442,data.design[data.B[0]-1],'B']]){
+   for(let [r,row] of e.high.entries())for(let [c,v]of row.entries())rect(x+c*23,372+r*23,22,22,v?'#B3653D':'#f3f3ec','#38434d',0,1)
+   if(n==='A')dot(x+84,396,red,9);else rect(x+77,389,14,14,teal)
+   txt(x+196,404,n+'  峰值 '+f(e.peak[j])+' °C',25,n==='A'?red:teal,620)
+   add(tempBoard(e,i>=2,x,436,306))
+   txt(x+153,678,'平均 '+f(e.mean[j])+' °C',26,ink,620)
+  }
+  txt(124,728,'温度 / °C',24,ink);txt(222,728,'20',24,blue)
+  for(let j=0;j<80;j++)rect(252+j*3.12,707,4,23,boardTint(20+j/79*25))
+  txt(532,728,'45',24,red);txt(671,728,'黑圈标峰值',24,ink)
+  desc='方案 '+(i%2?'B':'A')+' 峰值温度 '+f(z.peak[j])+' °C，平均 '+f(z.mean[j])+' °C。'
+  message='<strong style="color:'+(i%2?teal:red)+'">'+(i%2?'B 峰值较低，合格。':'A 平均温度较低，但热点超温。')+'</strong> '+(i%2?'右下热源接入高导热通道。':'右下热源仍在低导热块里。')
+ }
+ /* TRANSPORT */
+ if(!desc)throw Error('未定义装置 '+key)
+ holder.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 '+H+'" role="img" aria-label="'+desc+'">'+src+top+'</svg>'+slimPanel(key,k,i,data,desc)
+ response.innerHTML=message
+ window.fitQuantities(response)
+ for(let [j,b] of bts.entries())if(j<buttons.length)b.setAttribute('aria-pressed',i===j)
+ panel.dataset.state=i
+ }
+ menu.innerHTML='<span class="adj">'+prompt+'</span>'
+ for(let [j,s] of [...buttons,'复原'].entries()){
+  const b=document.createElement('button')
+  b.type='button';b.textContent=s;menu.append(b);bts.push(b)
+  b.onclick=()=>{const reset=j>=buttons.length;draw(reset?start:j);panel.dispatchEvent(new CustomEvent('devicechange',{detail:{reset}}))}
+ }
+ draw(start)
+}
+document.querySelectorAll('[data-lab]').forEach(prepare)
+})()
+
+
+// 时间索引只跳转到指定帧，便于先独立观察。不会自动播放或请求外部资源。
+;(()=>{
+ const clips=Array.from(document.querySelectorAll('.clip'))
+ const jump=()=>{
+  const box=document.getElementById(location.hash.slice(1))
+  if(!box||!box.matches('.clip'))return
+  box.open=true;requestAnimationFrame(()=>box.scrollIntoView({block:'start'}))
+ }
+ for(let box of clips){
+  let v=box.querySelector('video'),t=box.querySelector('.transcript'),k=box.closest('.labunit').dataset.lab
+  v.muted=true
+  const layout=matchMedia('(max-width:829px)'),widePoster=v.getAttribute('poster')
+  let lastResume=null
+  function chooseMedia(){
+   const phone=layout.matches,src=phone?v.dataset.phone:v.dataset.wide
+   v.classList.toggle('portrait',phone)
+   if(v.getAttribute('src')===src)return
+   const pos=v.currentTime||0,playing=!v.paused
+   if(lastResume)v.removeEventListener('loadedmetadata',lastResume)
+   v.pause();v.poster=phone?v.dataset.poster:widePoster
+   v.setAttribute('src',src)
+   if(pos>0||playing){
+    lastResume=()=>{v.currentTime=pos;if(playing&&box.open)v.play().catch(()=>{})}
+    v.addEventListener('loadedmetadata',lastResume,{once:true});v.load()
+   }
+  }
+  chooseMedia()
+  layout.addEventListener('change',chooseMedia)
+  // 将播放条放在画面下方，读者暂停时能完整读到结论和单位。不能初始化时保留系统控件。
+  const frame=document.createElement('div'),bar=document.createElement('div')
+  frame.className='filmFrame';bar.className='playbar'
+  bar.innerHTML='<button type="button" class="toggle">播放</button><input type="range" min="0" step="0.1" value="0" aria-label="短片进度（秒）"><span class="clock"></span><button type="button" class="talk" aria-pressed="false">开启讲解</button><button type="button" class="full">全屏</button><label class="volume" hidden>讲解音量<input type="range" aria-label="讲解音量" min="0" max="100" step="1" value="100"></label>'
+  v.before(frame);frame.append(v,bar)
+  const play=bar.querySelector('.toggle'),slide=bar.querySelector('input'),watch=bar.querySelector('.clock'),full=bar.querySelector('.full')
+  const voice=bar.querySelector('.talk'),volume=bar.querySelector('.volume'),gain=volume.querySelector('input')
+  // iOS 等环境可能禁止网页设置单个媒体音量，仍可用静音切换和设备音量键。
+  let adjustable=false
+  try{v.volume=.8;adjustable=Math.abs(v.volume-.8)<.001}catch{}
+  function audioStatus(){
+   const enabled=!v.muted
+   voice.textContent=enabled?'关闭讲解':'开启讲解'
+   voice.setAttribute('aria-pressed',String(enabled))
+   volume.hidden=!enabled||!adjustable
+   gain.value=Math.round(v.volume*100)
+   gain.setAttribute('aria-valuetext',gain.value+'%')
+  }
+  voice.onclick=()=>{
+   if(v.muted&&v.volume===0&&adjustable)v.volume=.8
+   v.muted=!v.muted;audioStatus()
+  }
+  gain.oninput=()=>{if(adjustable)v.volume=+gain.value/100;audioStatus()}
+  v.addEventListener('volumechange',audioStatus)
+  v.addEventListener('loadedmetadata',audioStatus)
+  audioStatus()
+  const len=+box.querySelector('summary').textContent.match(/(\d+) 秒/)[1]
+  const hms=z=>Math.floor(z/60)+':'+String(Math.floor(z)%60).padStart(2,'0')
+  slide.max=len
+  const sync=()=>{
+   const label=v.ended?'重播':v.paused?'播放':'暂停'
+   if(play.textContent!==label)play.textContent=label
+   slide.value=Math.min(len,v.currentTime)
+   watch.textContent=hms(v.currentTime)+' / '+hms(len)
+   slide.setAttribute('aria-valuetext',watch.textContent)
+  }
+  const fallback=()=>{bar.hidden=true;v.controls=true}
+  const toggle=()=>{if(v.controls)return;if(v.paused)v.play().catch(e=>{if(e.name!=='AbortError')fallback()});else v.pause()}
+  const seek=time=>{
+   v.pause()
+   // 拖动时立即更新计时和读屏文字。实际解码完成后再按媒体时间对齐。
+   const applyTime=()=>{v.currentTime=time;sync()}
+   if(v.readyState)applyTime()
+   else{v.addEventListener('loadedmetadata',applyTime,{once:true});v.load()}
+  }
+  play.onclick=toggle;v.onclick=toggle
+  slide.oninput=()=>seek(+slide.value)
+  for(let event of ['play','pause','ended','timeupdate','loadedmetadata','seeked','emptied'])v.addEventListener(event,sync)
+  if(frame.requestFullscreen&&document.fullscreenEnabled){
+   full.onclick=()=>{let q=document.fullscreenElement?document.exitFullscreen():frame.requestFullscreen();if(q?.catch)q.catch(fallback)}
+   frame.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement===frame?'退出':'全屏'})
+  }else if(v.webkitEnterFullscreen){
+   full.onclick=()=>{try{v.webkitEnterFullscreen()}catch(_){fallback()}}
+  }else{full.hidden=true;bar.classList.add('noFull')}
+  sync();v.controls=false
+  let cues=labCaptions[k],buttons=Array.from(box.querySelectorAll('[data-seconds]'))
+  const update=()=>{
+   let row=cues[0],active=buttons[0]
+   for(let q of cues)if(v.currentTime+.001>=q[0])row=q
+   for(let b of buttons)if(v.currentTime+.001>=Number(b.dataset.seconds))active=b
+   if(t.textContent!==row[1])t.textContent=row[1]
+   window.fitQuantities(t)
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(active===b)))
+  }
+  for(let event of ['timeupdate','seeked','loadedmetadata'])v.addEventListener(event,update)
+  update()
+  box.addEventListener('toggle',()=>{if(!box.open)v.pause()})
+  v.addEventListener('play',()=>{for(let el of clips)if(el!==box)el.querySelector('video').pause()})
+  for(let b of box.querySelectorAll('[data-seconds]')){
+   b.onclick=()=>{
+    seek(+b.dataset.seconds)
+   }
+  }
+ }
+ addEventListener('hashchange',jump)
+ if(location.hash.startsWith('#play-'))jump()
+ document.querySelectorAll('.labvideo').forEach(a=>a.addEventListener('click',()=>{document.getElementById(a.hash.slice(1)).open=true}))
+ const open=panel=>{
+  let dlg=document.createElement('dialog');dlg.className='labzoom'
+  const name=panel.querySelector('.labpaper').dataset.title
+  dlg.setAttribute('aria-label',name)
+  dlg.innerHTML='<div><strong>'+name+'</strong><button type="button">关闭大图</button></div><div class="zoomcontent"></div><p class="zoomnote">可左右滑动查看细节。工况与打开时一致。</p>'
+  dlg.querySelector('.zoomcontent').append(panel.querySelector('svg').cloneNode(true))
+  dlg.querySelector('button').onclick=()=>dlg.close()
+  dlg.addEventListener('close',()=>dlg.remove(),{once:true})
+  document.body.append(dlg);dlg.showModal()
+ }
+ for(let panel of document.querySelectorAll('.labunit')){
+  let button=document.createElement('button');button.className='web enlarge';button.type='button';button.textContent='放大图解'
+  button.onclick=()=>open(panel);panel.querySelector('.labbase').insertBefore(button,panel.querySelector('.labbase a'))
+  panel.querySelector('.apparatus').onclick=()=>open(panel)
+ }
+})()
+
+// §10.3 在同一根竖线上读两种温度。只读取本机 MATLAB 逐截面的解。
+// §12.2 先交换材料，再查该排法 384 个格心的计算结果。热源与设计材料独立。
+;(()=>{
+ const [,points,data]=apparatus
+ const fmt=x=>Number(x).toFixed(2)
+ const colors={hot:'#a53816',cold:'#155e92'}
+ function sensor(panel){
+  const d=data.exchanger,top=panel.querySelector('.apparatus')
+  const box=document.createElement('details')
+  box.className='web explore sampleLine';box.id='read-hx'
+  box.innerHTML='<summary>同一截面的两侧温度</summary>'+
+   '<div class="station"><label for="hx-distance">沿热流体方向</label><strong></strong></div>'+
+   '<input id="hx-distance" type="range" min="0" step="1" max="100" value="50">'+
+   '<div class="thermopair" aria-live="polite" aria-atomic="true"></div>'+
+   '<div class="sensorNote">竖线连接同一截面的两侧混合温度。</div>'
+  top.after(box)
+  const ctrl=box.querySelector('input'),name=box.querySelector('strong'),out=box.querySelector('.thermopair')
+  const line=(svg,j,a,b)=>{
+   const slim=!!svg.closest('.slim')
+   const x=slim?121+614*d.s[j]:104+610*d.s[j]
+   const y=t=>slim?738-2.77*(t-20):636-1.91*(t-20)
+   // 顺流末端两侧温差很小，此处保留原比例，端点短横线代替重叠的大圆点。
+   const size=slim?5.6:3.1,Y1=y(a),Y2=y(b)
+   let g=svg.querySelector('.hxCursor')
+   if(!g){
+    g=document.createElementNS('http://www.w3.org/2000/svg','g')
+    g.setAttribute('class','hxCursor');g.setAttribute('aria-hidden','true');svg.append(g)
+   }
+   g.dataset.index=j
+   const w=slim?17:10,thin=Math.min(size,(Y2-Y1)*.58)
+   g.innerHTML='<path stroke="#122b31" stroke-width="'+size+'" stroke-dasharray="6 4" opacity=".6" d="M'+x+' '+y(100)+' V'+y(20)+'"/>'+
+    '<path stroke="#102c34" stroke-width="'+size+'" d="M'+x+' '+Y1+' V'+Y2+'"/>'+
+    [[Y1,colors.hot],[Y2,colors.cold]].map(([v,c])=>'<path stroke="'+c+'" stroke-width="'+thin+'" d="M'+(x-w)+' '+v+' h'+(2*w)+'"/>').join('')
+   // 冷侧两支管轴线之间按等周长换热段示意。正交相机下用相同面积比例，
+   // 在 Blender 的两对投影锚点间插值。圆点只标明所读截面与流体一侧。
+   const pt=points.exchanger,left=pt['turn-1'],right=pt.turn1
+   const s=d.s[j],cx=left[0]+s*(right[0]-left[0])
+   const cy=left[1]+s*(right[1]-left[1])-(slim?0:12)
+   const hy=pt.tube[1]+cy-(left[1]+right[1])/2
+   const r=slim?11:8,t=slim?5:4
+   g.innerHTML+='<path d="M'+cx+' '+(cy-17)+' V'+(hy+19)+'" stroke="white" stroke-width="'+(t+5)+'"/>'+
+    '<path d="M'+cx+' '+(cy-17)+' V'+(hy+19)+'" stroke="#123b40" stroke-width="'+t+'"/>'+
+    [[cy,colors.cold],[hy,colors.hot]].map(([v,c])=>'<circle cx="'+cx+'" cy="'+v+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="3.2"/>').join('')
+  }
+  function show(){
+   const j=+ctrl.value,r=d.run[+panel.dataset.state],h=r.hot[j],c=r.cold[j]
+   name.textContent=(j===0?'热入口端':j===100?'热出口端':'累计面积')+' '+j+'%'
+   const split=j===0||j===100,side=j===0?'入口':'出口'
+   const vals=[[split?'热'+side:'热侧',fmt(h)+' °C'],[split?'冷'+(r.sign===1?side:(j===0?'出口':'入口')):'冷侧',fmt(c)+' °C'],['当地温差',fmt(h-c)+' K']]
+   out.innerHTML=vals.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')
+   ctrl.setAttribute('aria-valuetext',j+'%，'+vals.map(p=>p.join(' ')).join('，'))
+   for(const svg of top.querySelectorAll('svg')){
+    if(box.open)line(svg,j,h,c)
+    else svg.querySelector('.hxCursor')?.remove()
+   }
+  }
+  box.ontoggle=show;ctrl.oninput=show
+  panel.addEventListener('devicechange',e=>{if(e.detail.reset)ctrl.value='50';show()})
+  show()
+ }
+ function place(panel){
+  const d=data.layout,ix=d.n.indexOf(8),designs=new Map(d.design.map(e=>[e.name,e]))
+  const A=d.design[d.A[ix]-1],B=d.design[d.B[ix]-1],power=d.power.flat()
+  const location=['左上','上中','右上','左下','下中','右下']
+  const box=document.createElement('details')
+  box.id='swap-layout';box.className='web explore placeBoard'
+  box.innerHTML='<summary>散热板的材料换位实验</summary>'+
+   '<div class="boardIntro">左端恒温 20 °C，其余面绝热。保持两处热源，让峰值不超过 40 °C。</div>'+
+   '<div class="swapHint" role="status"></div>'+
+   '<div class="boardPair"><div><div class="boardLabel">材料与固定发热功率</div><div class="boardCells"></div></div>'+
+   '<div><div class="boardLabel">各块最高温度 / °C</div><div class="boardMax"></div></div></div>'+
+   '<div class="swapResult" role="status" aria-atomic="true"></div>'+
+   '<div class="swapActions"><button type="button">撤回</button><button type="button">复原</button><span></span></div>'+
+   '<div class="boardNote"><span>1 高导热，0 低导热。粗框标峰值。</span><span>每块 <span class="measureword">8 × 8 格</span>，<span class="measureword">MATLAB 模拟。</span></span></div>'
+  panel.querySelector('.trylab').after(box)
+  const cells=box.querySelector('.boardCells'),meters=box.querySelector('.boardMax'),hint=box.querySelector('.swapHint'),out=box.querySelector('.swapResult')
+  const [undo,reset]=box.querySelectorAll('.swapActions button'),count=box.querySelector('.swapActions span')
+  let now=A,stack=[],chosen=-1,visited=new Set()
+  const keys=[],read=[]
+  for(let i=0;i<6;i++){
+   let b=document.createElement('button'),val=document.createElement('span')
+   b.type='button';b.dataset.cell=i;b.onclick=()=>pick(i)
+   cells.append(b);meters.append(val);keys.push(b);read.push(val)
+  }
+  function selection(){
+   keys.forEach((b,i)=>b.setAttribute('aria-pressed',chosen===i?'true':'false'))
+   hint.textContent=chosen<0?'依次点一块高导热和一块低导热材料。':'已选'+location[chosen]+'，再点一块'+(now.high.flat()[chosen]?'低':'高')+'导热材料。'
+  }
+  function redraw(){
+   visited.add(now.name);box.dataset.pattern=now.name
+   const code=now===A?'<strong class="choiceA">● A</strong> ':now===B?'<strong class="choiceB">■ B</strong> ':''
+   const hi=now.high.flat(),peak=now.peak[ix],mean=now.mean[ix]
+   for(let i=0;i<6;i++){
+    const a=Math.floor(i/3)*8,b=i%3*8
+    const maximum=Math.max(...now.temp.slice(a,a+8).flatMap(row=>row.slice(b,b+8)))
+    let mat=hi[i]?'高导热':'低导热',source=power[i]?power[i].toFixed(2)+' W':'0 W'
+    keys[i].innerHTML=mat+'<span>'+source+'</span>'
+    keys[i].className=hi[i]?'goodK':'poorK'
+    keys[i].setAttribute('aria-label',location[i]+'，'+mat+'，发热 '+source+'，最高温 '+fmt(maximum)+' °C')
+    read[i].textContent=fmt(maximum);read[i].className=Math.abs(maximum-peak)<1e-7?'hotCell':''
+   }
+   out.innerHTML='<div>'+code+'<strong>'+now.name+'</strong>　'+(peak>40?'超温':'合格')+'</div>'+
+    '<span>平均 '+fmt(mean)+' °C</span><span>峰值 '+fmt(peak)+' °C</span>'
+   count.textContent='已试 '+visited.size+' / '+designs.size+' 种'
+   undo.disabled=!stack.length&&chosen<0
+   selection()
+  }
+  function pick(i){
+   if(chosen===i){chosen=-1;selection();undo.disabled=!stack.length;return}
+   if(chosen<0||now.high.flat()[chosen]===now.high.flat()[i]){
+    chosen=i;selection();undo.disabled=false;return
+   }
+   let m=now.high.flat();[m[chosen],m[i]]=[m[i],m[chosen]]
+   const next=designs.get(m.slice(0,3).join('')+'/'+m.slice(3).join(''))
+   if(!next)throw Error('缺少散热板排法')
+   stack.push(now);now=next;chosen=-1;redraw()
+  }
+  undo.onclick=()=>{if(chosen<0&&stack.length)now=stack.pop();chosen=-1;redraw()}
+  reset.onclick=()=>{now=A;chosen=-1;stack=[];visited.clear();redraw()}
+  redraw()
+ }
+ const hx=document.getElementById('lab-exchanger'),plate=document.getElementById('lab-layout')
+ if(hx)sensor(hx)
+ if(plate)place(plate)
+ function move(){
+  if(!['#read-hx','#swap-layout'].includes(location.hash))return
+  const el=document.getElementById(location.hash.slice(1))
+  if(!el)return
+  el.open=true
+  requestAnimationFrame(()=>{el.scrollIntoView({block:el.id==='read-hx'?'center':'start',behavior:'instant'})})
+ }
+ window.addEventListener('hashchange',move);window.addEventListener('load',move)
+})()
+
+</script><script>// 各表保留一份数据。窄屏按记录重排，查值表按列对拼合。
+;(()=>{
+ // 仅在电子版建议断行，目录、检索结果与正文的标题文字仍共用原来的数据。
+ const parts=new Map((["物理量、量纲/与国际单位制", "板内温度的/偏导数/与局部变化率", "定积分/与曲线下的/有向面积", "梯度、方向导数/与法向通量", "系统、控制体/与能量通道", "量热杯的储能、/显热与热容", "静压力、压差/与流体功率", "体积流量、/质量流量/与平均速度", "黏度、雷诺数/与流态判别", "指数函数、/自然对数/与比例衰减", "一阶常微分方程/与时间常数", "二阶线性方程/与两个边界条件", "热能传递的/三种基本方式", "传热过程/和总传热系数", "工程热力学、/传热学/与能量守恒", "连续介质假设、/特征尺度/与局部热平衡", "热传导/与傅里叶导热定律", "热对流、/对流传热/与牛顿冷却公式", "热辐射、辐射力/与净辐射换热", "对流与辐射的/并联/及表面热平衡", "平壁传热过程/与四个测温点", "平壁传热方程/与三段温降", "串联热阻、/面积热阻/与总传热系数", "热阻网络的/测温端点选择", "多层平壁/与保温层的影响", "温度控制、/热阻预算/与环境边界", "理论分析、/实验研究/与数值模拟", "参数辨识、/对照试验/与模型检验", "控制体选择/与已知条件辨识", "绝热封闭系统/与定容内能变化", "非绝热房间的/散热模型/与结果校核", "短时能量估算/与假设的适用范围", "测量误差限/与合成标准不确定度", "导热基本定律/——傅里叶导热定律", "物体的导热机理/与导热系数", "温度场、等温面/与温度梯度", "傅里叶导热定律/的矢量形式/与法向热流", "各向异性、/变导热系数/与定律的适用条件", "微元能量守恒/与导热微分方程", "常物性方程、/热扩散率/及典型简化", "圆柱坐标、/球坐标/与径向导热", "定解条件、/初始条件/与三类边界条件", "交界面连续条件/与纯热流边界的相容性", "非傅里叶导热、/热流弛豫/与纳米尺度效应", "一维稳态导热的/积分式/与单层平壁", "变导热系数、/变截面/与平均导热系数", "多层平壁、/界面温度/与物性迭代", "接触热阻、/并联热路/与复合墙近似", "圆筒壁、球壳/与随半径变化的面积", "多层管壁、/接触温降/与总传热系数的/面积基准", "临界热绝缘半径、/临界直径/与等散热厚度", "等截面直肋的/几何参数与散热功率", "直肋温度通解/与绝热肋端", "对流肋端、/定温肋端/与无限长肋", "肋效率、肋效能/及肋面总效率", "散热器尺寸、/端部修正/与最小重量肋片", "均匀内热源/与对称发热平板", "非对称边界/与最高温度位置", "均匀发热圆柱、/球体/与温度上限", "二维稳态导热的/数学模型/与解法选择", "分离常数、/特征值/与边界条件", "单一正弦边界的/温度场与读图", "一般顶边温度/与傅里叶正弦级数", "导热形状因子/与埋管散热", "非稳态导热/的基本概念", "半无限大物体的/非稳态导热", "非稳态导热、/储能与周期性过程", "平板冷却的/热扩散时间、/傅里叶数与毕渥数", "非正规状况、/正规状况/与模型选择", "集中参数法的/物理假设/与适用判据", "瞬态能量方程、/时间常数/与温度响应", "温度传感器/动态误差/与模型推广", "平板的/无量纲温度场/与对流边界", "分离变量法/与平板特征方程", "特征根求法、/正交性/与初始系数", "首项近似的误差/与物理边界", "圆柱与球的/径向特征函数", "体积平均温度、/剩余显热/与放热量", "特征根表、/线算图/与一维计算实例", "恒壁温、单面绝热/与反求时间", "半无限体模型、/相似变量/与热渗透深度", "第一类边界的/误差函数解", "误差函数查表、/插值与模型时限", "恒壁温下的/表面热流/与累计热量", "两半无限体/理想接触/与热渗透率", "导热系数的/非稳态测量/与参数辨识", "线性导热方程的/乘积解法/与成立条件", "有限圆柱的/径向解与轴向解", "体积平均的乘积/与累计换热量", "不等尺度的/计算次序/与截断选择", "导热问题的/数值解法", "发热棒的/连续温度场/与离散节点", "控制方程、/离散方程/与数值求解步骤", "无热源与有热源/的解析参照", "控制容积法/与节点热平衡", "二维内节点/与非均匀网格", "两种材料交界面/与接触热阻", "极坐标网格、/环扇形控制体/与轴线节点", "平直边界节点/与三类热边界", "平面边界、/凸角与凹角的控制体", "不规则区域的/阶梯形逼近/与法向通量", "三对角方程组/与逐行消元", "雅可比迭代/与高斯–赛德尔迭代", "迭代收敛判据/与局部能量残差", "时间层、空间节点/与储能项", "显式格式/与发热棒的两步计算", "隐式格式、/加权格式/与联立求解", "非稳态边界节点/与二维时间推进", "显式格式的/非负权/与误差放大", "多维网格/与边界节点的步长限制", "全隐式稳定性/与时间离散误差", "迭代收敛、/离散收敛/与误差来源", "解析基准、/网格加密与外推", "对流冷却平板的/独立数值校核", "工程软件的输入、/求解与输出核验", "环肋的径向离散/与端部控制体", "环肋效率、/网格敏感性/与解析校验", "非线性边界、/几何细节/与程序验证", "数字孪生的/状态更新/与独立工况检验", "物理量、量纲/与单位换算", "导数、偏导数/与定积分", "壁面无滑移条件/与对流传热的微观机理", "局部表面传热系数、/主体温度/与法向温度梯度", "管内流体的/混合平均温度/与焓流量", "平均表面传热系数、/总换热量/与对流传热分类", "欧拉描述、/拉格朗日描述/与随体导数", "动量守恒、/压力梯度/与黏性扩散", "能量方程、/温度扩散/和体积热源", "入口、出口、/壁面和对称面的/定解条件", "等温平板的/速度边界层/与热边界层", "薄层尺度估算/与边界层方程", "外流压力梯度、/边界层分离与转捩", "雷诺数、普朗特数/与两种边界层的相对厚度", "等温平板的/相似变量与流函数", "布拉休斯方程/与温度相似方程的/数值求解", "壁面温度梯度/与局部努塞尔数", "整板平均努塞尔数/与分段换热量", "动量积分法/与试探速度剖面", "雷诺类比/与契尔顿–柯尔本类比", "层流与湍流/分段积分/及转捩修正", "几何相似、/物理相似/与单值性条件", "白金汉 Π 定理/与量纲矩阵的秩", "格拉晓夫数、/瑞利数/与混合对流", "相似准则的/适用范围/与相似解的检验", "模型试验的速度、/换热系数/与功率换算", "实验热平衡、/定性温度/与误差传播", "多参数幂律关联式/的拟合与可辨识性", "关联式偏差、/适用区间/与外推风险", "流通面积、/润湿周长/与传热面积", "流动入口段、/热入口段/与充分发展条件", "均匀热流/与均匀壁温下的/沿程热平衡", "充分发展/圆管层流的努塞尔数", "层流入口段/与齐德–泰特关联式", "光滑圆管湍流的/迪图斯–贝尔特/与格尼林斯基关联式", "变物性、/低普朗特数/与通道几何修正", "横掠单圆管的/分离、尾流/与周向平均换热", "顺排与叉排管束的/最小流通截面", "横掠光管束的/排数、排列/和物性修正", "定性温度的插值/与未知壁温的迭代", "外掠非圆截面柱体/与单球", "整体平直肋片管束/与球形颗粒填充床", "自由射流、/滞止区/与壁面射流", "单圆喷嘴/正冲平板的/圆盘平均关联式", "狭缝喷嘴/正冲平板的/条带平均关联式", "多喷嘴相互干扰/与冷却均匀性", "浮力边界层/与自然对流的特征数", "等温竖壁、/水平圆柱与球体/的大空间自然对流", "水平表面朝向、/稳定性/与面积周长比", "均匀热流密度/与修正格拉晓夫数", "有限空间空气夹层、/导热极限/与辐射并联", "混合对流的判别/与适用限制", "微细通道的/表面积体积比/与克努森数", "单通道/与并联通道的/压降和水力功率", "微通道中的壁导热、/相对粗糙度/与实验诊断", "纳米流体有效物性/与等泵功比较", "强化单相传热的/结构与作用机理", "速度场、/温度梯度场/与场协同", "达西阻力系数、/等流量、等压降/与等泵功", "综合性能评价指标/与工作点复算", "设备能量平衡/与强化方案的工程判据", "膜状凝结分析解/及计算关联式", "热管的工作原理/与传热极限", "相变潜热、/饱和温度与露点", "润湿性、接触角/与液滴曲率压差", "膜状凝结/与珠状凝结的传热路径", "等温竖壁的/液膜厚度与热流密度", "液膜动量方程、/界面剪切条件/与速度剖面", "微元能量平衡、/膜厚和平均表面传热系数", "凝结量、/液膜雷诺数/与流态检验", "斜壁、/单根水平圆管/与球面膜状凝结", "波动膜、湍流膜/及流态复核", "不凝性气体的/扩散阻力/与界面温度", "水平管束的/凝液淹没/与竖向排数", "蒸气剪切、过热/与凝液过冷", "管内两相流型/与凝结强化措施", "蒸发、沸腾/及液体过冷度", "自然对流、核态、/过渡与膜态沸腾", "恒壁温控制、/恒热流控制/与稳定性", "汽泡的压力平衡/与成核过热度", "大容器饱和沸腾的/热流测定/与模型选择", "罗森诺/核态沸腾关联式/及水与铜的示例", "制冷工质的/库珀关联式/及单位约定", "大水平面/临界热流密度/及其使用边界", "水平圆管膜态沸腾/与热辐射耦合", "汽化核心、润湿性/与强化表面", "过冷度、液位、/压力、重力/与管束干扰", "管内流动沸腾、/质量含汽率/与蒸干", "热管的相变循环/与重力回流", "吸液芯的/毛细压差/与最大回液高度", "热管内外热阻/及热端温度计算", "传热极限、/材料相容性/与应用选择", "固液相界面/与斯特藩能量条件", "一维平壁凝固的/准稳态近似", "一相斯特藩问题/的相似解", "相似解的特征参数/与熔化前沿", "黑体热辐射/的基本定律", "热辐射的产生、/传播与波长", "投入辐射、吸收比、/反射比和透射比", "不透明表面的/有效辐射与净辐射", "小孔黑体/与腔内多次反射", "黑体光谱辐射力/与普朗克定律", "维恩位移定律/与波长谱峰", "斯忒藩–玻耳兹曼定律/与全谱积分", "黑体辐射函数、/查表插值/与带通发射", "立体角与发射面、/接收面的投影", "兰贝特余弦定律/与半球积分", "半球总发射率、/光谱发射率/和定向发射率", "光谱加权/与温度对总发射率的影响", "材料表面状态、/透明性/与红外测温", "气体的光谱选择性/与容积辐射", "比尔定律、/光学厚度/与等温气层的出射强度", "分压程长积/与平均射线程长", "混合气体/谱带重叠/与分段计算", "水蒸气与二氧化碳/的工程发射率计算/（选读）", "气体吸收比的/温度基准与核对", "黑体空腔中的/热平衡/与基尔霍夫定律", "光谱吸收比、/总吸收比/与发射率的加权", "灰体、漫射体/与选择性表面", "太阳辐照度、/投影面积/与地球能量平衡", "地面直射、/天空散射/与反射辐射", "天空有效温度、/大气窗口/与表面能量平衡", "选择性涂层、/低辐射玻璃/与温室效应", "角系数的定义、/投影与可见性", "互易性、完整性/与可加性", "正对平行矩形的/有限面计算", "封闭腔模型/与表面辐射收支", "表面辐射热阻/与空间辐射热阻", "两表面封闭系统的/串联关系", "低辐射玻璃/与大包壳近似", "多表面系统的/辐射节点方程", "漫灰三面腔的/串并联化简", "遮热屏的/辐射平衡/与热流密度", "多层屏/与辐射传热的强化和削弱", "炉膛辐射/热流密度的反演", "热电偶的/辐射误差与遮罩", "非线性热平衡/与辐射传热系数", "总热导、/总传热系数/与面积基准", "混合式、蓄热式/与间壁式换热器", "管壳式、板式/和紧凑式结构", "紧凑度、/流通面积与流速", "套管换热器的/顺流、逆流与端温差", "热容量流率/与对数平均温差", "多程换热器的/平均温差修正", "换热器效能/与传热单元数", "等热容量流率/与恒温相变", "逆流换热器的/设计与回算", "热阻分离/与威尔逊作图法", "质扩散与斐克定律/（菲克定律）", "质量浓度、/摩尔浓度与分压", "平均速度、/总通量和扩散通量", "斐克定律/与一维组分守恒", "蒸发管内的/停滞气膜/与斯特藩流", "表面传质系数/和推动力基准", "舍伍德数、/施密特数/与刘易斯关系", "干湿球测湿/与界面热质平衡", "反应级数、/计量关系/与边界反应", "一阶体反应的/浓度分布/与蒂勒模数", "外膜传质/与反应层的串联", "极值条件、/熵产与㶲损失", "流动与温度梯度/的场协同", "散热板的/材料分布/与峰值温度", "线性回归、/基准模型/与外推误差", "物理信息神经网络/与边界残差", "分层材料的/有效导热系数", "导热张量、/等温线/与热流方向", "热斗篷的/径向与周向导热", "同一块板的/空间温差与探头温升", "电热器的功率曲线/与累计输入能量", "电热杯的/两种控制体与边界能量", "恒温平板的/稳态导热与热平衡", "平板温度梯度/与导热方向", "受热气流的/近壁温度分布", "灰表面的发射、/吸收与净辐射", "同一壁面的/对流与净辐射支路", "墙体四个测温位置/与三段热阻", "室外换热强度/与墙体温降分配", "多层墙的分界面/与温度梯度", "风扇工作时/房间的电功输入和散热", "等温线、温度梯度/与热流密度矢量", "导热微元的/边界热流与内部发热", "圆管的径向热流密度/与传热面积", "平壁的外法线方向/与三类边界条件", "复合墙的热桥/与串并联近似", "平壁、圆筒和球壳/的温度分布", "包层外半径、/最大散热与裸线基准", "直肋微元的/导热截面和侧面散热", "绝热端直肋的/轴向温度分布", "肋根占地、/裸底面积与总散热功率", "对称发热板的/温度峰值和热流方向", "两面温度不等时/发热板的最高温度", "顶边正弦加热的/方板温度场", "地表恒温时/埋管的二维导热路径", "恒功率加热/平板的储能", "热板表面与板心/降至 70 °C 的时间", "热板冷却三个时刻/的内部温度分布", "水中金属球的/冷却曲线与目标温度", "平板冷却初期的/首项偏差与多项解", "平板、圆柱和球的/外层体积份额", "平板中心至壁面的/剩余温差比", "平板冷却线算图/ · 中心温度比", "平板冷却线算图/ · 位置温度比", "平板冷却线算图/ · 累计放热比例", "表面突然升温后/固体内的温度分布", "两个半无限体/的接触温度", "有限圆柱的/轴向与径向冷却", "发热棒的/五个节点与控制体边界", "发热棒末端半格/的产热补偿", "二维板内节点的/四邻与热源", "双材料界面的/接触温降", "平边、凸角/与凹角的控制体", "斜壁的真实长度/与阶梯边界长度", "发热棒中点/稳态温度的迭代收敛", "显式和隐式格式/的时空节点", "两端恒温棒的/显式一步温度", "交替温度误差/的衰减与放大", "网格加密/对棒中心温度误差的影响", "流体外掠平板的/速度边界层", "管内流动截面/与管壁换热面积", "膜状与珠状凝结的/覆盖范围及热流方向", "饱和池沸腾曲线/与临界热流密度", "热管内的汽液循环/和两端的热流密度", "选择性表面/吸收与发射的谱带权重", "同心球表面的/射线与角系数", "两灰表面间的/辐射热阻网络", "顺流与逆流/换热器的两侧流体温度", "平板内/扩散与反应的浓度分布", "分层材料/沿层与跨层的等效导热率", "直肋位置坐标、/距端距离和斜率符号", "芯片恒功率/散热的温度预算", "两点辨识换热系数/与第三点检验", "风扇运行时/室温对散热条件的响应", "恒温水浴/与温度探头的阶跃响应", "同一块热板/三种温度降至 70 °C 的时间", "棒内均匀发热前后/的轴向导热功率", "热板冷却过程的/累计散热与剩余显热", "极坐标网格的/内外弧面与径向直面", "短圆柱冷却 /200 s 后的轴向剖面温度", "轴线节点的/控制体半径与测温距离", "近壁空气温度剖面/与壁面切线", "管内截面焓流量/与混合杯温度", "固定测点温度/与流体团随体温升", "对称受热通道的/流动与热边界", "等温平板/两种边界层的沿程发展", "逆压梯度下/近壁速度分布与分离", "不同普朗特数的/层流温度相似解", "等温板分段供热/与累计功率比例", "热竖板浮升流/与外加气流的相对方向", "强制对流缩尺模型/的速度与面积换算", "双因素试验的/参数识别与留出核对", "圆管流动/与热入口长度的分离", "定壁温与均热流/管内温度的沿程变化", "同心环形通道的/湿周与受热周长", "外掠单圆管的/迎风滞止点与尾流", "叉排管束的/横向净宽与斜向净宽", "方柱绕流的/迎风方向和特征宽度", "单圆喷嘴射流的/滞止区和贴壁扩展", "圆喷嘴覆盖半径/与累计散热功率", "长狭缝射流的/喷口宽度和统计条带", "热竖板自然对流的/速度与温度剖面", "等温水平板/两种朝向的自然对流", "封闭空气层的朝向、/浮力稳定性与环流", "多孔表面的/汽核与涂层温降", "常规与稀薄气体/壁面速度边界", "等总流量并联圆管/的压降与泵功", "流体速度/与温度梯度的点积", "强化结构在/三种动力约束下的换热系数", "重力液膜的/微元质量平衡及速度分布", "冷凝板局部热流密度/与累计放热功率", "重力凝结时的/特征尺度与排液路径", "不凝性气体/对界面水蒸气分压的影响", "水平管束的/竖向落液与分段排液", "加热面上的/液体接触与汽膜覆盖", "热流控制/与壁温控制的平衡点", "核态沸腾的/热流密度与壁面过热度", "冷管凝结液膜/与热管壁沸腾汽膜", "竖直受热管中的/环状流和蒸干", "吸液芯的回液压差/与不利高差", "外部换热/和热管内部的温降分配", "固液相界面的/局部能量平衡", "平面冰层的/导热阻力与凝固时间", "一相熔化的/温度剖面与界面移动", "半透明薄膜的/入射辐射分配", "不透明板的/有效辐射与净热流", "镜面反射/与漫反射的方向分布", "小孔空腔的/多次反射与吸收", "300 K 黑体/的波长谱与窗口波段积分", "带内辐射力/与带内份额的温度比较", "两小面传递辐射的/投影与立体角", "兰贝特漫射/与半球投影积分", "两波段表面的/光谱发射率与总发射率", "法向发射率/与半球发射率的投影权重", "恒温试片的/宽带辐射测温与背景反射", "气室透射试验/与典型红外吸收谱带", "等温气层的/出射强度与光程", "立方气室的/直射光程与等效射线程长", "同温黑体腔内的/表面辐射收支", "行星截光面积/与全球平均能量收支", "倾斜入射的/直射投影与天空散射", "晴夜车顶的/长波辐射与对流热流", "低辐射镀膜的/波段选择与空气夹层", "角系数的/投影与可见性", "平行条带的交叉线/与有限板的端部逸出", "漫灰表面的发射、/反射与净辐射", "三面封闭槽/与重辐射节点", "灰气层的/直达与发射分量", "热电偶的/对流供热与辐射损失", "光管传热面积/和流通面积", "间壁式与蓄热式/的热传递路径", "一壳程两管程/换热器的分程与折返", "管程数与/并联流通面积", "同一套管/顺流与逆流的轴向温度分布", "换热器的/设计计算与校核计算", "威尔逊图的/热阻分离与独立读数", "保温管段的/主体散热与支架热桥", "气膜内的/摩尔分数与中点读数", "干湿球温度计/与蒸发供热", "边界反应与体反应/的供料通量", "外膜与反应层的/连续浓度分布", "平壁的热功率/与火积收支", "六格散热板/与冷壁节点热路", "温升的/最小二乘拟合与外推", "各向异性材料的/等温线与热流偏角", "理想热斗篷/中的热流线变换", "竖壁膜状凝结的/膜厚与局部热流密度", "横掠管束的/最小流通截面与流速", "二维散热板的/材料分布与热点", "套管换热器的/顺流与逆流", "黑体的光谱辐射力/与波段积分", "恒液位蒸发管的/浓度与通量", "遮热屏/对平板间净辐射的影响", "电加热量热杯的/能量平衡", "温度的/空间变化率与时间变化率", "平板的/非稳态冷却", "均匀内热源/与五节点温度场", "正弦温度边界下的/二维稳态导热", "环肋的/径向温度场与散热", "圆柱绝热层/与临界半径", "直肋散热/与基板总功率", "对流与净辐射的/并联换热", "相同初温下的/接触传热", "平壁传热的/四个测温点", "两平板间的/等温灰气层", "主导热阻/与强化措施", "二阶导数/与温度曲率", "分子扩散/与克努森扩散", "单元中心的/热平衡方程", "参与性介质/与黑体包壳", "双曲函数/与三角函数解", "圆管壁/和两侧污垢热阻", "坐标变换/与导热方程", "天空辐射制冷/与净冷量", "定向发射率/与半球平均", "尺寸、形状/与拓扑优化", "强化传热/与削弱传热", "散度/与微元热量收支", "有效数字、/单位与舍入", "标准、规范/与试验记录", "污垢热阻/与性能衰减", "泰勒展开/与有限差分", "液滴接触角/与润湿性", "温度、热量/与传热速率", "温度场、/稳态与热平衡", "温标、温差/和单位倍率", "火积的定义/与导热耗散", "热负荷/与压降约束", "监督学习/与数据划分", "相变储热量/与加热时间", "神经网络/与泛化检验", "第三类边界的/对流解", "第二类边界的/恒热流解", "累计换热量/与储能校核", "肋壁传热/和总表面效率", "能量、功率/与累计输入", "薄桥受热/与中心温差", "设计尺度/与网格收敛", "设计计算/与校核计算", "质量守恒/与连续性方程", "重辐射面/与三面封闭腔", "长槽截面的/交叉线法", "降膜蒸发/与供液均匀性", "隔热、保温效率/与热桥", "顺流与逆流/的效能关系", "传热学的/数学与物理基础", "控制体/与能量守恒", "流体流动/与雷诺数", "常微分方程、/指数响应/与双曲函数", "导热、对流、/辐射与传热过程", "传热学的研究内容", "强化传热、/削弱传热/与温度控制", "理论分析、/实验与数值模拟*", "控制体选择/与能量平衡计算", "有效数字、/测量误差与标准", "导热基本定律/与稳态导热计算", "导热微分方程/与定解条件", "平壁、圆筒壁/与球壳的/一维稳态导热", "肋片导热/与肋效率", "内热源作用下的/一维稳态导热", "多维稳态导热的/分离变量法/与形状因子", "非稳态导热/与冷却时间计算", "集中参数法/与时间常数", "平板、长圆柱/与球的/一维非稳态导热", "多维非稳态导热/的乘积解", "温度场的离散/与数值求解步骤", "内节点的/有限体积法/与有限差分法", "边界节点离散/与方程组求解", "非稳态导热的/显式与隐式格式", "稳定性、收敛性/与计算误差*", "环肋数值计算、/程序验证/与数字孪生", "对流传热的/边界层理论/与相似原理", "表面传热系数/与流体平均温度", "对流传热的/质量、动量/与能量方程", "速度边界层/与热边界层", "外掠平板的/层流换热/与雷诺类比", "相似原理/与量纲分析", "缩尺模型试验/与换热关联式拟合", "单相强制对流/与自然对流/的实验关联式", "管内强制对流/与入口段换热", "横掠单管、/管束及填充床换热", "射流冲击换热/与滞止点", "大空间/与有限空间的/自然对流", "微通道流动/与纳米流体换热*", "单相对流强化/与等泵功评价", "凝结与沸腾传热、/热管及固液相变", "膜状凝结/与珠状凝结", "膜状凝结的/影响因素与强化", "沸腾曲线/与临界热流密度", "大容器沸腾/传热关联式", "沸腾强化、/流动沸腾与蒸干", "凝固、熔化/与相变储热*", "热辐射定律/与物体的辐射特性", "热辐射基本概念/与辐射收支", "固体和液体的/发射率与红外测温", "气体的发射、/吸收与光程", "基尔霍夫定律/与灰体假设", "太阳辐射/与环境长波辐射", "角系数/与辐射传热计算", "辐射传热的/角系数", "两表面封闭系统/的辐射热阻", "多表面系统的/辐射网络", "有气体参与的/辐射传热*", "遮热屏/与辐射制冷", "对流与辐射/联合换热/及测温误差", "传热过程分析/与换热器热计算", "总传热系数、/面积基准/与污垢热阻", "换热器类型/与流通面积", "顺流、逆流/与对数平均温差", "换热器热计算与/效能–传热单元数法", "换热器选型/与压降校核", "强化传热、/隔热与热桥", "扩散传质、/对流传质/与化学反应", "对流传质/与表面传质系数", "一维稳态扩散/与化学反应", "传热优化、/机器学习/与热超构材料", "火积耗散/与场协同原理", "散热板的/拓扑优化", "传热预测/与机器学习", "变换热学/与热超构材料"]).map(v=>[v.replaceAll('/',''),v.split('/')]))
+ const arrangeTitle=h=>{
+   const label=h.textContent, m=label.match(/^((?:第\d+章\s+|(?:图 )?[0-9.·]+　)?)(.+)$/u)
+   if(!m||!parts.has(m[2])||h.querySelector('.wordgroup'))return
+   const words=parts.get(m[2])
+   const first=h.querySelector(':scope > span:first-child')
+   const prefix=first&&m[1].startsWith(first.textContent)?[first,document.createTextNode(m[1].slice(first.textContent.length))]:[document.createTextNode(m[1])]
+   const nodes=[]
+   for(let word of words){
+     const part=document.createElement('i')
+     part.className='wordgroup';part.textContent=word
+     if(nodes.length)nodes.push(document.createElement('wbr'))
+     nodes.push(part)
+   }
+   h.replaceChildren(...prefix,...nodes)
+   h.classList.add('reflowtitle')
+ }
+ for(let h of document.querySelectorAll('article >h2, section[id^="ch"] >h2, h3[id^="s"],.labtop strong,.figtitle,.entry>a,section[id^="ch"] .row a,.labitem > span,.course summary>span:nth-child(2),.courseItems>a,#catalog .chapterToggle>div,#catalog a'))arrangeTitle(h)
+ window.arrangeTitle=arrangeTitle
+ for(const frame of document.querySelectorAll('.tableframe')){
+  const table=frame.querySelector('table')
+  if(!table||!table.tHead||!table.tBodies.length)continue
+  const cols=[...table.tHead.rows[0].cells],rows=[...table.tBodies[0].rows],count=cols.length
+  const duplicate=count>2&&!(count%2)&&cols.every((c,j)=>c.textContent===cols[j%2].textContent)
+  if(!duplicate&&count<4&&!table.querySelector('math')&&rows.every(r=>[...r.cells].every(c=>c.textContent.length<12&&!c.querySelector('mfrac,msqrt')))&&cols.every(c=>c.textContent.length<10))continue
+  const box=document.createElement('div')
+  box.className='transposed'
+  if(duplicate){
+   const t=document.createElement('table')
+   if(table.caption)t.append(table.caption.cloneNode(true))
+   const h=t.createTHead().insertRow(),body=t.createTBody()
+   for(let c of cols.slice(0,2))h.append(c.cloneNode(true))
+   for(let j=0;j<count;j+=2)for(let row of rows){if(!row.cells[j].textContent.trim()||row.cells[j].textContent=='—')continue
+    let r=body.insertRow()
+    r.append(row.cells[j].cloneNode(true),row.cells[j+1].cloneNode(true))}
+   box.append(t)
+  }else{
+   if(table.caption){
+    const label=document.createElement('div');label.className='tabname';label.innerHTML=table.caption.innerHTML;box.append(label)
+   }
+   for(const row of rows){
+    let dl=document.createElement('dl')
+    for(const [j,c] of [...row.cells].entries()){
+     let line=document.createElement('div')
+     line.className='dataLine'+(c.textContent.length>24||cols[j].textContent.length>16||c.querySelector('math,mfrac,msqrt')?' wide':'')
+     const dt=document.createElement('dt'),dd=document.createElement('dd')
+     dt.innerHTML=cols[j].innerHTML;dd.innerHTML=c.innerHTML
+     line.append(dt,dd);dl.append(line)
+    }
+    box.append(dl)
+   }
+  }
+  frame.classList.add('stacked');frame.append(box)
+ }
+ // 移动端尽量直接看全图。若标注不能再放大，保留图中文字尺寸，允许在图内平移。
+ // 小屏优先保留整幅图。只移动坐标标题与个别标签，测点、刻度和曲线不移动。
+ const init=new WeakMap()
+ const noteOffsets={
+   limit:{'≤ 2.5 K/W':[21,0]},wall:{'实体墙':[0,6]},finarray:{'0.0090 m²':[0,8]},
+   separation:{'剪切为正':[0,8],'剪切为零':[0,8],'剪切为负':[0,8]},
+   meshrod:{'中点所在的格子':[0,6]},spacetime:{'空间位置 →':[0,8],'新':[0,-5],'旧':[0,-5]},
+   mixcup:{'1 kg/s':[0,1],'3 kg/s':[0,1],'冷区　20 °C':[0,-2],'热区　60 °C':[0,-2]},
+   film:{'冷':[0,-5],'壁':[0,3]},flow:{'热流体　→':[0,-2],'冷流体　←':[0,1],'冷流体　→':[0,1]},
+   geometry:{'相对距离':[0,10]},lag:{'浸入时间 / s':[0,10]},
+   delays:{'时间 / s':[0,10]},iter:{'迭代轮数':[0,10]},
+   refine:{'区间数 N':[0,8]},
+   layergrowth:{'离板高度 / mm':[13,-7],'距前缘 x / mm':[0,6]},
+   platefraction:{'从前缘起的长度比例 s/L':[0,8]},rohsenow:{'壁面过热度 ΔT / K':[0,9]},
+   stefan:{'固体熔化 · 在移动界面两侧量热流':[0,-10]},solarplate:{'散射 80':[18,2]},
+   fitcheck:{'Pr':[-18,0],'Re':[24,6]},phase:{'45 W/cm²':[0,8],'4.5 W/cm²':[0,8]},
+   wallslope:{'离壁距离 / mm':[0,10]},rodflow:{'距左端的位置 / cm':[0,9]},
+   beerpath:{'光程 / m':[0,9]},amplify:{'时间步数':[0,9]},
+   fanrise:{'运行时间 / min':[0,8]},peak:{'x / mm':[0,8]},
+   checkenergy:{'已放 / kJ':[0,-9],'剩余 / kJ':[0,-9],'时间':[0,-9]}
+ }
+ // 320 像素短行保留测点原位。只移动轴名、图例和正文标注。
+ const compactOffsets={
+   critical:{'r / mm':[0,9]}, finbalance:{'横截面':[0,-12]},
+   threshold:{'T / °C':[0,-8],'入水时间 / s':[-28,15]},
+   profiles:{'中心':[0,9],'表面':[0,9],'X = x/L':[0,9],'20 s':[0,-7],'200 s':[0,8]},
+   hydraulic:{'Nu = 4.43':[0,8],'Nu = 5.74':[0,8]},
+   cavity:{'热壁 40 °C　　冷壁 20 °C　　重力 ↓':[0,-9],'总热流还须计入辐射':[0,7]},
+   microbank:{'0.101 mW':[0,8],'10.05 mW':[0,8],'各支路平均流速 0.20 m/s　　均匀分流':[0,10]},
+   synergy:{'90°':[0,-1],'60°':[0,-1],'120°':[0,-1],'0 K/s':[0,6],'+100 K/s':[0,6],'−100 K/s':[0,6],'对流项 U · ∇T　　局部示意':[0,12]},
+   boil:{'A 起沸':[-10,3]},
+   meltfront:{'距热壁 x / mm':[0,10]},
+   reflection:{'镜面反射':[-15,-7],'漫反射':[-15,-7]},
+   bandarea:{'波长 λ / μm':[0,8],'8–13 μm':[0,-5]}
+ }
+ // 窄屏只移动标注。刻度线、曲线和测点保留模型坐标。
+ const rowsAtEdge={
+  slope:{24:-8,226:8,126:4,66:-4},area:{235:5},conduct:{105:-9},convect:{242:6},
+  wall:{21:-5,211:5},wind:{239:6},limit:{20:-6},fanrise:{19:-7,264:5},
+  bc:{51:-8},geometry:{22:-5,265:6},
+  finbalance:{192:6},peak:{271:6},truncation:{268:8},weights:{39:-5,65:5,122:-5,148:5,205:-5,231:5},
+  delays:{229:7},semi:{242:6,269:14},cutcylinder:{277:8},meshrod:{35:-5,223:8},
+  rodout:{26:-7,242:9},axisring:{236:9},iter:{258:5},spacetime:{52:-6,132:-6},
+  wallslope:{22:-8,45:-4,71:4,116:-4,142:4,187:-4,213:4},
+  microbank:{250:13},mixcup:{23:-5,92:-4,120:4},
+  layergrowth:{14:-6,249:7,142:7},prprofiles:{120:-6},platefraction:{263:8},fitcheck:{21:-6},
+  pipeentry:{277:8},pipebc:{258:6},bankgaps:{244:5,270:13},naturalprofile:{239:8},
+  slip:{230:8},film:{238:6},filmstrip:{23:-5,270:9},filmcalc:{254:6},
+  inundation:{69:-5,176:-4,204:4},boilphases:{22:-7},rohsenow:{276:5},
+  vaporfilm:{252:8},dryout:{22:-7,60:-3,88:4,261:6},capillary:{22:-7},icegrowth:{23:-6},
+  meltfront:{21:-7,61:-6,117:6},solidview:{107:6},irread:{26:-7},roof:{151:6},
+  crossline:{23:-6},trianglecavity:{261:6},shellpasses:{24:-6,288:7},
+  passarea:{274:5},hxpairs:{23:-11,54:-6,319:7},flow:{137:-3,168:3},pipebypass:{247:8},
+  wetbulb:{25:-6},regression:{26:-9,272:-3,302:2,331:7}
+ }
+ const detailShift=(key,t,x,y)=>{
+  let dx=0,dy=rowsAtEdge[key]?.[Math.round(y)]||0
+  switch(key){
+   case "gradient":if(t==="沿线温度不变")dx=-16;break
+   case "fit":if(t==="预测 135")dx=8;if(x===33&&y===227)dy=7;break
+   case "naturalprofile":if(t==="40 °C")dx=14;break
+   case "boilcontrol":if(t==="①"){dx=9;dy=3}break
+   case "plane":if(t==="36.00")dx=x<230?-4:4;break
+   case "hxpairs":if(t==="0"&&y===262)dx=5;break
+   case "cool":case "lag":if(t==="0"&&x<70)dx=4;break
+   case 'slope':if(y===51)dy=2;break
+   case 'exchange':if(t==='板 320 K')dy=-8;break
+   case 'wall':if(t==='实体墙')dy+=5;break
+   case 'critical':if(x===39)dx=-6;break
+   case 'source':if(x===39&&y>150)dx=-6;break
+   case 'storeheat':if(t==='储能 3000 J')dy=7;if(t==='0'&&x===39)dy=6;if(t==="100")dy=-6;if(y===22)dy=-6;break
+   case 'threshold':if(y===241&&x===53)dx=4;break
+   case 'truncation':if(x===35)dx=-8;break
+   case 'chart':case 'chartheat':if(y===262)dy+=13;if(t==='Fo')dy=13;break
+   case 'rodflow':if(y===21)dy=-13;if(x===37)dy=(y-124)*.12;break
+   case 'iter':if(t==='中点 / °C')dx=10;else if(x===29)dx=-4;break
+   case 'wallslope':if(x===32){if(t==='48')dy=7;dx=-5}break
+   case 'mixcup':if(x===100)dx=9;break
+   case 'flowbc':if(t==='给速度、入口温度')dx=8;break
+   case 'layergrowth':if(x===29&&t==='0')dy=7;break
+   case 'pipebc':if(t.startsWith('出口 '))dx=9;break
+   case 'jetarea':if(t==='C'&&x===102)dy=3;break
+   case 'boil':if(t==='A 起沸'){dx=9;dy=16};break
+   case 'rohsenow':if(x===154)dx=-7;break
+   case 'bandarea':if(t.includes('300 K'))dy=-6;break
+   case 'solarplate':if(t==='散射 80')dx=11;break
+   case 'reactionpair':if(t==='中面 0')dx=10;break
+  }
+  return [dx,dy]
+ }
+ const fit=el=>{
+  const svg=el.querySelector('svg'),pane=el.querySelector('.visual')
+  if(!svg||!pane.clientWidth)return
+  if(!init.has(svg)){
+   const tx=[...svg.querySelectorAll('text')]
+   init.set(svg,{tx,pos:tx.map(t=>[+t.getAttribute('x'),+t.getAttribute('y')]),w:svg.viewBox.baseVal.width,h:svg.viewBox.baseVal.height})
+  }
+  const {tx,pos,w,h}=init.get(svg),key=el.dataset.fig
+  svg.style.removeProperty('min-width');svg.style.removeProperty('font-size')
+  let min=Math.min(552,pane.clientWidth),size=Math.max(17,Math.ceil(1806*w/min)/100)
+  const room=size>17?(min<383?27:16):0
+  svg.setAttribute('viewBox',[0,-room,w,h+2*room].join(' '))
+  for(let [i,t] of tx.entries()){
+    let [x,y]=pos[i],label=t.textContent
+    if(room){
+     let [dx,dy]=noteOffsets[key]?.[label]||[0,0]
+     if(['chart','chartpos','chartheat'].includes(key)&&x===35)dx=-7
+     if(key==='layergrowth'&&label==='0'&&x===29)dy=5
+     if(key==='wall'&&y===21)dx=x<70?5:x>400?-5:0
+     if(min<383){
+      const [u,v]=compactOffsets[key]?.[label]||[0,0];dx+=u;dy+=v
+      if(['chart','chartheat','chartpos'].includes(key)){
+       if(x===35)dx=-15
+       if(y===257){dy=5;if(key!=='chartpos')dx=x===62?-10:Math.abs(x-129.5)<.01?10:0}
+       if(y===288)dy=8
+      }
+     }
+     x+=dx;y+=dy
+     if(min<383){const [a,b]=detailShift(key,label,x,y);x+=a;y+=b}
+    }
+    // 刻度线始终完整。极窄屏两幅线算图的纵轴隔一格印数，放大后恢复标全。
+    let fewer=min<383&&['chart','chartheat'].includes(key)&&pos[i][0]===35&&Math.round(10*Number(label))%2===1
+    if(fewer)t.setAttribute('display','none');else t.removeAttribute('display')
+    t.setAttribute('x',x);t.setAttribute('y',y)
+  }
+  while(size>17){
+   svg.style.fontSize=size+'px'
+   const boxes=tx.map(t=>t.getBBox()).filter(b=>b.width>0)
+   const trim=(key==='chart'||key==='chartheat')?2.1:1
+   if(!boxes.some((r,i)=>r.x<0||r.x+r.width>w||r.y<-room||r.y+r.height>h+room||boxes.slice(i+1).some(b=>b.x<r.x+r.width+1&&b.x+b.width>r.x-1&&b.y<r.y+r.height-trim&&b.y+b.height>r.y+trim)))break
+   const floorSize=Math.ceil(1802*w/min)/100
+   size=size>floorSize?floorSize:Math.max(17,Math.round((size-.25)*100)/100)
+  }
+  svg.style.fontSize=size+'px'
+  const want=Math.ceil(18.02*w/size)
+  svg.style.minWidth=want+'px'
+  const bar=el.querySelector('.figtools')
+  if(bar)bar.querySelector('span').textContent=want>min?'左右滑动':''
+ }
+ window.fitGraph=fit
+ const seen=new ResizeObserver(rows=>rows.forEach(row=>{if(row.contentRect.width>0)fit(row.target.closest('figure'))}))
+ for(let el of document.querySelectorAll('figure[data-fig]')){
+  const pane=el.querySelector('.visual');if(!pane)continue
+  let tools=document.createElement('div');tools.className='figtools web';tools.innerHTML='<a class="figfull" role="button" tabindex="0">放大图</a><span></span>'
+  pane.after(tools)
+  const open=()=>{
+   let dlg=document.createElement('dialog');dlg.className='labzoom'
+   const name=el.querySelector('.figtitle').textContent
+   dlg.setAttribute('aria-label',name)
+   dlg.innerHTML='<div><strong>'+name+'</strong><button type="button">关闭大图</button></div><div class="zoomcontent graph"></div><p class="zoomnote"></p>'
+   const svg=pane.querySelector('svg').cloneNode(true);svg.style.removeProperty('min-width');svg.style.removeProperty('font-size')
+   const base=init.get(pane.querySelector('svg'))
+   if(base){
+    // 放大后恢复完整刻度。给轴名让出留白，测点和坐标位置保持不变。
+    svg.setAttribute('viewBox',[-8,-18,base.w+16,base.h+36].join(' '))
+    ;[...svg.querySelectorAll('text')].forEach((t,j)=>{
+     const [dx,dy]=noteOffsets[el.dataset.fig]?.[t.textContent]||[0,0]
+     t.removeAttribute('display');t.setAttribute('x',base.pos[j][0]+dx);t.setAttribute('y',base.pos[j][1]+dy)
+    })
+   }
+   dlg.querySelector('.zoomcontent').append(svg)
+   dlg.querySelector('.zoomnote').textContent=el.querySelector('figcaption').textContent
+   dlg.querySelector('button').onclick=()=>dlg.close()
+   dlg.addEventListener('close',()=>dlg.remove(),{once:true})
+   document.body.append(dlg);dlg.showModal()
+  }
+  const b=tools.querySelector('a');b.onclick=open;b.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();open()}}
+  pane.onclick=open;seen.observe(pane);if(!el.closest("article")||!window.IntersectionObserver)fit(el)
+ }
+})()
+
+// 只在短行容不下等式时，在最外层的关系号或二元加减号前换行。
+// 保留每个 MathML 原子和嵌套分式，改回宽屏后恢复原式。
+;(()=>{
+ const all=[...document.querySelectorAll('.expression')].filter(e=>e.firstElementChild?.localName==='math')
+ const origin=new Map(all.map(el=>[el,el.firstElementChild]))
+ const pieces=(math,items)=>{
+  const m=math.cloneNode(false),r=math.firstElementChild.cloneNode(false)
+  r.append(...items.map(t=>t.cloneNode(true)));m.append(r)
+  return m
+ }
+ function split(el){
+  const m=origin.get(el),row=m.firstElementChild
+  const n=el.clientWidth-7
+  if(!n||n<100||row.getBoundingClientRect().width<=n+2)return
+  const a=[...row.children],boxes=a.map(r=>r.getBoundingClientRect())
+  let options=[]
+  for(let j=1;j<a.length;j++){
+   let lead=a[j],prev=a[j-1]
+   if(lead.localName!='mo'||!['=','≈','≡','+','−','⇒','→','×'].includes(lead.textContent))continue
+   if(prev.localName==='mo'&&['=','≈','+','−','⇒'].includes(prev.textContent))continue
+   let l=boxes[j-1].right-boxes[0].left,r=boxes.at(-1).right-boxes[j].left
+   if(l<=n&&r<=n)options.push({j,rank:Math.abs(r-l)+(l<r?0:4)+(['=','≈','≡'].includes(lead.textContent)?0:lead.textContent==='×'?40:14)})
+  }
+  options.sort((a,b)=>a.rank-b.rank)
+  if(!options.length)return
+  let j=options[0].j
+  el.replaceChildren(pieces(m,a.slice(0,j)),pieces(m,a.slice(j)))
+  el.classList.add('eqLines')
+ }
+ function fit(items){
+  for(let el of items){
+   if(el.classList.contains('eqLines')){el.classList.remove('eqLines');el.replaceChildren(origin.get(el))}
+  }
+  // 只处理已排进版面的式子，关着的推导待展开时再算。
+  let need=items.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1)
+  for(const e of need)split(e)
+ }
+ // 可见节才测子节点，避免初始化和切屏时反复强制布局数百张图。
+ const articles=[...document.querySelectorAll('main>article')]
+ const groups=new Map(articles.map(a=>[a,[]])),always=[]
+ for(const e of all)(groups.get(e.closest('article'))||always).push(e)
+ const active=new Set(),measured=new WeakMap()
+ window.fitArticle=(a,force=false)=>{
+  if(!groups.has(a)||!force&&measured.get(a)===a.clientWidth)return
+  measured.set(a,a.clientWidth)
+  for(const f of a.querySelectorAll('figure[data-fig]'))window.fitGraph(f)
+  fit(groups.get(a))
+ }
+ const refresh=()=>{
+  if(!window.IntersectionObserver||document.documentElement.classList.contains('readingAll'))return fit(all)
+  fit(always)
+  active.forEach(a=>window.fitArticle(a))
+ }
+ if(window.IntersectionObserver){
+  const io=new IntersectionObserver(rows=>{
+   for(const {target,isIntersecting} of rows){
+    if(isIntersecting){active.add(target);window.fitArticle(target)}
+    else active.delete(target)
+   }
+  },{rootMargin:'70% 0px'})
+  for(const a of articles){
+   io.observe(a)
+   a.addEventListener('contentvisibilityautostatechange',e=>{if(!e.skipped)window.fitArticle(a)})
+  }
+ }
+ window.addEventListener('resize',refresh)
+ for(let box of document.querySelectorAll('details.extend'))box.addEventListener('toggle',()=>{if(box.open)fit(all.filter(e=>box.contains(e)))})
+ window.layoutFormulas=()=>fit(all)
+ document.fonts.ready.then(()=>{refresh();active.forEach(a=>window.fitArticle(a,true))});refresh()
+})()
+</script></body></html>
